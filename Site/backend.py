@@ -117,14 +117,15 @@ def initialize_search_engine():
 
 # --- Scoring function ---
 def score_papers(query, top_n=20):
-    """Score papers based on multiple factors"""
+    """Score papers based on multiple factors with improved relevance"""
     initialize_search_engine()
     
     if not papers:
         return []
     
     query_lower = query.lower()
-    query_tokens = set(query_lower.split())
+    query_tokens = [token for token in query_lower.split() if len(token) > 2]  # Filter short words
+    query_tokens_set = set(query_tokens)
     
     # Get semantic model (may be None if failed to load)
     semantic_model = get_model()
@@ -139,12 +140,15 @@ def score_papers(query, top_n=20):
     bm25_scores = None
     if bm25:
         try:
-            bm25_scores = bm25.get_scores(query_lower.split())
-            # Normalize BM25 scores to 0-1 range
+            bm25_scores = bm25.get_scores(query_tokens)
+            # Normalize BM25 scores using logarithmic scaling for better distribution
             if len(bm25_scores) > 0:
                 max_bm25 = max(bm25_scores)
                 if max_bm25 > 0:
-                    bm25_scores = bm25_scores / max_bm25
+                    # Use log scaling to prevent BM25 from dominating
+                    bm25_scores = np.log1p(bm25_scores) / np.log1p(max_bm25)
+                else:
+                    bm25_scores = np.zeros(len(bm25_scores))
         except Exception as e:
             print(f"Error calculating BM25 scores: {e}")
 
@@ -162,85 +166,174 @@ def score_papers(query, top_n=20):
                     norm_query = np.linalg.norm(query_embedding)
                     norm_emb = np.linalg.norm(emb)
                     if norm_query > 0 and norm_emb > 0:
-                        semantic_sim = float(np.dot(query_embedding, emb) / (norm_query * norm_emb))
+                        # Cosine similarity - will be in range [-1, 1]
+                        cosine_sim = float(np.dot(query_embedding, emb) / (norm_query * norm_emb))
+                        # Convert to range [0, 1] using (sim + 1) / 2
+                        semantic_sim = (cosine_sim + 1) / 2
+                        # Apply power scaling to emphasize high matches
+                        semantic_sim = semantic_sim ** 1.5
                 except Exception as e:
                     print(f"Error calculating semantic similarity: {e}")
-        factors["semantic"] = semantic_sim
+        factors["semantic"] = max(0, min(1, semantic_sim))  # Ensure [0, 1]
 
         # BM25 (if available)
         bm25_score = 0
         if bm25_scores is not None and i < len(bm25_scores):
             bm25_score = float(bm25_scores[i])
-        factors["bm25"] = bm25_score
+        factors["bm25"] = max(0, min(1, bm25_score))  # Ensure [0, 1]
 
-        # Keyword overlap
+        # Enhanced keyword overlap with partial matching
+        keyword_score = 0
         try:
-            paper_keywords = set(json.loads(paper.get("keywords") or "[]"))
-            paper_keywords_lower = set(kw.lower() for kw in paper_keywords)
-            overlap = len(query_tokens.intersection(paper_keywords_lower))
-            keyword_score = overlap / max(len(query_tokens), 1)
-        except:
+            paper_keywords = json.loads(paper.get("keywords") or "[]")
+            if paper_keywords and query_tokens_set:
+                paper_keywords_lower = [kw.lower() for kw in paper_keywords]
+                
+                # Exact matches
+                exact_matches = sum(1 for kw in paper_keywords_lower if kw in query_lower)
+                # Partial matches (query token in keyword or keyword in query token)
+                partial_matches = 0
+                for token in query_tokens_set:
+                    for kw in paper_keywords_lower:
+                        if token in kw or kw in token:
+                            partial_matches += 0.5
+                            break
+                
+                keyword_score = (exact_matches * 2 + partial_matches) / max(len(query_tokens_set) * 2, 1)
+        except Exception as e:
             keyword_score = 0
-        factors["keyword_overlap"] = keyword_score
+        factors["keyword_overlap"] = max(0, min(1, keyword_score))  # Ensure [0, 1]
 
-        # Title match (boost if query words appear in title)
+        # Enhanced title match with position weighting
         title = (paper.get("title") or "").lower()
-        title_matches = sum(1 for token in query_tokens if token in title)
-        title_score = title_matches / max(len(query_tokens), 1)
-        factors["title_match"] = title_score
+        title_score = 0
+        try:
+            if title and query_tokens_set:
+                # Check for exact phrase match in title
+                if query_lower in title:
+                    title_score = 1.0
+                else:
+                    # Count individual word matches
+                    title_words = title.split()
+                    matches = 0
+                    for token in query_tokens_set:
+                        if token in title:
+                            matches += 1
+                            # Bonus if word appears early in title
+                            for idx, word in enumerate(title_words):
+                                if token in word:
+                                    position_bonus = 1.0 - (idx / max(len(title_words), 1)) * 0.3
+                                    matches += position_bonus * 0.5
+                                    break
+                    
+                    title_score = matches / max(len(query_tokens_set), 1)
+        except Exception as e:
+            title_score = 0
+        factors["title_match"] = max(0, min(1, title_score))  # Ensure [0, 1]
+
+        # Abstract match
+        abstract_score = 0
+        try:
+            abstract = (paper.get("abstract") or "").lower()
+            if abstract and query_tokens_set:
+                abstract_matches = sum(1 for token in query_tokens_set if token in abstract)
+                # Check for phrase proximity
+                if len(query_tokens) > 1 and query_lower in abstract:
+                    abstract_score = 0.8
+                else:
+                    abstract_score = (abstract_matches / max(len(query_tokens_set), 1)) * 0.5
+        except Exception as e:
+            abstract_score = 0
+        factors["abstract_match"] = max(0, min(1, abstract_score))  # Ensure [0, 1]
 
         # Author overlap
+        author_score = 0
         try:
-            paper_authors = set(json.loads(paper.get("authors") or "[]"))
-            paper_authors_lower = set(auth.lower() for auth in paper_authors)
-            overlap_authors = len(query_tokens.intersection(paper_authors_lower))
-            author_score = overlap_authors / max(len(query_tokens), 1)
-        except:
+            paper_authors = json.loads(paper.get("authors") or "[]")
+            if paper_authors and query_tokens_set:
+                paper_authors_lower = [auth.lower() for auth in paper_authors]
+                for author in paper_authors_lower:
+                    for token in query_tokens_set:
+                        if token in author:
+                            author_score = 1.0
+                            break
+                    if author_score > 0:
+                        break
+        except Exception as e:
             author_score = 0
-        factors["author_overlap"] = author_score
+        factors["author_overlap"] = max(0, min(1, author_score))  # Ensure [0, 1]
 
-        # Recency factor
+        # Recency factor with non-linear scaling
         year = paper.get("year") or 2000
-        recency = min(max((year - 2000) / 25.0, 0), 1.0)  # normalized 0-1
-        factors["recency"] = recency
+        if year >= 2020:
+            recency = 1.0
+        elif year >= 2015:
+            recency = 0.8
+        elif year >= 2010:
+            recency = 0.6
+        elif year >= 2005:
+            recency = 0.4
+        else:
+            recency = 0.2
+        factors["recency"] = max(0, min(1, recency))  # Ensure [0, 1]
 
         # Citation boost
+        citation_score = 0
         try:
             refs = len(json.loads(paper.get("refers") or "[]"))
-            citation_score = min(refs / 50.0, 1.0)
-        except:
+            # Logarithmic scaling for citations
+            citation_score = np.log1p(refs) / np.log1p(100)
+        except Exception as e:
             citation_score = 0
-        factors["citation"] = citation_score
+        factors["citation"] = max(0, min(1, citation_score))  # Ensure [0, 1]
 
-        # Weighted sum - adjust if semantic search is unavailable
+        # Dynamic weighted sum based on what signals are strong
         if semantic_sim > 0:
+            # With semantic search available
             final_score = (
-                0.40 * semantic_sim +
-                0.25 * bm25_score +
-                0.15 * keyword_score +
-                0.10 * title_score +
-                0.03 * author_score +
-                0.04 * recency +
-                0.03 * citation_score
+                0.35 * factors["semantic"] +
+                0.20 * factors["bm25"] +
+                0.20 * factors["title_match"] +
+                0.10 * factors["keyword_overlap"] +
+                0.08 * factors["abstract_match"] +
+                0.02 * factors["author_overlap"] +
+                0.03 * factors["recency"] +
+                0.02 * factors["citation"]
             )
         else:
             # Fallback weights when no semantic search
             final_score = (
-                0.50 * bm25_score +
-                0.25 * keyword_score +
-                0.15 * title_score +
-                0.03 * author_score +
-                0.04 * recency +
-                0.03 * citation_score
+                0.35 * factors["bm25"] +
+                0.30 * factors["title_match"] +
+                0.15 * factors["keyword_overlap"] +
+                0.10 * factors["abstract_match"] +
+                0.03 * factors["author_overlap"] +
+                0.04 * factors["recency"] +
+                0.03 * factors["citation"]
             )
+        
+        # Boost score if multiple signals agree (ensemble effect)
+        strong_signals = sum([
+            factors["semantic"] > 0.7,
+            factors["bm25"] > 0.7,
+            factors["title_match"] > 0.5,
+            factors["keyword_overlap"] > 0.5,
+            factors["abstract_match"] > 0.3
+        ])
+        
+        if strong_signals >= 3:
+            final_score *= 1.2
+        elif strong_signals >= 2:
+            final_score *= 1.1
+        
+        # Final clamp to ensure score is in [0, 1]
+        final_score = max(0, min(1, final_score))
 
         scored.append((final_score, paper, factors))
 
     # Sort and take top-N
     scored.sort(key=lambda x: x[0], reverse=True)
     return scored[:top_n]
-
-
 # --- Routes ---
 @app.route("/", methods=["GET"])
 def home():
