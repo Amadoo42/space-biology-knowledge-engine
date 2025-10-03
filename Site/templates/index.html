@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NASA Bioscience Engine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='st.css') }}">
+</head>
+<body>
+  <div class="main-content">
+    <div class="search-container">
+      <div class="logo">Acquire Knowledge NOW!</div>
+      <form action="/search" method="GET">
+        <input
+          class="search-bar"
+          type="text"
+          name="q"
+          placeholder="Search the database..."
+          value="{{ query or '' }}"
+          required
+        />
+      </form>
+    </div>
+
+    {% if results is not none %}
+    <div class="results">
+        {% if results %}
+            <h2>Search Results:</h2>
+            <ul>
+                {% for item in results %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No results found for your search.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
