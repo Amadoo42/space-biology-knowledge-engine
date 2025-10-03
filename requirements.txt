@@ -1,0 +1,12 @@
+openai
+langchain
+chromadb
+faiss-cpu
+spacy
+pdfplumber
+beautifulsoup4
+requests
+fastapi
+uvicorn
+python-dotenv
+tqdm
