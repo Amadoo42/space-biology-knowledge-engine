@@ -12,3 +12,4 @@ python-dotenv
 tqdm
 grobid-client
 cohere
+pandas
