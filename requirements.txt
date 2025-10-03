@@ -10,4 +10,4 @@ fastapi
 uvicorn
 python-dotenv
 tqdm
-cohere
+grobid-client
