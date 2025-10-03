@@ -1,0 +1,43 @@
+{
+  "paper_id": "001",
+  "title": "From the bench to exploration medicine: NASA life sciences translational research for human exploration and habitation missions",
+  "authors": [
+    "Joshua S Alwood",
+    "April E Ronca",
+    "Richard C Mains",
+    "Mark J Shelhamer",
+    "Jeffrey D Smith",
+    "Thomas J Goodwin"
+  ],
+  "year": 2017,
+  "url": "data.com",
+  "abstract": "NASAs Space Biology and Human Research Program entities have recently spearheaded communications both internally and externally to coordinate the agencyâs translational research efforts. In this paper, we strongly advocate for translational research at NASA, provide recent examples of NASA sponsored early-stage translational research, and discuss options for a path forward. Our overall objective is to help in stimulating a collaborative research across multiple disciplines and entities that, working together, will more effectively and more rapidly achieve NASAâs goals for human spaceflight.",
+  "full_text": null,
+  "sections": {
+    "introduction": "The paper introduces NASA's efforts to coordinate translational research, highlighting the importance of collaboration across disciplines to advance human spaceflight goals.",
+    "methods": "NASA's Space Biology and Human Research Program entities have taken the lead in coordinating research, with a focus on early-stage translational studies and stimulating cross-disciplinary collaboration.",
+    "results": "Recent examples of NASA-sponsored translational research are provided, showcasing the agency's commitment to advancing life sciences and exploration medicine.",
+    "discussion": "The authors advocate for continued translational research at NASA, emphasizing the need for a clear path forward and highlighting the potential benefits of coordinated efforts.",
+    "conclusion": "By fostering collaboration and focusing on translational research, NASA can effectively achieve its human spaceflight goals and make significant contributions to space biology and exploration medicine."
+  },
+  "references": [
+    {
+      "title": "From the bench to exploration medicine: NASA life sciences translational research for human exploration and habitation missions",
+      "doi": "10.1038/s41526-016-0002-8"
+    }
+  ],
+  "keywords": [
+    "NASA",
+    "space biology",
+    "translational research",
+    "human spaceflight",
+    "exploration medicine",
+    "life sciences",
+    "coordination",
+    "collaboration",
+    "early-stage research",
+    "disciplines"
+  ],
+  "confidence": 0.95,
+  "_llm_raw": "{\n    \"keywords\": [\n        \"NASA\",\n        \"space biology\",\n        \"translational research\",\n        \"human spaceflight\",\n        \"exploration medicine\",\n        \"life sciences\",\n        \"coordination\",\n        \"collaboration\",\n        \"early-stage research\",\n        \"disciplines\"\n    ],\n    \"sections\": {\n        \"introduction\": \"The paper introduces NASA's efforts to coordinate translational research, highlighting the importance of collaboration across disciplines to advance human spaceflight goals.\",\n        \"methods\": \"NASA's Space Biology and Human Research Program entities have taken the lead in coordinating research, with a focus on early-stage translational studies and stimulating cross-disciplinary collaboration.\",\n        \"results\": \"Recent examples of NASA-sponsored translational research are provided, showcasing the agency's commitment to advancing life sciences and exploration medicine.\",\n        \"discussion\": \"The authors advocate for continued translational research at NASA, emphasizing the need for a clear path forward and highlighting the potential benefits of coordinated efforts.\",\n        \"conclusion\": \"By fostering collaboration and focusing on translational research, NASA can effectively achieve its human spaceflight goals and make significant contributions to space biology and exploration medicine.\"\n    },\n    \"references\": [\n        {\n            \"title\": \"From the bench to exploration medicine: NASA life sciences translational research for human exploration and habitation missions\",\n            \"doi\": \"10.1038/s41526-016-0002-8\"\n        }\n    ],\n    \"confidence\": 0.95\n}"
+}
