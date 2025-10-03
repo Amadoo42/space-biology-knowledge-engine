@@ -1,35 +1,325 @@
-# backend.py
-from flask import Flask, request, render_template, url_for
+from flask import Flask, request, render_template, jsonify
 import sqlite3
 import os
+import numpy as np
+import json
 
 app = Flask(__name__)
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "mydata.db")
+DB_PATH = os.path.join(os.path.dirname(__file__), "papers.db")
 
+# Global variables - will be loaded lazily
+model = None
+papers = None
+corpus = None
+embeddings_dict = None
+bm25 = None
+
+def get_model():
+    """Lazy load the sentence transformer model"""
+    global model
+    if model is None:
+        try:
+            from sentence_transformers import SentenceTransformer
+            print("Loading SentenceTransformer model...")
+            model = SentenceTransformer("all-MiniLM-L6-v2")
+            print("Model loaded successfully!")
+        except Exception as e:
+            print(f"Error loading model: {e}")
+            print("Semantic search will be disabled. Only BM25 and keyword matching will be used.")
+            model = False  # Mark as failed to avoid retrying
+    return model if model is not False else None
+
+# --- Database connection ---
 def get_db_connection():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
 
+# --- Load all papers and embeddings into memory ---
+def load_papers_and_embeddings():
+    """Load papers, corpus, and embeddings from database"""
+    conn = get_db_connection()
+    cur = conn.cursor()
+    
+    try:
+        cur.execute("SELECT * FROM papers")
+        rows = cur.fetchall()
+        
+        # Load all embeddings at once
+        try:
+            cur.execute("SELECT paper_id, embedding FROM embeddings")
+            embedding_rows = cur.fetchall()
+        except sqlite3.OperationalError:
+            print("Embeddings table not found or empty")
+            embedding_rows = []
+        
+        conn.close()
+
+        # Create embedding lookup
+        emb_dict = {}
+        for emb_row in embedding_rows:
+            try:
+                emb_dict[emb_row["paper_id"]] = np.frombuffer(emb_row["embedding"], dtype=np.float32)
+            except Exception as e:
+                print(f"Error loading embedding for paper {emb_row['paper_id']}: {e}")
+
+        paper_list = []
+        corpus_list = []  # text for BM25
+        
+        for row in rows:
+            paper_dict = dict(row)
+            
+            # Build text corpus for BM25
+            try:
+                sections = json.loads(row["sections"]) if row["sections"] else {}
+            except:
+                sections = {}
+            
+            try:
+                keywords = json.loads(row["keywords"] or "[]")
+            except:
+                keywords = []
+            
+            text_blob = " ".join([
+                row["title"] or "",
+                row["abstract"] or "",
+                " ".join(keywords),
+                " ".join(sections.values())
+            ])
+            
+            corpus_list.append(text_blob.lower().split())  # tokenized for BM25
+            paper_list.append(paper_dict)
+        
+        print(f"Loaded {len(paper_list)} papers with {len(emb_dict)} embeddings")
+        return paper_list, corpus_list, emb_dict
+        
+    except Exception as e:
+        print(f"Error loading papers: {e}")
+        conn.close()
+        return [], [], {}
+
+def initialize_search_engine():
+    """Initialize BM25 and load all data"""
+    global papers, corpus, embeddings_dict, bm25
+    
+    if papers is None:
+        papers, corpus, embeddings_dict = load_papers_and_embeddings()
+        
+        if len(corpus) > 0:
+            try:
+                from rank_bm25 import BM25Okapi
+                bm25 = BM25Okapi(corpus)
+                print("BM25 index created successfully")
+            except Exception as e:
+                print(f"Error creating BM25 index: {e}")
+                bm25 = None
+
+# --- Scoring function ---
+def score_papers(query, top_n=20):
+    """Score papers based on multiple factors"""
+    initialize_search_engine()
+    
+    if not papers:
+        return []
+    
+    query_lower = query.lower()
+    query_tokens = set(query_lower.split())
+    
+    # Get semantic model (may be None if failed to load)
+    semantic_model = get_model()
+    query_embedding = None
+    if semantic_model:
+        try:
+            query_embedding = semantic_model.encode(query, convert_to_numpy=True)
+        except Exception as e:
+            print(f"Error encoding query: {e}")
+
+    # Get BM25 scores for all papers
+    bm25_scores = None
+    if bm25:
+        try:
+            bm25_scores = bm25.get_scores(query_lower.split())
+            # Normalize BM25 scores to 0-1 range
+            if len(bm25_scores) > 0:
+                max_bm25 = max(bm25_scores)
+                if max_bm25 > 0:
+                    bm25_scores = bm25_scores / max_bm25
+        except Exception as e:
+            print(f"Error calculating BM25 scores: {e}")
+
+    scored = []
+    for i, paper in enumerate(papers):
+        factors = {}
+        
+        # Semantic similarity (if available)
+        semantic_sim = 0
+        if query_embedding is not None:
+            paper_id = paper.get("paper_id")
+            if paper_id and paper_id in embeddings_dict:
+                try:
+                    emb = embeddings_dict[paper_id]
+                    norm_query = np.linalg.norm(query_embedding)
+                    norm_emb = np.linalg.norm(emb)
+                    if norm_query > 0 and norm_emb > 0:
+                        semantic_sim = float(np.dot(query_embedding, emb) / (norm_query * norm_emb))
+                except Exception as e:
+                    print(f"Error calculating semantic similarity: {e}")
+        factors["semantic"] = semantic_sim
+
+        # BM25 (if available)
+        bm25_score = 0
+        if bm25_scores is not None and i < len(bm25_scores):
+            bm25_score = float(bm25_scores[i])
+        factors["bm25"] = bm25_score
+
+        # Keyword overlap
+        try:
+            paper_keywords = set(json.loads(paper.get("keywords") or "[]"))
+            paper_keywords_lower = set(kw.lower() for kw in paper_keywords)
+            overlap = len(query_tokens.intersection(paper_keywords_lower))
+            keyword_score = overlap / max(len(query_tokens), 1)
+        except:
+            keyword_score = 0
+        factors["keyword_overlap"] = keyword_score
+
+        # Title match (boost if query words appear in title)
+        title = (paper.get("title") or "").lower()
+        title_matches = sum(1 for token in query_tokens if token in title)
+        title_score = title_matches / max(len(query_tokens), 1)
+        factors["title_match"] = title_score
+
+        # Author overlap
+        try:
+            paper_authors = set(json.loads(paper.get("authors") or "[]"))
+            paper_authors_lower = set(auth.lower() for auth in paper_authors)
+            overlap_authors = len(query_tokens.intersection(paper_authors_lower))
+            author_score = overlap_authors / max(len(query_tokens), 1)
+        except:
+            author_score = 0
+        factors["author_overlap"] = author_score
+
+        # Recency factor
+        year = paper.get("year") or 2000
+        recency = min(max((year - 2000) / 25.0, 0), 1.0)  # normalized 0-1
+        factors["recency"] = recency
+
+        # Citation boost
+        try:
+            refs = len(json.loads(paper.get("refers") or "[]"))
+            citation_score = min(refs / 50.0, 1.0)
+        except:
+            citation_score = 0
+        factors["citation"] = citation_score
+
+        # Weighted sum - adjust if semantic search is unavailable
+        if semantic_sim > 0:
+            final_score = (
+                0.40 * semantic_sim +
+                0.25 * bm25_score +
+                0.15 * keyword_score +
+                0.10 * title_score +
+                0.03 * author_score +
+                0.04 * recency +
+                0.03 * citation_score
+            )
+        else:
+            # Fallback weights when no semantic search
+            final_score = (
+                0.50 * bm25_score +
+                0.25 * keyword_score +
+                0.15 * title_score +
+                0.03 * author_score +
+                0.04 * recency +
+                0.03 * citation_score
+            )
+
+        scored.append((final_score, paper, factors))
+
+    # Sort and take top-N
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return scored[:top_n]
+
+
+# --- Routes ---
 @app.route("/", methods=["GET"])
 def home():
-    # results=None so template doesn't show "No results" on first load
-    return render_template("index.html", results=None)
+    return render_template("index.html", results=None, query="")
 
 @app.route("/search", methods=["GET"])
 def search():
     query = request.args.get("q", "").strip()
     results = []
+    
     if query:
-        conn = get_db_connection()
-        cur = conn.cursor()
-        cur.execute("SELECT name FROM items WHERE name LIKE ?", (f"%{query}%",))
-        rows = cur.fetchall()
+        try:
+            top_results = score_papers(query, top_n=20)
+            results = [{
+                "title": r[1].get("title", "Untitled"),
+                "paper_id": r[1].get("paper_id"),
+                "score": round(r[0], 3)
+            } for r in top_results]
+        except Exception as e:
+            print(f"Error during search: {e}")
+            return render_template("index.html", results=[], query=query, error=str(e))
+    
+    return render_template("index.html", results=results, query=query)
+
+@app.route("/paper/<paper_id>", methods=["GET"])
+def paper_detail(paper_id):
+    """Display detailed information for a specific paper"""
+    conn = get_db_connection()
+    cur = conn.cursor()
+    
+    try:
+        cur.execute("SELECT * FROM papers WHERE paper_id = ?", (paper_id,))
+        row = cur.fetchone()
         conn.close()
-        # Convert rows to simple list of strings
-        results = [row["name"] for row in rows]
-    return render_template("index.html", results=results)
+        
+        if row:
+            paper = dict(row)
+            # Parse JSON fields
+            paper["authors"] = json.loads(paper.get("authors") or "[]")
+            paper["keywords"] = json.loads(paper.get("keywords") or "[]")
+            paper["sections"] = json.loads(paper.get("sections") or "{}")
+            paper["refers"] = json.loads(paper.get("refers") or "[]")
+            
+            return render_template("paper.html", paper=paper)
+        else:
+            return "Paper not found", 404
+    except Exception as e:
+        print(f"Error loading paper: {e}")
+        conn.close()
+        return f"Error loading paper: {e}", 500
+
+@app.route("/api/search", methods=["GET"])
+def api_search():
+    """API endpoint for JSON responses"""
+    query = request.args.get("q", "").strip()
+    
+    if not query:
+        return jsonify({"error": "No query provided"}), 400
+    
+    try:
+        top_results = score_papers(query, top_n=20)
+        results = [{
+            "title": r[1].get("title", "Untitled"),
+            "year": r[1].get("year"),
+            "url": r[1].get("url"),
+            "score": round(r[0], 3),
+            "abstract": r[1].get("abstract", ""),
+            "authors": json.loads(r[1].get("authors") or "[]"),
+            "keywords": json.loads(r[1].get("keywords") or "[]"),
+            "factors": r[2]
+        } for r in top_results]
+        
+        return jsonify({"query": query, "results": results, "count": len(results)})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    print("Starting Flask application...")
+    print("Initializing search engine...")
+    initialize_search_engine()
+    app.run(debug=True, host="0.0.0.0", port=5000)

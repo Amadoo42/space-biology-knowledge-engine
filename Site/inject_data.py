@@ -4,7 +4,8 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 import os
 
-DB_PATH = "papers.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, "papers.db")
 
 # Initialize embedding model
 model = SentenceTransformer("all-MiniLM-L6-v2")
@@ -14,6 +15,7 @@ def init_db():
     conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
 
+    # Main metadata table
     cur.execute("""
     CREATE TABLE IF NOT EXISTS papers (
         paper_id TEXT PRIMARY KEY,
@@ -29,10 +31,20 @@ def init_db():
     )
     """)
 
+    # Embeddings for semantic search
     cur.execute("""
     CREATE TABLE IF NOT EXISTS embeddings (
         paper_id TEXT,
         embedding BLOB,
+        FOREIGN KEY(paper_id) REFERENCES papers(paper_id)
+    )
+    """)
+
+    # NEW: store file paths to original PDFs
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS paper_files (
+        paper_id TEXT,
+        pdf_path TEXT,
         FOREIGN KEY(paper_id) REFERENCES papers(paper_id)
     )
     """)
