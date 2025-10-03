@@ -154,7 +154,7 @@ body {
     background-color: #0A84FF; /* Invert colors on hover */
     color: #ffffff;
     /* Rotation effect for cool interaction */
-    transform: rotate(45deg); 
+    /* transform: rotate(45deg);  */
     outline: none;
 }
 
