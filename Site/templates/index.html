@@ -9,17 +9,33 @@
 <body>
   <div class="main-content">
     <div class="search-container">
-      <div class="logo">Acquire Knowledge NOW!</div>
-      <form action="/search" method="GET">
-        <input
-          class="search-bar"
-          type="text"
-          name="q"
-          placeholder="Search the database..."
-          value="{{ query or '' }}"
-          required
-        />
-      </form>
+      
+            <h1 class="logo">NASA Bioscience Engine</h1>
+      <p class="tagline">Explore the Frontiers of Space Biology</p>
+      
+      <div class="search-input-group">
+        <form action="/search" method="GET" class="search-form">
+          <input
+            class="search-bar"
+            type="text"
+            name="q"
+            placeholder="Search the database..."
+            value="{{ query or '' }}"
+            required
+          />
+        </form>
+        
+        <button class="filter-button" id="filterBtn">
+          <span>⚙️</span>
+        </button>
+        
+        <div class="dropdown-menu" id="filterDropdown">
+          <label><input type="checkbox" name="filter" value="experiments"> Experiments</label>
+          <label><input type="checkbox" name="filter" value="publications"> Publications</label>
+          <label><input type="checkbox" name="filter" value="crew-reports"> Crew Reports</label>
+          <label><input type="checkbox" name="filter" value="microbes"> Microbes</label>
+        </div>
+      </div>
     </div>
 
     {% if results is not none %}
@@ -37,5 +53,34 @@
     </div>
     {% endif %}
   </div>
+  
+    <script>
+    // Function to toggle the 'show' class
+    const toggleDropdown = () => {
+      document.getElementById('filterDropdown').classList.toggle('show');
+    };
+
+    // 1. Attach listener to the button
+    document.getElementById('filterBtn').addEventListener('click', toggleDropdown);
+
+    // 2. Close the dropdown if the user clicks outside of it
+    window.onclick = function(event) {
+      // Use .closest() to check if the clicked element OR any of its parents is the button
+      // This ensures clicks on the emoji (⚙️) are treated as clicks on the button
+      if (!event.target.closest('#filterBtn')) {
+        var dropdowns = document.getElementsByClassName("dropdown-menu");
+        for (var i = 0; i < dropdowns.length; i++) {
+          var openDropdown = dropdowns[i];
+          if (openDropdown.classList.contains('show')) {
+            // If the click is inside the dropdown itself, don't close it.
+            // We only close it if the click is neither the button nor the dropdown.
+            if (!event.target.closest('.dropdown-menu')) {
+              openDropdown.classList.remove('show');
+            }
+          }
+        }
+      }
+    }
+  </script>
 </body>
 </html>
