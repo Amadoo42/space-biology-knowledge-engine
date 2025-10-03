@@ -1,0 +1,267 @@
+/* --- COLOR PALETTE ---
+   --dark-navy: #0D1321;
+   --deep-space: #1D2D44;
+   --off-white: #CCD0D7;
+   --nasa-blue: #0A84FF; (Bright accent)
+*/
+
+/* Reset and basic styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+    padding-top: 15vh;
+    
+    /* New NASA/Space-themed background */
+    background: #0D1321; /* Very dark navy base */
+    font-family: 'Roboto Mono', monospace, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Monospace for a tech feel */
+    color: #CCD0D7; /* Off-white for readability */
+    
+    /* Assuming bg.jpg is a dark, nebulous or star-field image */
+    /* background-image: url("bg.jpg"); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; */
+}
+
+.main-content {
+    width: 100%;
+    max-width: 750px; /* Slightly wider */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.search-container {
+    width: 100%;
+    text-align: center;
+    opacity: 0;
+    /* Use a cooler, subtle animation */
+    animation: fadeIn 2s ease forwards;
+    z-index: 100;
+
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* --- TITLE/LOGO STYLES --- */
+.logo {
+    font-size: 3rem; /* Larger, more impactful */
+    margin-bottom: 5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffffff; 
+    /* Subtle text glow */
+    text-shadow: 0 0 10px rgba(10, 132, 255, 0.5); /* Soft NASA Blue glow */
+}
+
+.tagline {
+    font-size: 1.1rem;
+    color: #0A84FF; /* NASA Blue accent */
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+    font-weight: 300;
+}
+
+/* --- SEARCH GROUP STYLES --- */
+.search-input-group {
+    position: relative; 
+    display: flex;
+    width: 100%;
+    height: 55px; /* Slightly taller bar */
+    /* Add a subtle initial border glow */
+    border: 1px solid rgba(10, 132, 255, 0.2);
+    border-radius: 30px;
+    box-shadow: 0 0 15px rgba(10, 132, 255, 0.1);
+    transition: all 0.4s ease;
+}
+
+/* Animate the group border on focus */
+.search-input-group:focus-within {
+    border: 1px solid #0A84FF;
+    box-shadow: 0 0 25px rgba(10, 132, 255, 0.6);
+}
+
+.search-form {
+    flex-grow: 1;
+}
+
+.search-bar {
+    width: 100%;
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    outline: none;
+    background-color: #1D2D44; /* Deep Space background */
+    color: #CCD0D7;
+    box-shadow: none; /* Removed internal shadow for cleaner look */
+    transition: 0.3s;
+    padding-right: 70px; /* More space for the button */
+    height: 100%;
+    
+    /* Remove default border from input, it's now on the group */
+    border: none; 
+    z-index: 100;
+
+}
+
+.search-bar::placeholder {
+    color: #4C6A95; /* Lighter blue placeholder text */
+    opacity: 0.7;
+}
+
+.search-bar:focus {
+    background-color: #1D2D44; /* Keep the same deep space background */
+    /* The glow is now handled by the parent .search-input-group:focus-within */
+}
+
+.filter-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 60px; /* Slightly wider button */
+    background: #1D2D44;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    z-index: 100;
+    border-radius: 0 30px 30px 0; /* Match search bar's right curvature */
+    color: #0A84FF; /* Accent color for the gear */
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    transition: background-color 0.3s, transform 0.3s, color 0.3s;
+}
+
+.filter-button:hover,
+.filter-button:focus {
+    background-color: #0A84FF; /* Invert colors on hover */
+    color: #ffffff;
+    /* Rotation effect for cool interaction */
+    /* transform: rotate(45deg);  */
+    outline: none;
+}
+
+/* --- DROPDOWN STYLES --- */
+.dropdown-menu {
+    position: absolute;
+    top: 65px; /* Position below the taller search bar */
+    right: 0;
+    background-color: #1D2D44;
+    min-width: 220px;
+    /* Techy border and glow */
+    border: 1px solid #0A84FF;
+    box-shadow: 0 0 20px rgba(10, 132, 255, 0.4);
+    z-index: 100; 
+    border-radius: 5px; /* Sharper corners for a tech feel */
+    padding: 10px;
+    display: none;
+    opacity: 0;
+    transform: translateY(-15px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.dropdown-menu.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dropdown-menu label {
+    display: flex; /* Use flex to align checkbox and text */
+    align-items: center;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border-radius: 3px;
+    font-size: 0.95rem;
+    color: #CCD0D7;
+}
+
+.dropdown-menu label:hover {
+    background-color: rgba(10, 132, 255, 0.1); /* Subtle hover effect with accent color */
+    color: #0A84FF;
+}
+
+.dropdown-menu input[type="checkbox"] {
+    margin-right: 10px;
+    accent-color: #0A84FF; /* Use NASA Blue accent for checkboxes */
+    width: 16px;
+    height: 16px;
+}
+
+/* --- RESULTS STYLES --- */
+.results {
+    width: 100%;
+    margin-top: 50px;
+    background-color: #1D2D44;
+    /* Frame the results with a glowing border */
+    border: 1px solid rgba(10, 132, 255, 0.4); 
+    border-radius: 5px;
+    padding: 25px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5), 0 0 10px rgba(10, 132, 255, 0.2);
+    text-align: left;
+    
+    /* Animation for results to pop in */
+    opacity: 0;
+    animation: resultsFadeIn 1s 0.5s ease forwards;
+
+    z-index: 1; 
+}
+
+@keyframes resultsFadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.results h2 {
+    margin-bottom: 15px;
+    color: #0A84FF; /* Accent color for the section title */
+    border-bottom: 1px solid rgba(10, 132, 255, 0.4);
+    padding-bottom: 10px;
+    font-weight: 500;
+    font-size: 1.5rem;
+}
+
+.results ul {
+    list-style-type: none;
+}
+
+.results li {
+    padding: 12px 0;
+    border-bottom: 1px dashed #3A4C63; /* Dashed line for a subtle tech look */
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.results li:hover {
+    background-color: rgba(10, 132, 255, 0.05); /* Very subtle row highlight */
+}
+
+.results li:last-child {
+    border-bottom: none; 
+}
+
+.results p {
+    text-align: center;
+    color: #A9A9D2;
+    font-size: 1.1rem;
+    padding: 15px 0;
+}
