@@ -46,6 +46,8 @@ body {
     opacity: 0;
     /* Use a cooler, subtle animation */
     animation: fadeIn 2s ease forwards;
+    z-index: 100;
+
 }
 
 @keyframes fadeIn {
@@ -112,6 +114,8 @@ body {
     
     /* Remove default border from input, it's now on the group */
     border: none; 
+    z-index: 100;
+
 }
 
 .search-bar::placeholder {
@@ -134,7 +138,7 @@ body {
     border: none;
     cursor: pointer;
     font-size: 1.5rem;
-    z-index: 10;
+    z-index: 100;
     border-radius: 0 30px 30px 0; /* Match search bar's right curvature */
     color: #0A84FF; /* Accent color for the gear */
     
