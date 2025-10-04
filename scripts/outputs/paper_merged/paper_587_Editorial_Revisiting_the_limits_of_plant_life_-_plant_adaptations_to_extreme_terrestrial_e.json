@@ -1,0 +1,98 @@
+{
+  "paper_id": "587",
+  "title": "Editorial: Revisiting the limits of plant life - plant adaptations to extreme terrestrial environments relating to astrobiology and space biology",
+  "authors": [
+    "Agata K Zupanska",
+    "Carmen Arena",
+    "Gustavo E Zu\u00f1iga",
+    "Angelica Casanova-Katny",
+    "Johanna D Turnbull",
+    "Le\u00f3n A Bravo",
+    "Patricio Ramos",
+    "Hang Sun",
+    "Vladimir V Shishov"
+  ],
+  "year": 2023,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10472590/",
+  "sections": {},
+  "references": {
+    "1": "Chapin F. S., Walker L. R., Fastie C. L., Sharman L. C. (1994). Mechanisms of primary succession following deglaciation at Glacier Bay, Alaska. Ecol. Monogr",
+    "2": "64 (2), 149-175. doi: [ DOI ] [ Google Scholar ] Heim R. J., Bucharova A., Brodt L., Kamp J., Rieker D., Soromotin A. V., et al. (2021). Post-fire vegetation succession in the Siberian subarctic tundra over 45 years. Sci. Total Environ",
+    "3": "760, 143425. doi: [ DOI ] [ PubMed ] [ Google Scholar ] Huston M., Smith T. (1987). Plant succession: life history and competition. Am. Nat",
+    "4": "130 (2), 168-198. doi: [ DOI ] [ Google Scholar ] Huwe B., Fiedler A., Moritz S., Rabbow E., de Vera J. P., Joshi J. (2019). Mosses in low earth orbit: implications for the limits of life and the habitability of Mars. Astrobiology",
+    "5": "19 (2), 221-232. doi: [ DOI ] [ PubMed ] [ Google Scholar ] Kapoor B., Kumar P., Verma V., Irfan M., Sharma R., Bhargava B. (2023). How plants conquered land: evolution of terrestrial adaptation. J. Evol. Biol",
+    "6": "36 (1), 5-14. doi: [ DOI ] [ PubMed ] [ Google Scholar ] McKay C. P. (2014). Requirements and limits for life in the context of exoplanets. Proc. Natl. Acad. Sci. U.S.A",
+    "7": "111 (35), 12628-12633. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] Yuan Y., Zhao Z., Niu S., Bai Z. (2020). The reclaimed coal mine ecosystem diverges from the surrounding ecosystem and reaches a new self-sustaining state after 20-23 years of succession in the Loess Plateau area, China. Sci. Total Environ",
+    "8": "727, 138739. doi: [ DOI ] [ PubMed ] [ Google Scholar ] Articles from Frontiers in Plant Science are provided here courtesy of Frontiers Media SA"
+  },
+  "keywords": [],
+  "_cohere_debug": "ERROR: headers: {'access-control-expose-headers': 'X-Debug-Trace-ID', 'cache-control': 'no-cache, no-store, no-transform, must-revalidate, private, max-age=0', 'content-encoding': 'gzip', 'content-type': 'application/json', 'expires': 'Thu, 01 Jan 1970 00:00:00 GMT', 'pragma': 'no-cache', 'vary': 'Origin,Accept-Encoding', 'x-accel-expires': '0', 'x-debug-trace-id': '278fbffe0f7cbc7bfd5a6bd83ae22ded', 'date': 'Sat, 04 Oct 2025 01:33:28 GMT', 'x-envoy-upstream-service-time': '9', 'server': 'envoy', 'via': '1.1 google', 'alt-svc': 'h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000', 'transfer-encoding': 'chunked'}, status_code: 429, body: {'id': 'f1bd5f8f-86b9-4b1a-83b8-91a04dee25df', 'message': \"You are using a Trial key, which is limited to 10 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production key with higher rate limits at 'https://dashboard.cohere.com/api-keys'. Contact us on 'https://discord.gg/XW44jPfYJu' or email us at support@cohere.com with",
+  "short_summary": "",
+  "key_findings": [
+    "Plant adaptations to extreme terrestrial environments are relevant to astrobiology and space biology."
+  ],
+  "impacts": [
+    "Understanding plant adaptations can inform the search for extraterrestrial life and the study of space biology."
+  ],
+  "limitations_or_unknowns": [
+    "The limits of plant life in extreme environments are not fully understood."
+  ],
+  "knowledge_gaps": [
+    "Further research is needed to explore the mechanisms of plant adaptation and the potential for life in extreme conditions."
+  ],
+  "research_questions": [
+    "What are the physiological and molecular adaptations that enable plants to survive in extreme environments?",
+    "How do these adaptations relate to the potential for life on other planets?"
+  ],
+  "suggested_experiments_or_methods": [
+    "Conduct studies on plant species in extreme environments to identify key adaptations.",
+    "Explore the limits of plant life in controlled laboratory settings."
+  ],
+  "data_needed": [
+    "Detailed physiological and molecular data on plant adaptations in extreme environments.",
+    "Long-term ecological data on plant succession and ecosystem dynamics."
+  ],
+  "priority_score": null,
+  "related_papers": [
+    {
+      "paper_id": "515",
+      "score": 0.4563293755054474
+    },
+    {
+      "paper_id": "574",
+      "score": 0.4256436228752136
+    },
+    {
+      "paper_id": "529",
+      "score": 0.4096447825431824
+    },
+    {
+      "paper_id": "504",
+      "score": 0.40807682275772095
+    },
+    {
+      "paper_id": "587",
+      "score": 0.39040622115135193
+    },
+    {
+      "paper_id": "530",
+      "score": 0.38906776905059814
+    },
+    {
+      "paper_id": "244",
+      "score": 0.38832026720046997
+    },
+    {
+      "paper_id": "521",
+      "score": 0.38832026720046997
+    },
+    {
+      "paper_id": "556",
+      "score": 0.3853760063648224
+    },
+    {
+      "paper_id": "525",
+      "score": 0.3828522861003876
+    }
+  ]
+}

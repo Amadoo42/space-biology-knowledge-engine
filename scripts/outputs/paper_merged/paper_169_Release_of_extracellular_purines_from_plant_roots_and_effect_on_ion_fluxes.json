@@ -1,0 +1,105 @@
+{
+  "paper_id": "169",
+  "title": "Release of extracellular purines from plant roots and effect on ion fluxes",
+  "authors": [
+    "Adeeba Dark",
+    "Vadim Demidchik",
+    "Si\u00e2n L Richards",
+    "Sergey Shabala",
+    "Julia M Davies"
+  ],
+  "year": 2011,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3329368/",
+  "sections": {
+    "abstract": "Extracellular purine nucleotides appear capable of regulating plant development, defence and stress responses by acting in part as agonists of plasma membrane calcium channels. Factors stimulating ATP release include wounding, osmotic stress and elicitors. Here we show that exogenous abscisic acid and L-glutamate can also cause ATP accumulation around Arabidopsis thaliana roots. Release of ADP from root epidermis would trigger ionotropic receptor-like activity in the plasma membrane, resulting in transient elevation of cytosolic free calcium. Root epidermal protoplasts (expressing aequorin as a cytosolic free calcium reporter) can support an extracellular ADP-induced cytosolic calcium elevation in the presence of an extracellular reductant. This confirms that ADP could elicit calcium-based responses distinct to those of ATP, which have been shown previously to involve production of extracellular reactive oxygen species. Keywords: abscisic acid, ADP, ATP, calcium, channel, glutamate, root Keywords: abscisic acid, ADP, ATP, calcium, channel, glutamate, root Extracellular purine nucleotides can regulate plant cell growth, stress responses, immunity and symbiotic events. 1 , 2 Their activity at the plasma membrane elicits increased production of nitric oxide (NO), activation of NADPH oxidases to produce reactive oxygen species (ROS), and transient elevations of cytosolic free calcium ([Ca 2+ ] cyt ). 3 - 9 Although there are no equivalents to animal ionotropic or metabotropic purinoreceptor genes apparent in higher plant genomes, plant responses to extracellular purine nucleotides are sensitive to antagonists of animal purinoceptors. 1 , 10 - 12 Arabidopsis thaliana plasma membrane Ca 2+ channel activity was recently found to be activated rapidly by extracellular ADP, consistent with the presence of an ionotropic receptor. 13 Parallels with animal cells also extend to a conserved mechanism of ATP and ADP hydrolysis by extracellular apyrase, 14 plus release of ATP by exocytosis 15 and an ABC transporter. 16 ATP is released at plant wound and growth points, in response to touch, elicitors and hyperosmotic stress imposed by salts. 1 , 17 , 18 Here, wounding, hyperosmotic or sodicity stress resulted in distinct levels and time courses of ATP accumulation around excised roots of A. thaliana ( Fig. 1 ). Recovery of ATP levels to control values was evident at the 30 min time point after wounding but remained significantly elevated in response to abiotic stresses (30 min time point; NaCl, p < 0.001; sorbitol, p < 0.036, Student's t-test). The stress response hormone abscisic acid (ABA) at 1 and 10 \u03bcM also promoted ATP accumulation around excised roots ( Fig. 2A ), albeit to a lower level. Accumulation above the ethanol control was significant for both concentrations at 10 and 15 min. Application of 10 \u03bcM ABA inhibits A. thaliana primary root growth, a response involving a plasma membrane NADPH oxidase and plasma membrane proline-rich extensin-like receptor kinase (PERK4). 19 , 20 PERK4 directs the activation of plasma membrane Ca 2+ influx channels. 20 As extracellular ATP activates root epidermal plasma membrane Ca 2+ influx channels via activation of an NADPH oxidase, it becomes feasible that ABA inhibition involves ATP release and sensing upstream of NADPH oxidases and PERKs, resulting in an inhibitory Ca 2+ influx. High [Ca 2+ ] cyt can act as a \"brake\" to root hair elongation and perhaps this may also hold for elongation of primary roots. 21 Production of ROS by NADPH oxidases also promotes root cell elongation by activating plasma membrane Ca 2+ channels. 22 Thus, the dose-dependent stimulation or inhibition of growth by extracellular ATP may be effected by the levels of ROS production and channel activation."
+  },
+  "references": {
+    "1": "Tanaka K, Gilroy S, Jones AM, Stacey G. Extracellular ATP signaling in plants. Trends Cell Biol. 2010;20:601-8. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 2. Chivasa S, Murphy AM, Hamilton JM, Lindsey K, Carr JP, Slabas AR. Extracellular ATP is a regulator of pathogen defence in plants. Plant J. 2009;60:436-48. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 3. Foresi NP, Laxalt AM, Ton\u00f3n CV, Casalongu\u00e9 CA, Lamattina L. Extracellular ATP induces nitric oxide production in tomato cell suspensions. Plant Physiol. 2007;145:589-92. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 4. Wu SJ, Wu JY. Extracellular ATP-induced NO production and its dependence on membrane Ca2+ flux in Salvia miltiorrhiza hairy roots. J Exp Bot. 2008;59:4007-16. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 5. Reichler SA, Torres J, Rivera AL, Cintolesi VA, Clark G, Roux SJ. Intersection of two signaling pathways: extracellular nucleotides regulate pollen germination and pollen tube growth via nitric oxide. J Exp Bot. 2009;60:2129-38. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 6. Clark G, Wu M, Wat N, Onyirimba J, Pham T, Herz N, et al. Both the stimulation and inhibition of root hair growth induced by extracellular nucleotides in Arabidopsis are mediated by nitric oxide and reactive oxygens species. Plant Mol Biol. 2010;74:423-35. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 7. Sueldo DJ, Foresi NP, Casalongu\u00e9 CA, Lamattina L, Laxalt AM. Phosphatidic acid formation is required for extracellular ATP-mediated nitric oxide production in suspension-cultured tomato cells. New Phytol. 2010;185:909-16. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 8. Terrile MC, Ton\u00f3n C, Iglesias MJ, Lamattina L, Casalongu\u00e9 CA. Extracellular ATP and nitric oxide signaling pathways regulate redox-dependent responses associated to root hair growth in etiolated Arabidopsis seedlings. Plant Signal Behav. 2010;5:698-701. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 9. Ton\u00f3n C, Terrile MC, Iglesias MJ, Lamattina L, Casalongu\u00e9 CA. Extracellular ATP, nitric oxide and superoxide act co-ordinately to regulate hypocotyl growth in etiolated Arabidopsis seedlings. J Plant Physiol. 2010;167:540-6. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 10. Demidchik V, Nichols C, Dark AM, Olynyk M, Glover BJ, Davies JM. Is ATP a signaling agent in plants? Plant Physiol. 2003;133:456-61. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 11. Demidchik V, Shang Z, Shin R, Thompson E, Rubio L, Laohavisit A, et al. Plant extracellular ATP signaling by plasma membrane NADPH oxidase and Ca2+ channels. Plant J. 2009;58:903-13. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 12. Tanaka K, Swanson SJ, Gilroy S, Stacey G. Extracellular nucleotides elicit cytosolic free calcium oscillations in Arabidopsis. Plant Physiol. 2010;154:705-19. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 13. Demidchik V, Shang ZL, Shin R, Cola\u00e7o R, Laohavisit A, Shabala S, et al. Receptor-like activity evoked by extracellular ADP in Arabidopsis thaliana root epidermal plasma membrane. Plant Physiol. 2011;156:1375-85. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 14. Riewe D, Grosman L, Fernie AR, Wucke C, Geigenberger P. The potato-specific apyrase is apoplastically localized and has influence on gene expression, growth and development. Plant Physiol. 2008;146:1579-98. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 15. Kim SY, Sivaguru M, Stacey G. Extracellular ATP in plants: Visualisation, localization and analysis of physiological significance in growth and signaling. Plant Physiol. 2006;142:984-92. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 16. Thomas C, Rajagopal A, Windsor B, Dudler R, Lloyd A, Roux SJ. A role for ectoapyrase in xenobiotic resistance. Plant Cell. 2000;12:519-33. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 17. Kim S-H, Yang SH, Kim T-J, Han J-S, Suh J-W. Hypertonic stress increased extracellular ATP levels and the expression of stress-responsive genes in Arabidopsis thaliana seedlings. Biosci Biotechnol Biochem. 2009;73:1252-6. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 18. Weerasinghe RR, Swanson SJ, Okada SF, Garrett MB, Kim SY, Stacey G, et al. Touch induces ATP release in Arabidopsis roots that is modulated by the heterotrimeric G-protein complex. FEBS Lett. 2009;583:2521-6. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 19. Kwak JM, Mori IC, Pei Z-M, Leonhardt N, Torres MA, Dangl JL, et al. NADPH oxidase AtrbohD and AtrbohF genes function in ROS-dependent ABA signalling in Arabidopsis. EMBO J. 2003;22:2623-33. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 20. Bai L, Zhang G, Zhou Y, Zhang Z, Wang W, Du Y, et al. Plasma membrane-associated proline-rich extensin-like receptor kinase 4, a novel regulator of Ca2+ signalling, is required for abscisic acid responses in Arabidopsis thaliana. Plant J. 2009;60:314-27. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 21. Monshausen GB, Messerli MA, Gilroy S. Imaging of the yellow cameleon 3.6 indicator reveals that elevations in cytosolic Ca2+ follow oscillating increases in growth in root hairs of Arabidopsis. Plant Physiol. 2008;147:1690-8. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 22. Foreman J, Demidchik V, Bothwell JH, Mylona P, Miedema H, Torres MA, et al. Reactive oxygen species produced by NADPH oxidase regulate plant cell growth. Nature. 2003;422:442-6. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 23. Qi Z, Stephens NR, Spalding EP. Calcium entry mediated by GLR3.3, an Arabidopsis glutamate receptor with a broad agonist profile. Plant Physiol. 2006;142:963-71. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 24. Demidchik V, Essah PA, Tester M. Glutamate activates cation currents in the plasma membrane of Arabidopsis root cells. Planta. 2004;219:167-75. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 25. Lee Y-H, Foster J, Chen J, Voll LM, Weber APM, Tegeder M. AAP1 transports uncharged amino acids into roots of Arabidopsis. Plant J. 2007;50:305-19. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 26. Svennerstam H, Ganeteg U, Bellini C. N\u00e4sholm. Comprehensive screening of Arabidopsis mutants suggests the lysine histidine transporter 1 to be involved in plant uptake of amino acids. Plant Physiol. 2007;143:1853-60. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 27. Walch-Liu P, Liu L-H, Remans T, Tester M, Forde BG. Evidence that L-glutamate can act as an exogenous signal to modulate root growth and branching in Arabidopsis thaliana. Plant Cell Physiol. 2006;47:1045-57. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 28. Dinneny JR, Long TA, Wang JY, Jung JW, Mace D, Pointer S, et al. Cell identity mediates the response of Arabidopsis roots to abiotic stress. Science. 2008;320:942-5. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 29. Demidchik V, Cuin TA, Svistunenko D, Smith SJ, Miller AJ, Shabala S, et al. Arabidopsis root K+-efflux conductance activated by hydroxyl radicals: single-channel properties, genetic basis and involvement in stress-induced death. J Cell Sci. 2010;123:1468-79. doi: [ DOI ] [ PubMed ] [ Google Scholar ] Articles from Plant Signaling & Behavior are provided here courtesy of Taylor & Francis"
+  },
+  "keywords": [
+    "purines",
+    "plant roots",
+    "calcium",
+    "ATP",
+    "ADP",
+    "abscisic acid",
+    "glutamate",
+    "stress response"
+  ],
+  "short_summary": "Extracellular purines, like ATP and ADP, can regulate plant development and stress responses. This study shows that abscisic acid and glutamate cause ATP accumulation around Arabidopsis roots, triggering calcium-based responses distinct from those of ATP.",
+  "key_findings": [
+    "Abscisic acid and glutamate cause ATP accumulation around Arabidopsis roots.",
+    "ATP release triggers ionotropic receptor-like activity, resulting in calcium elevation.",
+    "ADP elicits calcium responses distinct from ATP, which involves ROS production."
+  ],
+  "impacts": [
+    "Extracellular purines regulate plant cell growth, stress responses, immunity, and symbiotic events.",
+    "ATP release activates NADPH oxidases and plasma membrane Ca2+ channels, influencing root growth and elongation."
+  ],
+  "limitations_or_unknowns": [
+    "The specific mechanisms of ATP release and sensing upstream of NADPH oxidases and PERKs are not fully understood.",
+    "The precise role of high [Ca2+] cyt as a 'brake' on root hair elongation requires further investigation."
+  ],
+  "knowledge_gaps": [
+    "The presence of animal-like ionotropic or metabotropic purinoreceptor genes in plant genomes is unclear.",
+    "The exact mechanism of ATP and ADP hydrolysis by extracellular apyrase needs further exploration."
+  ],
+  "research_questions": [
+    "How do abscisic acid and glutamate stimulate ATP release?",
+    "What are the specific ionotropic receptors activated by ADP?",
+    "Can ATP release be modulated to enhance plant stress responses?"
+  ],
+  "suggested_experiments_or_methods": [
+    "Investigate the effect of abscisic acid and glutamate on ATP release in different plant species.",
+    "Study the calcium-based responses triggered by ADP in various plant tissues.",
+    "Explore the role of NADPH oxidases and PERKs in ATP-mediated signaling pathways."
+  ],
+  "data_needed": [
+    "Quantitative data on ATP accumulation around Arabidopsis roots in response to abscisic acid and glutamate.",
+    "Calcium imaging data to visualize cytosolic free calcium elevations.",
+    "Gene expression profiles to identify potential purinoreceptor genes in plants."
+  ],
+  "priority_score": 85,
+  "related_papers": [
+    {
+      "paper_id": "330",
+      "score": 0.6794763803482056
+    },
+    {
+      "paper_id": "039",
+      "score": 0.6260452270507812
+    },
+    {
+      "paper_id": "427",
+      "score": 0.6045210957527161
+    },
+    {
+      "paper_id": "040",
+      "score": 0.6024770140647888
+    },
+    {
+      "paper_id": "017",
+      "score": 0.5987218618392944
+    },
+    {
+      "paper_id": "035",
+      "score": 0.5964213609695435
+    },
+    {
+      "paper_id": "320",
+      "score": 0.58986496925354
+    },
+    {
+      "paper_id": "015",
+      "score": 0.5862253904342651
+    },
+    {
+      "paper_id": "171",
+      "score": 0.5713318586349487
+    },
+    {
+      "paper_id": "169",
+      "score": 0.5685572624206543
+    }
+  ]
+}

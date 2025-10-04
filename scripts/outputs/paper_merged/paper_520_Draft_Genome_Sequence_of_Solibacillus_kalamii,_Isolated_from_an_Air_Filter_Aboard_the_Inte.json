@@ -1,0 +1,111 @@
+{
+  "paper_id": "520",
+  "title": "Draft Genome Sequence of Solibacillus kalamii, Isolated from an Air Filter Aboard the International Space Station",
+  "authors": [
+    "Arman Seuylemezian",
+    "Nitin K Singh",
+    "Parag Vaishampayan",
+    "Kasthuri Venkateswaran"
+  ],
+  "year": 2017,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5578834/",
+  "sections": {
+    "abstract": "We report here the draft genome of Solibacillus kalamii ISSFR-015, isolated from a high-energy particulate arrestance filter aboard the International Space Station. The draft genome sequence of this strain contains 3,809,180 bp with an estimated G+C content of 38.61%. GENOME ANNOUNCEMENT Solibacillus is a novel microbial genus characterized in 2009 by Krishnamurthi et al., who reclassified Bacillus silvestris into the genus Solibacillus , making it the type species ( 1 ). The Solibacillus genus was described as comprising Bacillus -like organisms with Gram-positive, rod-shaped cells, and round endospores formed terminally in swollen sporangia. In 2016, Poonam et al. reclassified Bacillus isronensis into the genus Solibacillus and provided an emended description of the genus Solibacillus that showed the peptidoglycan type to be A4\u03b1- l Lys- d -Glu and the fatty acid profile to contain iso-C 15:0 , C 16:1 \u03c97c alcohol, and iso-C 17:1 \u03c97c, with MK-7 being the major menaquinone and diphosphatidylglycerol, phosphatidylglycerol, phosphatidylethanolamine, and phosphatidylserine being the major polar lipids ( 2 ). Until recently, there were two bacterial species in the genus Solibacillus ( S. isronensis and S. silvestris ), and draft genomes of both species have been completed ( 3 , 4 ). In an ongoing microbiological survey from 2014 to 2017, a novel bacterial species was isolated from a high-energy particulate arrestance (HEPA) filter system aboard the International Space Station (ISS). The round spore-forming bacterium was described as Solibacillus kalamii ( 5 ), and here we present its draft genome. The HEPA filter was in service for 40 months on the ISS before being brought back to earth for further microbiological and molecular analyses ( 5 ). In this study, we characterize the draft whole-genome sequence of strain S. kalamii ISSFR-015 (NRRL 65388 T = DSM 101595 T ), which provides insight on putative genes coding for superoxide dismutase, universal stress proteins, vancomycin resistance, copper resistance, hydrogen peroxide resistance, and arsenic resistance. This evidence is suggestive of the bacterium's success in surviving the high-stress environment of the ISS and the harsh cleaning procedures during spacecraft assembly. S. kalamii strain ISSFR-015 T was sequenced following a shotgun sequencing method using the Illumina MiSeq platform with a paired-end module. A total of 12,244,464 paired-end reads were generated, and CLC Genomics Workbench version 10.0.1 was used to filter for adapter-free, high-quality reads, yielding 8,435,258 reads representing an approximate genome coverage of 332\u00d7. These reads were assembled using CLC Genomics Workbench, resulting in 28 contigs with a total size of 3,809,180 and an N 50 contig length of 199,024 bp. The largest assembled contig measured 778,658 bp. The NCBI Prokaryotic Genome Annotation Pipeline was used for annotating protein-coding genes and other functional elements present in the genome. The genome contained a total of 3,814 genes, of which 3,662 were protein-coding genes. The complete genome of strain ISSFR-015 T was 3,809,180 bp in length with an estimated G+C content of 38.61% and with 64 tRNA genes and 18 rRNA (eight 5S, six 16S, and four 23S) genes. Accession number(s). The genome sequences of S. kalamii ISSFR-015 have been deposited at DDBJ/ENA/GenBank under the accession number NHNT00000000 ."
+  },
+  "references": {
+    "1": "Krishnamurthi S, Chakrabarti T, Stackebrandt E",
+    "2": "Re-examination of the taxonomic position of Bacillus silvestris Rheims et al. 1999 and proposal to transfer it to Solibacillus gen. nov. as Solibacillus silvestris comb. nov. Int J Syst Evol Microbiol",
+    "3": "59:1054-1058. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 2. Mual P, Singh NK, Verma A, Schumann P, Krishnamurthi S, Dastager S, Mayilraj S",
+    "4": "Reclassification of Bacillus isronensis Shivaji et al. 2009 as Solibacillus isronensis comb. Nov. and emended description of genus Solibacillus Krishnamurthi et al",
+    "5": "Int J Syst Evol Microbiol",
+    "6": "66:2113-2120. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 3. Kennedy V, Van Laar TA, Aleru O, Thomas M, Ganci M, Rawat M",
+    "7": "Genome sequences of three spore-forming bacteria isolated from the feces of organically raised chickens. Genome Announc",
+    "8": "4(5):e00880-16. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 4. Morohoshi T, Tominaga Y, Someya N, Ikeda T",
+    "9": "Complete genome sequence and characterization of the N -acylhomoserine lactone-degrading gene of the potato leaf-associated Solibacillus silvestris . J Biosci Bioeng",
+    "10": "113:20-25. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 5. Checinska Sielaff A, Kumar RM, Pal D, Mayilraj S, Venkateswaran K",
+    "11": "Solibacillus kalamii sp. nov., isolated from a high-efficiency particulate arrestance filter system used in the International Space Station. Int J Syst Evol Microbiol",
+    "12": "67:896-901. doi: [ DOI ] [ PubMed ] [ Google Scholar ] Articles from Genome Announcements are provided here courtesy of American Society for Microbiology (ASM)"
+  },
+  "keywords": [
+    "Solibacillus kalamii",
+    "genome sequence",
+    "International Space Station",
+    "microbial genus",
+    "bacterial species",
+    "high-stress environment",
+    "survival"
+  ],
+  "short_summary": "The draft genome of Solibacillus kalamii, isolated from an air filter on the International Space Station, reveals genes related to stress resistance, suggesting its ability to survive the harsh conditions of space and spacecraft assembly.",
+  "key_findings": [
+    "Draft genome of Solibacillus kalamii, isolated from an air filter on the ISS",
+    "Genome contains genes coding for superoxide dismutase, universal stress proteins, and resistance to vancomycin, copper, hydrogen peroxide, and arsenic",
+    "Suggestive of the bacterium's survival in high-stress space and spacecraft assembly environments"
+  ],
+  "impacts": [
+    "Provides insight into the genetic adaptations of bacteria in extreme environments",
+    "Contributes to understanding microbial survival strategies in space"
+  ],
+  "limitations_or_unknowns": [
+    "Draft genome, further analysis required for a complete understanding",
+    "Limited information on the specific environmental conditions on the ISS"
+  ],
+  "knowledge_gaps": [
+    "Detailed analysis of the functional roles of identified genes",
+    "Understanding the specific mechanisms of stress resistance in S. kalamii"
+  ],
+  "research_questions": [
+    "How do the identified genes contribute to the bacterium's survival in space?",
+    "What are the specific environmental factors on the ISS that S. kalamii encounters?"
+  ],
+  "suggested_experiments_or_methods": [
+    "Functional genomics studies to determine gene expression and protein function",
+    "Comparative genomics with other bacterial species to identify unique adaptations"
+  ],
+  "data_needed": [
+    "Complete genome sequence of S. kalamii",
+    "Environmental data from the ISS, including temperature, radiation levels, and cleaning procedures"
+  ],
+  "priority_score": 4,
+  "related_papers": [
+    {
+      "paper_id": "558",
+      "score": 0.6405711770057678
+    },
+    {
+      "paper_id": "600",
+      "score": 0.6378275752067566
+    },
+    {
+      "paper_id": "102",
+      "score": 0.6136021614074707
+    },
+    {
+      "paper_id": "356",
+      "score": 0.6120815277099609
+    },
+    {
+      "paper_id": "557",
+      "score": 0.607659101486206
+    },
+    {
+      "paper_id": "347",
+      "score": 0.6055717468261719
+    },
+    {
+      "paper_id": "520",
+      "score": 0.5997015833854675
+    },
+    {
+      "paper_id": "155",
+      "score": 0.5956606864929199
+    },
+    {
+      "paper_id": "555",
+      "score": 0.5931943655014038
+    },
+    {
+      "paper_id": "529",
+      "score": 0.5916434526443481
+    }
+  ]
+}

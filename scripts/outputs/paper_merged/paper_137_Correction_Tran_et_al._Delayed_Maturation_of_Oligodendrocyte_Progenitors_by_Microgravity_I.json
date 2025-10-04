@@ -1,0 +1,92 @@
+{
+  "paper_id": "137",
+  "title": "Correction: Tran et al. Delayed Maturation of Oligodendrocyte Progenitors by Microgravity: Implications for Multiple Sclerosis and Space Flight. Life 2022, 12, 797",
+  "authors": [
+    "Victoria Tran",
+    "Nicholas Carpo",
+    "Sophia Shaka",
+    "Joile Zamudio",
+    "Sungshin Choi",
+    "Carlos Cepeda",
+    "Araceli Espinosa-Jeffrey"
+  ],
+  "year": 2023,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10607959/",
+  "sections": {},
+  "references": {
+    "1": "Tran V., Carpo N., Shaka S., Zamudio J., Choi S., Cepeda C., Espinosa-Jeffrey A. Delayed Maturation of Oligodendrocyte Progenitors by Microgravity: Implications for Multiple Sclerosis and Space Flight. Life. 2022;12:797. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] Articles from Life are provided here courtesy of Multidisciplinary Digital Publishing Institute (MDPI)"
+  },
+  "keywords": [
+    "microgravity",
+    "oligodendrocyte",
+    "progenitor",
+    "maturation",
+    "multiple sclerosis",
+    "space flight"
+  ],
+  "short_summary": "The study investigates the impact of microgravity on oligodendrocyte progenitor maturation, finding delayed development with potential implications for multiple sclerosis and space travel, suggesting further research is needed.",
+  "key_findings": [
+    "Delayed maturation of oligodendrocyte progenitors in microgravity"
+  ],
+  "impacts": [
+    "Implications for multiple sclerosis and space flight"
+  ],
+  "limitations_or_unknowns": [
+    "Further research needed"
+  ],
+  "knowledge_gaps": [
+    "Understanding of oligodendrocyte maturation in microgravity"
+  ],
+  "research_questions": [
+    "How does microgravity affect oligodendrocyte development?"
+  ],
+  "suggested_experiments_or_methods": [
+    "Additional studies to explore the impact on multiple sclerosis and space travel"
+  ],
+  "data_needed": [
+    "More data on oligodendrocyte maturation in microgravity"
+  ],
+  "priority_score": null,
+  "related_papers": [
+    {
+      "paper_id": "140",
+      "score": 0.8122427463531494
+    },
+    {
+      "paper_id": "141",
+      "score": 0.6990180015563965
+    },
+    {
+      "paper_id": "194",
+      "score": 0.6451675891876221
+    },
+    {
+      "paper_id": "272",
+      "score": 0.6101653575897217
+    },
+    {
+      "paper_id": "136",
+      "score": 0.6008503437042236
+    },
+    {
+      "paper_id": "137",
+      "score": 0.593019962310791
+    },
+    {
+      "paper_id": "606",
+      "score": 0.5906600952148438
+    },
+    {
+      "paper_id": "138",
+      "score": 0.5839351415634155
+    },
+    {
+      "paper_id": "287",
+      "score": 0.5763909220695496
+    },
+    {
+      "paper_id": "190",
+      "score": 0.5727955102920532
+    }
+  ]
+}

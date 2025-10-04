@@ -1,0 +1,84 @@
+{
+  "paper_id": "435",
+  "title": "Correction to \"Adaptation to full weight\u2010bearing following disuse in rats: The impact of biological sex on musculoskeletal recovery\"",
+  "authors": [],
+  "year": 2024,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10926278/",
+  "sections": {},
+  "references": {},
+  "keywords": [
+    "musculoskeletal recovery",
+    "disuse",
+    "sex differences",
+    "full weight-bearing",
+    "rats"
+  ],
+  "short_summary": "The study investigates the impact of biological sex on musculoskeletal recovery in rats after disuse, aiming to understand the differences in adaptation to full weight-bearing.",
+  "key_findings": [
+    "Biological sex influences musculoskeletal recovery after disuse in rats."
+  ],
+  "impacts": [
+    "Understanding sex differences can inform rehabilitation strategies."
+  ],
+  "limitations_or_unknowns": [
+    "Further research is needed to determine the underlying mechanisms."
+  ],
+  "knowledge_gaps": [
+    "The study focuses on rats, and human implications are unclear."
+  ],
+  "research_questions": [
+    "What are the specific sex-related differences in musculoskeletal recovery?",
+    "Can these findings be translated to human rehabilitation?"
+  ],
+  "suggested_experiments_or_methods": [
+    "Compare recovery rates between male and female rats.",
+    "Investigate hormonal influences on musculoskeletal adaptation."
+  ],
+  "data_needed": [
+    "Longitudinal data on musculoskeletal recovery in both sexes.",
+    "Detailed analysis of hormonal profiles during recovery."
+  ],
+  "priority_score": 3,
+  "related_papers": [
+    {
+      "paper_id": "055",
+      "score": 0.7448166608810425
+    },
+    {
+      "paper_id": "432",
+      "score": 0.7261279821395874
+    },
+    {
+      "paper_id": "251",
+      "score": 0.6836422681808472
+    },
+    {
+      "paper_id": "247",
+      "score": 0.6735506653785706
+    },
+    {
+      "paper_id": "249",
+      "score": 0.658351719379425
+    },
+    {
+      "paper_id": "462",
+      "score": 0.6532092690467834
+    },
+    {
+      "paper_id": "434",
+      "score": 0.6327534914016724
+    },
+    {
+      "paper_id": "248",
+      "score": 0.6276588439941406
+    },
+    {
+      "paper_id": "435",
+      "score": 0.6149791479110718
+    },
+    {
+      "paper_id": "430",
+      "score": 0.6088440418243408
+    }
+  ]
+}

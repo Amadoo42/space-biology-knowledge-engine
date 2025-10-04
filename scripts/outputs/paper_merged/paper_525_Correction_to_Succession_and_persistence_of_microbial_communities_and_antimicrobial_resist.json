@@ -1,0 +1,89 @@
+{
+  "paper_id": "525",
+  "title": "Correction to: Succession and persistence of microbial communities and antimicrobial resistance genes associated with International Space Station environmental surfaces",
+  "authors": [
+    "Nitin Kumar Singh",
+    "Jason M Wood",
+    "Fathi Karouia",
+    "Kasthuri Venkateswaran"
+  ],
+  "year": 2018,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6280456/",
+  "sections": {},
+  "references": {
+    "1": "Singh NK, et al. Succession and persistence of microbial communities and antimicrobial resistance genes associated with International Space Station environmental surfaces. Microbiome. 2018;6:204. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] Articles from Microbiome are provided here courtesy of BMC"
+  },
+  "keywords": [
+    "microbial communities",
+    "antimicrobial resistance",
+    "space station",
+    "environmental surfaces",
+    "succession",
+    "persistence"
+  ],
+  "short_summary": "The study investigates the succession and persistence of microbial communities and antimicrobial resistance genes on International Space Station surfaces, highlighting the importance of understanding microbial dynamics in extreme environments.",
+  "key_findings": [
+    "Succession and persistence of microbial communities and antimicrobial resistance genes on ISS surfaces"
+  ],
+  "impacts": [
+    "Understanding microbial dynamics in extreme environments"
+  ],
+  "limitations_or_unknowns": [
+    "N/A"
+  ],
+  "knowledge_gaps": [
+    "N/A"
+  ],
+  "research_questions": [
+    "How do microbial communities and antimicrobial resistance genes behave in extreme environments like the ISS?"
+  ],
+  "suggested_experiments_or_methods": [
+    "Further research on microbial dynamics in space"
+  ],
+  "data_needed": [
+    "Microbial community and antimicrobial resistance gene data from ISS surfaces"
+  ],
+  "priority_score": 3,
+  "related_papers": [
+    {
+      "paper_id": "555",
+      "score": 0.7886098623275757
+    },
+    {
+      "paper_id": "557",
+      "score": 0.7882581949234009
+    },
+    {
+      "paper_id": "167",
+      "score": 0.7741615772247314
+    },
+    {
+      "paper_id": "525",
+      "score": 0.7513326406478882
+    },
+    {
+      "paper_id": "552",
+      "score": 0.7490897178649902
+    },
+    {
+      "paper_id": "515",
+      "score": 0.7299304008483887
+    },
+    {
+      "paper_id": "244",
+      "score": 0.7265685796737671
+    },
+    {
+      "paper_id": "521",
+      "score": 0.7265685796737671
+    },
+    {
+      "paper_id": "544",
+      "score": 0.7248271703720093
+    },
+    {
+      "paper_id": "558",
+      "score": 0.7030206918716431
+    }
+  ]
+}

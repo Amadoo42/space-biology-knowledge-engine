@@ -1,0 +1,98 @@
+{
+  "paper_id": "111",
+  "title": "Biological horizons: pioneering open science in the cosmos",
+  "authors": [
+    "Sylvain V Costes",
+    "Chelle L Gentemann",
+    "Steven H Platts",
+    "Lisa A Carnell"
+  ],
+  "year": 2024,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11167097/",
+  "sections": {},
+  "references": {
+    "1": "Berrios DC, Galazka J, Grigorev K, Gebre S, Costes SV. NASA GeneLab: interfaces for the exploration of space omics data. Nucleic Acids Res. 2021;49:D1515-D1522. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 2. Scott RT, et al. Advancing the integration of biosciences data sharing to further enable space exploration. Cell Rep. 2020;33:108441. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 3. Ray S, et al. GeneLab: Omics database for spaceflight experiments. Bioinformatics. 2019;35:1753-1759. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 4. Afshinnekoo E, et al. Fundamental biological features of spaceflight: advancing the field to enable deep-space exploration. Cell. 2020;183:1162-1184. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 5. Gentemann C. Why NASA and federal agencies are declaring this the Year of Open Science. Nature. 2023;613:217. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 6. Berrios DC, Beheshti A, Costes SV. FAIRness and usability for open-access omics data systems. AMIA Annu Symp. Proc. 2018;2018:232-241. [ PMC free article ] [ PubMed ] [ Google Scholar ] 7. Mason, C. E. et al. A second space age: omics, platforms, and medicine across orbits. Nature. 2024 (in press). [ DOI ] [ PMC free article ] [ PubMed ] 8. Sanders LM, et al. Biological research and self-driving labs in deep space supported by artificial intelligence. Nat. Mach. Intell. 2023;5:208-219. doi: [ DOI ] [ Google Scholar ] 9. Scott RT, et al. Biomonitoring and precision health in deep space supported by artificial intelligence. Nat. Mach. Intell. 2023;5:196-207. doi: [ DOI ] [ Google Scholar ] Articles from Nature Communications are provided here courtesy of Nature Publishing Group"
+  },
+  "keywords": [
+    "open science",
+    "astronomy",
+    "biology",
+    "space exploration",
+    "research",
+    "collaboration",
+    "innovation",
+    "discovery"
+  ],
+  "short_summary": "This initiative promotes open science practices in astronomy and biology, fostering collaboration and innovation to advance our understanding of the cosmos and its biological phenomena.",
+  "key_findings": [
+    "Advancing open science practices in astronomy and biology",
+    "Fostering collaboration and innovation for space exploration"
+  ],
+  "impacts": [
+    "Enhanced understanding of biological phenomena in the cosmos",
+    "Facilitating data sharing and integration for space research"
+  ],
+  "limitations_or_unknowns": [
+    "Potential challenges in data standardization and interoperability",
+    "Need for further development of artificial intelligence for biomonitoring and precision health in deep space"
+  ],
+  "knowledge_gaps": [
+    "Understanding the fundamental biological features of spaceflight",
+    "Exploring the interfaces for space omics data exploration"
+  ],
+  "research_questions": [
+    "How can open science practices be effectively implemented in astronomy and biology?",
+    "What are the key challenges and opportunities for data sharing and integration in space research?"
+  ],
+  "suggested_experiments_or_methods": [
+    "Develop and implement open-access omics data systems",
+    "Utilize artificial intelligence for biomonitoring and precision health in deep space"
+  ],
+  "data_needed": [
+    "Spaceflight omics data",
+    "Biological research data from deep space missions"
+  ],
+  "priority_score": 85,
+  "related_papers": [
+    {
+      "paper_id": "595",
+      "score": 0.696315348148346
+    },
+    {
+      "paper_id": "105",
+      "score": 0.6477726697921753
+    },
+    {
+      "paper_id": "111",
+      "score": 0.6142619252204895
+    },
+    {
+      "paper_id": "298",
+      "score": 0.5951372385025024
+    },
+    {
+      "paper_id": "112",
+      "score": 0.5951371192932129
+    },
+    {
+      "paper_id": "114",
+      "score": 0.5792067050933838
+    },
+    {
+      "paper_id": "601",
+      "score": 0.5792067050933838
+    },
+    {
+      "paper_id": "294",
+      "score": 0.5535860061645508
+    },
+    {
+      "paper_id": "108",
+      "score": 0.510394811630249
+    },
+    {
+      "paper_id": "183",
+      "score": 0.4590720534324646
+    }
+  ]
+}
