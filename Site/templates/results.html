@@ -1,0 +1,49 @@
+<!-- templates/results.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Results - NASA Bioscience Engine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='st.css') }}">
+</head>
+<body>
+  <div class="main-content">
+    <h1 class="logo">NASA Bioscience Engine</h1>
+    <p class="tagline">Search results for "{{ query }}"</p>
+
+    {% if error %}
+      <div class="error-message"><strong>Error:</strong> {{ error }}</div>
+    {% endif %}
+
+    {% if results %}
+      <div class="results">
+        <div class="result-count">
+          Found {{ results|length }} results
+        </div>
+        <ul class="results-list">
+          {% for res in results %}
+            <li>
+              <a href="{{ url_for('paper_detail', paper_id=res.paper_id) }}">{{ res.title }}</a> <br>
+              (Published: {{ res.year }}, Relevance: {{ (res.score * 100)|round(1) }}%) <br><br>
+              <strong>Authors:</strong> {{ res.authors_preview|join(', ') }} <br>
+              <em>{{ res.abstract_preview }}</em>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% else %}
+      <p class="no-results">No results found for "{{ query }}"</p>
+    {% endif %}
+
+    {% if chart_data %}
+      <div style="width:400px; margin-top:20px;">
+        <canvas id="pubChart"></canvas>
+      </div>
+      <script>
+        window.chartData = {{ chart_data|tojson }};
+      </script>
+      <script src="{{ url_for('static', filename='js/bar.js') }}"></script>
+    {% endif %}
+  </div>
+</body>
+</html>
