@@ -381,8 +381,8 @@ def search():
             chart_data = {year: counter.get(year, 0) for year in range(current_year - 7, current_year + 1)}
 
         except Exception as e:
-            return render_template("index.html", results=[], query=query, error=str(e))
-    return render_template("index.html", results=results, query=query, chart_data=chart_data)
+            return render_template("results.html", results=[], query=query, error=str(e))
+    return render_template("results.html", results=results, query=query, chart_data=chart_data)
 
 @app.route("/paper/<paper_id>", methods=["GET"])
 def paper_detail(paper_id):

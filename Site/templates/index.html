@@ -1,24 +1,21 @@
+<!-- templates/index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>NASA Bioscience Engine</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='st.css') }}">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  
 </head>
 <body>
-
   <div class="main-content">
     <div class="search-container">
       <h1 class="logo">NASA Bioscience Engine</h1>
       <p class="tagline">Explore the Frontiers of Space Biology</p>
       <div class="search-input-group">
-        <form action="/search" method="GET" class="search-form">
-          <input class="search-bar" type="text" name="q" placeholder="Search the database..." value="{{ query or '' }}" required />
+        <form action="{{ url_for('search') }}" method="GET" class="search-form">
+          <input class="search-bar" type="text" name="q" placeholder="Search the database..." required />
+          <button class="filter-button" id="filterBtn"><span>⚙️</span></button>
         </form>
-        <button class="filter-button" id="filterBtn"><span>⚙️</span></button>
         <div class="dropdown-menu" id="filterDropdown">
           <label><input type="checkbox" name="filter" value="experiments"> Experiments</label>
           <label><input type="checkbox" name="filter" value="publications"> Publications</label>
@@ -27,65 +24,7 @@
         </div>
       </div>
     </div>
-
-    {% if error %}
-    <div class="error-message">
-      <strong>Error:</strong> {{ error }}
-    </div>
-    {% endif %}
-
-    {% if results is not none %}
-    <div class="results">
-          {% if results %}
-            <div class="result-count">
-              Found {{ results|length }} results for "{{ query }}"
-            </div>
-            
-
-            <ul class="results-list">
-              {% for result in results %}
-                <li class="result-item">
-                  <!-- <a href="/paper/{{ result.paper_id }}" class="result-link">{{ result.title }}</a>
-                  <span class="result-score">Score: {{ result.score }}</span>
-                   -->
-                  {% if results %}
-                    <ul>
-                      {% for res in results %}
-                        <li>
-                          <a href="{{ url_for('paper_detail', paper_id=res.paper_id) }}">{{ res.title }}</a> <br>
-                          (Published: {{ res.year }}, Relavance: {{ (res.score * 100) | round(1) }}%) <br><br>
-                          <strong>Authors:</strong> {{ res.authors_preview|join(', ') }} <br>
-                          <em>{{ res.abstract_preview }}</em>
-                        </li>
-                      {% endfor %}
-                    </ul>
-                  {% endif %}
-
-                </li>
-              {% endfor %}
-            </ul>
-
-        {% else %}
-            <p class="no-results">No results found for "{{ query }}"</p>
-        {% endif %}
-    </div>
-    {% endif %}
   </div>
-  {% if chart_data %}
-  <div style="width:400px; margin-top:20px;">
-    <canvas id="pubChart"></canvas>
-  </div>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  
-  {% endif %}
-
   <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
-  <script>
-  // This makes chart_data available to external JS
-  window.chartData = {{ chart_data|tojson }};
-</script>
-<script src="{{ url_for('static', filename='js/bar.js') }}"></script>
-
-
 </body>
 </html>
