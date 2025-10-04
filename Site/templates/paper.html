@@ -25,6 +25,8 @@
             border-radius: 15px;
             padding: 40px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            /* Added position relative for absolute positioning of the button */
+            position: relative;
         }
 
         .back-link {
@@ -39,11 +41,41 @@
             text-decoration: underline;
         }
 
+        /* --- NEW BUTTON STYLES --- */
+        .compare-button {
+            position: absolute; /* Allows precise positioning relative to .container */
+            top: 10px; /* Moves it 10px from the top edge of the container */
+            right: 10px; /* Moves it 10px from the right edge of the container */
+            display: inline-block;
+            
+            /* Blue/White Mix Styling */
+            background: #e8eaf6; /* Light Blue Background */
+            color: #667eea; /* Primary Blue Text */
+            border: 2px solid #667eea; /* Blue Border */
+            
+            padding: 8px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: background 0.3s, color 0.3s;
+            z-index: 10; /* Ensure it's above other elements if needed */
+        }
+        
+        .compare-button:hover {
+            background: #667eea; /* Invert colors on hover */
+            color: white;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.4);
+        }
+        /* --- END NEW BUTTON STYLES --- */
+
         h1 {
             color: #333;
             margin-bottom: 20px;
             font-size: 2em;
             line-height: 1.3;
+            /* Added margin-top to clear space for the absolute button */
+            margin-top: 20px;
         }
 
         .meta {
@@ -158,6 +190,10 @@
 </head>
 <body>
     <div class="container">
+        
+        <a href="/compare/{{ paper.paper_id }}" class="compare-button">
+    🔬 Compare Papers
+    </a>
         <a href="/" class="back-link">← Back to Search</a>
         
         <h1>{{ paper.title }}</h1>

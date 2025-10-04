@@ -1,4 +1,4 @@
-from flask import Flask, request, render_template, jsonify
+from flask import Flask, request, render_template, jsonify, redirect, url_for
 import sqlite3
 import os
 import numpy as np
@@ -6,6 +6,68 @@ import json
 from functools import lru_cache
 import pickle
 from typing import Dict, List, Tuple, Optional
+import cohere
+from dotenv import load_dotenv
+
+
+# Load API key from .env
+load_dotenv()
+
+api_key = os.getenv("CO_API_KEY")
+
+# Check for API key and initialize Cohere client
+co = None
+if api_key:
+    try:
+        co = cohere.Client(api_key)
+    except Exception as e:
+        print(f"Error initializing Cohere client: {e}")
+else:
+    print("CO_API_KEY not found in .env. Stance detection will be disabled.")
+
+def stance_detection(paragraph1: str, paragraph2: str) -> dict:
+    """
+    Detects stance of paragraph2 with respect to paragraph1 using Cohere.
+    Returns a dictionary with stance label and explanation.
+    """
+    if not co:
+        return {
+            "stance": "DISABLED",
+            "explanation": "Cohere API client is not initialized. Check CO_API_KEY in .env."
+        }
+        
+    prompt = f"""
+    You are a research assistant.
+    Determine the stance of Paragraph 2 with respect to Paragraph 1.
+    Only classify as one of: "agree", "disagree", or "neutral".
+    Then explain briefly why.
+
+    Paragraph 1: {paragraph1}
+
+    Paragraph 2: {paragraph2}
+    """
+
+    resp = co.chat(
+        model="command-r-08-2024",
+        message=prompt,
+        temperature=0.2,
+    )
+
+    # Basic cleanup and parsing
+    text = resp.text.strip()
+    lines = text.split('\n')
+    stance_line = lines[0].strip() if lines else "Neutral"
+    
+    # Simple logic to isolate the stance label
+    if stance_line.lower().startswith(("agree", "disagree", "neutral")):
+        stance_label = stance_line.split(':')[0].strip()
+    else:
+        stance_label = stance_line
+
+    return {
+        "stance": stance_label,
+        "explanation": text
+    }
 
 app = Flask(__name__)
 
@@ -43,6 +105,13 @@ def get_db_connection():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
+
+# --- Utility Function for Abstract ---
+def get_abstract_by_id(paper_id: str) -> Optional[str]:
+    """Retrieves the abstract of a paper by its ID."""
+    if papers_by_id and paper_id in papers_by_id:
+        return papers_by_id[paper_id].get("abstract")
+    return None
 
 # --- Precompute paper features for faster scoring ---
 def precompute_paper_features(papers_list):
@@ -532,6 +601,100 @@ def paper_detail(paper_id):
         return render_template("paper.html", paper=paper)
     else:
         return "Paper not found", 404
+
+# --- NEW COMPARISON ROUTES ---
+
+@app.route("/compare/<paper1_id>", methods=["GET"])
+def compare_selection(paper1_id):
+    """
+    Step 1: Displays a page allowing the user to search for a second paper (paper2).
+    """
+    initialize_search_engine()
+
+    if not papers_by_id or paper1_id not in papers_by_id:
+        return "First paper not found", 404
+
+    paper1_title = papers_by_id[paper1_id].get("title", "Untitled Paper 1")
+    
+    # We pass paper1_id to the template so it can be used in subsequent requests
+    return render_template("compare_selection.html", 
+                           paper1_id=paper1_id, 
+                           paper1_title=paper1_title)
+
+@app.route("/search_compare/<paper1_id>", methods=["GET"])
+def search_compare_api(paper1_id):
+    """
+    Step 2: API endpoint to search for the second paper from the selection page.
+    Returns JSON results.
+    """
+    query = request.args.get("q", "").strip()
+
+    if not query:
+        return jsonify({"results": []})
+    
+    try:
+        # Use existing scoring function
+        top_results = score_papers_optimized(query, top_n=10)
+        results = [{
+            "paper_id": r[1].get("paper_id"),
+            "title": r[1].get("title", "Untitled"),
+            "year": r[1].get("year"),
+            "abstract": r[1].get("abstract", "")[:200] + "..." # Snippet for display
+        } for r in top_results if r[1].get("paper_id") != paper1_id] # Exclude paper1
+
+        return jsonify({"results": results})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/compare_results/<paper1_id>/<paper2_id>", methods=["GET"])
+def compare_results(paper1_id, paper2_id):
+    """
+    Step 3: Fetches both papers, runs stance_detection, and displays the result.
+    """
+    initialize_search_engine()
+
+    p1 = papers_by_id.get(paper1_id)
+    p2 = papers_by_id.get(paper2_id)
+
+    if not p1 or not p2:
+        return "One or both papers not found", 404
+
+    abstract1 = get_abstract_by_id(paper1_id)
+    abstract2 = get_abstract_by_id(paper2_id)
+    
+    if not abstract1 or not abstract2:
+        return "One or both papers are missing an abstract for comparison", 500
+
+    try:
+        # Run the LLM tool
+        stance_result = stance_detection(abstract1, abstract2)
+    except Exception as e:
+        # Fallback if LLM call fails
+        stance_result = {
+            "stance": "ERROR",
+            "explanation": f"Failed to run stance detection: {e}"
+        }
+
+    # Prepare data for rendering
+    data = {
+        "paper1_id": paper1_id,
+        "paper2_id": paper2_id,
+        "paper1": {
+            "title": p1.get("title"), 
+            "abstract": abstract1
+        },
+        "paper2": {
+            "title": p2.get("title"), 
+            "abstract": abstract2
+        },
+        "stance": stance_result
+    }
+
+    return render_template("compare_results.html", data=data)
+
+# --- END NEW COMPARISON ROUTES ---
+
 
 @app.route("/api/search", methods=["GET"])
 def api_search():
