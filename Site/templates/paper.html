@@ -206,7 +206,7 @@ h1 {
 </head>
 <body>
     <div class="container">
-        <a href="/compare/{{ paper.paper_id }}" class="compare-button">🔬 Compare Papers</a>
+        <!-- <a href="/compare/{{ paper.paper_id }}" class="compare-button">🔬 Compare Papers</a> -->
         <a href="/" class="back-link">← Back to Search</a>
 
         <h1>{{ paper.title }}</h1>
@@ -229,26 +229,36 @@ h1 {
             ("Data Needed", paper.data_needed)
         ] %}
 
+        <!-- ...existing code... -->
         {% for title, content in structured_sections %}
             {% if content %}
             <div class="section">
                 <h2>{{ title }}</h2>
                 {% if content is iterable and not content|string %}
                     {% set clean_content = content | map('string') | join(' ') %}
-                    <p>{{ clean_content | replace('[','') | replace(']','') | replace('"','') }}</p>
+                    <p>{{ clean_content | replace('[','') | replace(']','') | replace('"','') | replace("'",'') }}</p>
                 {% else %}
-                    <p>{{ content | replace('[','') | replace(']','') | replace('"','') }}</p>
+                    <p>{{ content | replace('[','') | replace(']','') | replace('"','') | replace("'",'') }}</p>
                 {% endif %}
             </div>
             {% endif %}
         {% endfor %}
+        <!-- ...existing code... -->
 
         {% if paper.refers %}
         <div class="section">
             <h2>References ({{ paper.refers|length }})</h2>
             <div class="references">
                 {% for ref in paper.refers[:10] %}
-                <div class="reference-item">{{ ref }}</div>
+                <div class="reference-item">
+                    {% if ref.title %}
+                        <a href="/paper/{{ ref.paper_id }}" style="color:#8c9eff; text-decoration:none;">
+                            {{ ref.title }}
+                        </a>
+                    {% else %}
+                        Paper ID: {{ ref.paper_id }}
+                    {% endif %}
+                </div>
                 {% endfor %}
                 {% if paper.refers|length > 10 %}
                 <div class="reference-item" style="text-align: center; color: #666;">
@@ -286,6 +296,27 @@ h1 {
             <a href="{{ paper.url }}" target="_blank" class="url-link">View Original Paper →</a>
         </div>
         {% endif %}
+
+        {% if paper.related_papers %}
+        <div class="section">
+            <h2>Related Papers ({{ paper.related_papers|length }})</h2>
+            <div class="references">
+            {% for rel in paper.related_papers %}
+            <div class="reference-item">
+                {% if rel.title %}
+                <a href="/paper/{{ rel.paper_id }}" style="color:#8c9eff; text-decoration:none;">
+                    {{ rel.title }}
+                </a>
+                {% else %}
+                Paper ID: {{ rel.paper_id }}
+                {% endif %}
+            </div>
+            {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+
     </div>
 </body>
 </html>

@@ -13,6 +13,12 @@
 }
 
 body {
+    background-image: url('{{ url_for("static", filename="earth.jpg") }}');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -75,11 +81,12 @@ body {
 
 .tagline {
     font-size: 1.1rem;
-    color: #0A84FF; /* NASA Blue accent */
+    color: #FFD700; /* Gold for good contrast with Earth image */
     margin-bottom: 40px;
     letter-spacing: 1px;
     font-weight: 300;
 }
+
 
 /* --- SEARCH GROUP STYLES --- */
 .search-input-group {
@@ -271,3 +278,4 @@ body {
     font-size: 1.1rem;
     padding: 15px 0;
 }
+

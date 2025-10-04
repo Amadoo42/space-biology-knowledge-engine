@@ -60,15 +60,22 @@ def precompute_paper_features(papers_list):
             feat['authors'] = []
         # References count
         try:
-            feat['refs_count'] = len(json.loads(paper.get("refers", "[]")))
+            refs_raw = paper.get("refers", "[]")
+            # 'refers' might be dict or list; treat missing/invalid as empty list
+            refs_list = json.loads(refs_raw) if isinstance(refs_raw, str) else refs_raw
+            feat['refs_count'] = len(refs_list) if isinstance(refs_list, (list, dict)) else 0
         except:
             feat['refs_count'] = 0
         # Text fields
         feat['title_lower'] = (paper.get("title") or "").lower()
         feat['title_words'] = feat['title_lower'].split()
+        # abstract may be stored inside sections; backend uses paper.get('abstract') elsewhere so keep both
         feat['abstract_lower'] = (paper.get("abstract") or "").lower()
         # Recency
-        year = paper.get("year") or 2000
+        try:
+            year = int(paper.get("year") or 2000)
+        except:
+            year = 2000
         if year >= 2020: feat['recency'] = 1.0
         elif year >= 2015: feat['recency'] = 0.8
         elif year >= 2010: feat['recency'] = 0.6
@@ -96,7 +103,7 @@ def load_papers_and_embeddings():
     try:
         cur.execute("SELECT * FROM papers")
         rows = cur.fetchall()
-        rows = [dict(row) for row in rows]  # <-- convert Row objects to dicts
+        rows = [dict(row) for row in rows]  # convert Row objects to dicts
 
         try:
             cur.execute("SELECT paper_id, embedding FROM embeddings")
@@ -109,24 +116,52 @@ def load_papers_and_embeddings():
         for emb_row in embedding_rows:
             try:
                 emb_dict[emb_row["paper_id"]] = np.frombuffer(emb_row["embedding"], dtype=np.float32)
-            except:
+            except Exception:
                 pass
 
         paper_list, corpus_list = [], []
         for paper in rows:
+            # Normalize sections & abstract
             try:
-                sections = json.loads(paper.get("sections", "{}"))
+                sections = json.loads(paper.get("sections", "{}")) if isinstance(paper.get("sections", ""), str) else paper.get("sections", {}) or {}
             except:
                 sections = {}
+            # populate abstract from sections if not present
+            if not paper.get("abstract") and isinstance(sections, dict):
+                paper["abstract"] = sections.get("abstract", "")
+
+            # parse keywords safely
             try:
-                keywords = json.loads(paper.get("keywords", "[]"))
+                keywords = json.loads(paper.get("keywords", "[]")) if isinstance(paper.get("keywords", ""), str) else paper.get("keywords", []) or []
             except:
                 keywords = []
+
+            # parse refers safely (may be dict or list)
+            try:
+                refers = json.loads(paper.get("refers", "[]")) if isinstance(paper.get("refers", ""), str) else paper.get("refers", []) or []
+            except:
+                refers = []
+
+            # parse related_papers (new field) if present; ensure it's list of dicts
+            related_raw = paper.get("related_papers", None)
+            related = []
+            if related_raw:
+                try:
+                    # If it's stored as JSON string
+                    related = json.loads(related_raw) if isinstance(related_raw, str) else related_raw
+                    if not isinstance(related, list):
+                        related = []
+                except:
+                    related = []
+            # store parsed related_papers into the paper dict for use later
+            paper['related_papers'] = related
+
+            # Build small corpus text for BM25
             text_blob = " ".join([
-                paper.get("title", ""),
-                paper.get("abstract", ""),
+                paper.get("title", "") or "",
+                paper.get("abstract", "") or "",
                 " ".join(keywords),
-                " ".join(sections.values())
+                " ".join([v for v in sections.values() if isinstance(v, str)])
             ])
             corpus_list.append(text_blob.lower().split())
             paper_list.append(paper)
@@ -137,7 +172,7 @@ def load_papers_and_embeddings():
         try:
             with open(CACHE_PATH, 'wb') as f:
                 pickle.dump({'papers': paper_list, 'corpus': corpus_list, 'embeddings': emb_dict}, f)
-        except:
+        except Exception:
             pass
 
         print(f"Loaded {len(paper_list)} papers with {len(emb_dict)} embeddings")
@@ -196,8 +231,11 @@ def score_papers_optimized(query: str, top_n: int = 20) -> List[Tuple]:
             pid = p.get("paper_id")
             if pid in embeddings_dict:
                 emb = embeddings_dict[pid]
-                cosine_sim = np.dot(query_embedding, emb) / (np.linalg.norm(query_embedding) * np.linalg.norm(emb))
-                semantic_scores[i] = ((cosine_sim+1)/2)**1.5
+                # avoid zero-division
+                denom = (np.linalg.norm(query_embedding) * np.linalg.norm(emb))
+                if denom > 0:
+                    cosine_sim = np.dot(query_embedding, emb) / denom
+                    semantic_scores[i] = ((cosine_sim+1)/2)**1.5
 
     scores = []
     for i, (paper, features) in enumerate(zip(papers, precomputed_features)):
@@ -272,13 +310,16 @@ def calculate_paper_similarity(p1_id,p2_id,use_semantic=True,use_citations=True,
     if use_semantic and embeddings_dict:
         if p1_id in embeddings_dict and p2_id in embeddings_dict:
             emb1 = embeddings_dict[p1_id]; emb2 = embeddings_dict[p2_id]
-            sims["semantic"]=(np.dot(emb1,emb2)/(np.linalg.norm(emb1)*np.linalg.norm(emb2))+1)/2
+            denom = (np.linalg.norm(emb1)*np.linalg.norm(emb2))
+            sims["semantic"] = (np.dot(emb1,emb2)/denom+1)/2 if denom>0 else 0
         else: sims["semantic"]=0
     # Citation
     if use_citations:
         try:
-            refs1=set(json.loads(p1.get("refers","[]")))
-            refs2=set(json.loads(p2.get("refers","[]")))
+            refs1_raw = p1.get("refers","[]")
+            refs2_raw = p2.get("refers","[]")
+            refs1 = set(json.loads(refs1_raw)) if isinstance(refs1_raw, str) else set(refs1_raw or [])
+            refs2 = set(json.loads(refs2_raw)) if isinstance(refs2_raw, str) else set(refs2_raw or [])
             if refs1 or refs2:
                 sims["citation"]=len(refs1&refs2)/len(refs1|refs2)
             else:
@@ -287,19 +328,20 @@ def calculate_paper_similarity(p1_id,p2_id,use_semantic=True,use_citations=True,
     # Keyword
     if use_keywords:
         try:
-            kw1=set(kw.lower() for kw in json.loads(p1.get("keywords","[]")))
-            kw2=set(kw.lower() for kw in json.loads(p2.get("keywords","[]")))
+            kw1 = set(kw.lower() for kw in (json.loads(p1.get("keywords","[]")) if isinstance(p1.get("keywords",""), str) else (p1.get("keywords") or [])))
+            kw2 = set(kw.lower() for kw in (json.loads(p2.get("keywords","[]")) if isinstance(p2.get("keywords",""), str) else (p2.get("keywords") or [])))
             sims["keyword"]=len(kw1&kw2)/len(kw1|kw2) if kw1|kw2 else 0
         except: sims["keyword"]=0
     # Authors
     if use_authors:
         try:
-            auth1=set(a.lower() for a in json.loads(p1.get("authors","[]")))
-            auth2=set(a.lower() for a in json.loads(p2.get("authors","[]")))
+            auth1=set(a.lower() for a in (json.loads(p1.get("authors","[]")) if isinstance(p1.get("authors",""),str) else (p1.get("authors") or [])))
+            auth2=set(a.lower() for a in (json.loads(p2.get("authors","[]")) if isinstance(p2.get("authors",""),str) else (p2.get("authors") or [])))
             sims["author"]=1.0 if auth1&auth2 else 0
         except: sims["author"]=0
     # Temporal
-    y1=p1.get("year") or 2000; y2=p2.get("year") or 2000
+    y1 = int(p1.get("year") or 2000) if p1.get("year") else 2000
+    y2 = int(p2.get("year") or 2000) if p2.get("year") else 2000
     sims["temporal"]=max(0,1-abs(y1-y2)/10)
     weights={"semantic":0.4,"citation":0.25,"keyword":0.2,"author":0.1,"temporal":0.05}
     sims["overall"]=np.clip(sum(sims.get(k,0)*w for k,w in weights.items()),0,1)
@@ -308,13 +350,36 @@ def calculate_paper_similarity(p1_id,p2_id,use_semantic=True,use_citations=True,
 # --- Cached similar papers ---
 @lru_cache(maxsize=1000)
 def get_similar_papers(paper_id,top_n=10,min_similarity=0.3):
+    """
+    Fast path: if the paper has a parsed 'related_papers' list (precomputed), use that.
+    Otherwise, compute similarity across the corpus (existing behavior).
+    """
     if not papers_by_id or paper_id not in papers_by_id: return []
-    sims=[]
+
+    # Fast path: use stored related_papers if present
+    p = papers_by_id[paper_id]
+    stored = p.get("related_papers") or []
+    if isinstance(stored, list) and len(stored) > 0:
+        sims = []
+        for entry in stored:
+            try:
+                other_id = entry.get("paper_id") or entry.get("id") or entry.get("paper")  # tolerant keys
+                score = float(entry.get("score", 0))
+                if other_id and other_id in papers_by_id and score >= min_similarity:
+                    sims.append((other_id, score, {"precomputed": True}))
+            except:
+                continue
+        sims.sort(key=lambda x: x[1], reverse=True)
+        return sims[:top_n]
+
+    # Fallback: compute similarities on the fly
+    sims = []
     for other_id in papers_by_id:
-        if other_id!=paper_id:
-            s=calculate_paper_similarity(paper_id,other_id)
-            if s["overall"]>=min_similarity: sims.append((other_id,s["overall"],s))
-    sims.sort(key=lambda x:x[1],reverse=True)
+        if other_id != paper_id:
+            s = calculate_paper_similarity(paper_id, other_id)
+            if s["overall"] >= min_similarity:
+                sims.append((other_id, s["overall"], s))
+    sims.sort(key=lambda x: x[1], reverse=True)
     return sims[:top_n]
 
 # --- Knowledge graph ---
@@ -339,13 +404,11 @@ def home():
 
 
 @app.route("/search", methods=["GET"])
-@app.route("/search", methods=["GET"])
-@app.route("/search", methods=["GET"])
 def search():
     query = request.args.get("q", "").strip()
     results = []
     chart_data = {}
-    
+
     if query:
         try:
             top_results = score_papers_optimized(query, top_n=20)
@@ -357,14 +420,14 @@ def search():
                     authors = json.loads(paper.get("authors") or "[]")
                 except:
                     authors = []
-                
+
                 # Keep at most 2 authors
                 authors_preview = authors[:2]
-                
+
                 # Abstract preview (first 200 chars)
                 abstract = paper.get("abstract", "")
                 abstract_preview = (abstract[:200] + "...") if len(abstract) > 200 else abstract
-                
+
                 results.append({
                     "title": paper.get("title", "Untitled"),
                     "paper_id": paper.get("paper_id"),
@@ -387,20 +450,84 @@ def search():
 @app.route("/paper/<paper_id>", methods=["GET"])
 def paper_detail(paper_id):
     if papers_by_id and paper_id in papers_by_id:
-        paper=papers_by_id[paper_id].copy()
-        paper["authors"]=json.loads(paper.get("authors","[]"))
-        paper["keywords"]=json.loads(paper.get("keywords","[]"))
-        paper["sections"]=json.loads(paper.get("sections","{}"))
-        paper["refers"]=json.loads(paper.get("refers","[]"))
-        # Structured fields
+        # copy to avoid mutating cached object
+        paper = papers_by_id[paper_id].copy()
+
+        # Basic structured parsing
+        try:
+            paper["authors"] = json.loads(paper.get("authors","[]")) if isinstance(paper.get("authors",""), str) else (paper.get("authors") or [])
+        except:
+            paper["authors"] = paper.get("authors") or []
+
+        try:
+            paper["keywords"] = json.loads(paper.get("keywords","[]")) if isinstance(paper.get("keywords",""), str) else (paper.get("keywords") or [])
+        except:
+            paper["keywords"] = paper.get("keywords") or []
+
+        try:
+            paper["sections"] = json.loads(paper.get("sections","{}")) if isinstance(paper.get("sections",""), str) else (paper.get("sections") or {})
+        except:
+            paper["sections"] = paper.get("sections") or {}
+
+        try:
+            paper["refers"] = json.loads(paper.get("refers","[]")) if isinstance(paper.get("refers",""), str) else (paper.get("refers") or [])
+        except:
+            paper["refers"] = paper.get("refers") or []
+
+        raw_refers = paper.get("refers") or []
+        try:
+            if isinstance(raw_refers, str):
+                raw_refers = json.loads(raw_refers)
+        except:
+            raw_refers = []
+
+        parsed_refers = []
+        if isinstance(raw_refers, list):
+            for rid in raw_refers:
+                title = papers_by_id[rid].get("title") if (rid and rid in papers_by_id) else None
+                parsed_refers.append({"paper_id": rid, "title": title})
+        paper["refers"] = parsed_refers
+
+        # Structured fields stored as JSON lists/strings
         for field in ["short_summary","key_findings","impacts","limitations_or_unknowns",
                       "knowledge_gaps","research_questions","suggested_experiments_or_methods","data_needed"]:
-            try: paper[field]=json.loads(paper.get(field,""))
-            except: paper[field]=paper.get(field,"")
-        # Similar papers
-        similar=get_similar_papers(paper_id,5)
-        paper["similar_papers"]=[{"paper_id":sid,"title":papers_by_id[sid].get("title","Untitled"),
-                                  "similarity":round(score,3),"details":details} for sid,score,details in similar]
+            try:
+                raw = paper.get(field, "")
+                if isinstance(raw, str) and raw.strip().startswith("["):
+                    paper[field] = json.loads(raw)
+                elif isinstance(raw, str) and raw.strip() == "":
+                    paper[field] = []
+                else:
+                    paper[field] = raw
+            except:
+                paper[field] = paper.get(field,"")
+
+        # related_papers: ensure parsed into list of dicts, enrich with titles if available
+        related = paper.get("related_papers") or []
+        parsed_related = []
+        if isinstance(related, str):
+            try:
+                related = json.loads(related)
+            except:
+                related = []
+        if isinstance(related, list):
+            for entry in related:
+                try:
+                    rid = entry.get("paper_id") or entry.get("id") or None
+                    score = float(entry.get("score", 0)) if isinstance(entry, dict) else 0.0
+                    title = papers_by_id[rid].get("title") if (rid and rid in papers_by_id) else None
+                    parsed_related.append({"paper_id": rid, "score": score, "title": title})
+                except:
+                    continue
+        paper["related_papers"] = parsed_related
+
+        # Similar papers (computed)
+        similar = get_similar_papers(paper_id,5)
+        paper["similar_papers"] = [{"paper_id": sid,
+                                    "title": papers_by_id[sid].get("title","Untitled") if sid in papers_by_id else None,
+                                    "similarity": round(score,3),
+                                    "details": details} for sid,score,details in similar]
+
         return render_template("paper.html", paper=paper)
     return "Paper not found",404
 
@@ -413,11 +540,11 @@ def api_search():
         results=[{"paper_id":r[1].get("paper_id"),
                   "title":r[1].get("title","Untitled"),
                   "year":r[1].get("year"),
-                  "url":r[1].get("url"),
+                  "url":r[1].get("URL") or r[1].get("url"),
                   "score":round(r[0],3),
                   "abstract":r[1].get("abstract",""),
-                  "authors":json.loads(r[1].get("authors","[]")),
-                  "keywords":json.loads(r[1].get("keywords","[]")),
+                  "authors": json.loads(r[1].get("authors","[]")) if isinstance(r[1].get("authors",""), str) else (r[1].get("authors") or []),
+                  "keywords": json.loads(r[1].get("keywords","[]")) if isinstance(r[1].get("keywords",""), str) else (r[1].get("keywords") or []),
                   "factors":{k:round(v,3) for k,v in r[2].items()}} for r in top_results]
         return jsonify({"query":query,"results":results,"count":len(results)})
     except Exception as e:
@@ -434,8 +561,8 @@ def api_similar_papers(paper_id):
     min_sim=request.args.get("min_similarity",0.3,type=float)
     try:
         similar=get_similar_papers(paper_id,top_n,min_sim)
-        results=[{"paper_id":sid,"title":papers_by_id[sid].get("title","Untitled"),
-                  "year":papers_by_id[sid].get("year"),
+        results=[{"paper_id":sid,"title":papers_by_id[sid].get("title","Untitled") if sid in papers_by_id else None,
+                  "year":papers_by_id[sid].get("year") if sid in papers_by_id else None,
                   "similarity":round(score,3),
                   "similarity_breakdown":{k:round(v,3) for k,v in details.items()}} for sid,score,details in similar]
         return jsonify({"paper_id":paper_id,"similar_papers":results})
