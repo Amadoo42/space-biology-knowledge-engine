@@ -443,7 +443,12 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 👥 Authors
 
-- **Ahmad Amin** - *Initial work*
+- **Ahmad Amin**
+- **Muhammed Esmail**
+- **Seif Lashin**
+- **Ahmed Osama**
+- **Bimen Nagy**
+- **Ahmed Emara**
 
 ## 🙏 Acknowledgments
 
@@ -459,3 +464,4 @@ For questions or support, please open an issue on GitHub.
 ---
 
 **Made with ❤️ for space biology research**
+
