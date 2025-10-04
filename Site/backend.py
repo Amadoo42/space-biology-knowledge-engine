@@ -5,27 +5,26 @@ import numpy as np
 import json
 from functools import lru_cache
 import pickle
-from typing import Counter, Dict, List, Tuple, Optional
+from typing import List, Tuple
 import datetime
+from collections import Counter
 
 app = Flask(__name__)
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "papers.db")
 CACHE_PATH = os.path.join(os.path.dirname(__file__), "search_cache.pkl")
 
-# Global variables - will be loaded lazily
+# --- Global variables ---
 model = None
 papers = None
 corpus = None
 embeddings_dict = None
 bm25 = None
-papers_by_id = None  # Quick lookup dictionary
-
-# Precomputed features for optimization
+papers_by_id = None
 precomputed_features = None
 
+# --- Lazy load sentence transformer ---
 def get_model():
-    """Lazy load the sentence transformer model"""
     global model
     if model is None:
         try:
@@ -35,7 +34,6 @@ def get_model():
             print("Model loaded successfully!")
         except Exception as e:
             print(f"Error loading model: {e}")
-            print("Semantic search will be disabled. Only BM25 and keyword matching will be used.")
             model = False
     return model if model is not False else None
 
@@ -45,592 +43,387 @@ def get_db_connection():
     conn.row_factory = sqlite3.Row
     return conn
 
-# --- Precompute paper features for faster scoring ---
+# --- Precompute paper features ---
 def precompute_paper_features(papers_list):
-    """Precompute features that don't change with queries"""
     features = []
-    
     for paper in papers_list:
         feat = {}
-        
-        # Parse JSONs once
+        # Keywords
         try:
-            feat['keywords'] = [kw.lower() for kw in json.loads(paper.get("keywords") or "[]")]
+            feat['keywords'] = [kw.lower() for kw in json.loads(paper.get("keywords", "[]"))]
         except:
             feat['keywords'] = []
-        
+        # Authors
         try:
-            feat['authors'] = [auth.lower() for auth in json.loads(paper.get("authors") or "[]")]
+            feat['authors'] = [auth.lower() for auth in json.loads(paper.get("authors", "[]"))]
         except:
             feat['authors'] = []
-        
+        # References count
         try:
-            feat['refs_count'] = len(json.loads(paper.get("refers") or "[]"))
+            feat['refs_count'] = len(json.loads(paper.get("refers", "[]")))
         except:
             feat['refs_count'] = 0
-        
-        # Preprocess text fields
+        # Text fields
         feat['title_lower'] = (paper.get("title") or "").lower()
         feat['title_words'] = feat['title_lower'].split()
         feat['abstract_lower'] = (paper.get("abstract") or "").lower()
-        
-        # Recency score
+        # Recency
         year = paper.get("year") or 2000
-        if year >= 2020:
-            feat['recency'] = 1.0
-        elif year >= 2015:
-            feat['recency'] = 0.8
-        elif year >= 2010:
-            feat['recency'] = 0.6
-        elif year >= 2005:
-            feat['recency'] = 0.4
-        else:
-            feat['recency'] = 0.2
-        
-        # Citation score (precomputed)
+        if year >= 2020: feat['recency'] = 1.0
+        elif year >= 2015: feat['recency'] = 0.8
+        elif year >= 2010: feat['recency'] = 0.6
+        elif year >= 2005: feat['recency'] = 0.4
+        else: feat['recency'] = 0.2
+        # Citation score
         feat['citation_score'] = min(np.log1p(feat['refs_count']) / np.log1p(100), 1.0)
-        
         features.append(feat)
-    
     return features
 
-# --- Load all papers and embeddings into memory ---
+# --- Load papers and embeddings ---
 def load_papers_and_embeddings():
-    """Load papers, corpus, and embeddings from database with caching"""
     global papers_by_id
-    
-    # Try to load from cache first
     if os.path.exists(CACHE_PATH):
         try:
             with open(CACHE_PATH, 'rb') as f:
-                cached_data = pickle.load(f)
-                print("Loaded data from cache")
-                papers_by_id = {p['paper_id']: p for p in cached_data['papers']}
-                return cached_data['papers'], cached_data['corpus'], cached_data['embeddings']
+                cached = pickle.load(f)
+                papers_by_id = {p['paper_id']: p for p in cached['papers']}
+                return cached['papers'], cached['corpus'], cached['embeddings']
         except Exception as e:
             print(f"Cache load failed: {e}")
-    
+
     conn = get_db_connection()
     cur = conn.cursor()
-    
     try:
         cur.execute("SELECT * FROM papers")
         rows = cur.fetchall()
-        
+        rows = [dict(row) for row in rows]  # <-- convert Row objects to dicts
+
         try:
             cur.execute("SELECT paper_id, embedding FROM embeddings")
             embedding_rows = cur.fetchall()
         except sqlite3.OperationalError:
-            print("Embeddings table not found or empty")
             embedding_rows = []
-        
         conn.close()
 
-        # Create embedding lookup
         emb_dict = {}
         for emb_row in embedding_rows:
             try:
                 emb_dict[emb_row["paper_id"]] = np.frombuffer(emb_row["embedding"], dtype=np.float32)
-            except Exception as e:
-                print(f"Error loading embedding for paper {emb_row['paper_id']}: {e}")
+            except:
+                pass
 
-        paper_list = []
-        corpus_list = []
-        
-        for row in rows:
-            paper_dict = dict(row)
-            
-            # Build text corpus for BM25
+        paper_list, corpus_list = [], []
+        for paper in rows:
             try:
-                sections = json.loads(row["sections"]) if row["sections"] else {}
+                sections = json.loads(paper.get("sections", "{}"))
             except:
                 sections = {}
-            
             try:
-                keywords = json.loads(row["keywords"] or "[]")
+                keywords = json.loads(paper.get("keywords", "[]"))
             except:
                 keywords = []
-            
             text_blob = " ".join([
-                row["title"] or "",
-                row["abstract"] or "",
+                paper.get("title", ""),
+                paper.get("abstract", ""),
                 " ".join(keywords),
                 " ".join(sections.values())
             ])
-            
             corpus_list.append(text_blob.lower().split())
-            paper_list.append(paper_dict)
-        
-        # Create lookup dictionary
+            paper_list.append(paper)
+
         papers_by_id = {p['paper_id']: p for p in paper_list}
-        
-        # Save to cache
+
+        # Save cache
         try:
             with open(CACHE_PATH, 'wb') as f:
-                pickle.dump({
-                    'papers': paper_list,
-                    'corpus': corpus_list,
-                    'embeddings': emb_dict
-                }, f)
-                print("Data cached successfully")
-        except Exception as e:
-            print(f"Cache save failed: {e}")
-        
+                pickle.dump({'papers': paper_list, 'corpus': corpus_list, 'embeddings': emb_dict}, f)
+        except:
+            pass
+
         print(f"Loaded {len(paper_list)} papers with {len(emb_dict)} embeddings")
         return paper_list, corpus_list, emb_dict
-        
     except Exception as e:
-        print(f"Error loading papers: {e}")
         conn.close()
+        print(f"Error loading papers: {e}")
         return [], [], {}
 
+# --- Initialize search engine ---
 def initialize_search_engine():
-    """Initialize BM25 and load all data"""
     global papers, corpus, embeddings_dict, bm25, precomputed_features
-    
     if papers is None:
         papers, corpus, embeddings_dict = load_papers_and_embeddings()
-        
-        # Precompute features
         precomputed_features = precompute_paper_features(papers)
-        
         if len(corpus) > 0:
             try:
                 from rank_bm25 import BM25Okapi
                 bm25 = BM25Okapi(corpus)
-                print("BM25 index created successfully")
-            except Exception as e:
-                print(f"Error creating BM25 index: {e}")
+            except:
                 bm25 = None
 
-# --- Optimized scoring function ---
+# --- Query feature cache ---
 @lru_cache(maxsize=128)
 def get_query_features(query: str) -> Tuple:
-    """Cache query processing results"""
     query_lower = query.lower()
-    query_tokens = tuple(token for token in query_lower.split() if len(token) > 2)
+    query_tokens = tuple(t for t in query_lower.split() if len(t) > 2)
     return query_lower, query_tokens, frozenset(query_tokens)
 
+# --- Scoring papers ---
 def score_papers_optimized(query: str, top_n: int = 20) -> List[Tuple]:
-    """Optimized scoring function with vectorized operations"""
     initialize_search_engine()
-    
-    if not papers:
-        return []
-    
-    # Get cached query features
+    if not papers: return []
+
     query_lower, query_tokens, query_tokens_set = get_query_features(query)
-    
-    # Get semantic embeddings
     semantic_model = get_model()
     query_embedding = None
     if semantic_model:
         try:
             query_embedding = semantic_model.encode(query, convert_to_numpy=True)
-        except Exception as e:
-            print(f"Error encoding query: {e}")
+        except:
+            pass
 
-    # Get BM25 scores (vectorized)
     bm25_scores = np.zeros(len(papers))
     if bm25 and query_tokens:
         try:
             bm25_scores = bm25.get_scores(list(query_tokens))
             if bm25_scores.max() > 0:
-                bm25_scores = np.log1p(bm25_scores) / np.log1p(bm25_scores.max())
-        except Exception as e:
-            print(f"Error calculating BM25 scores: {e}")
+                bm25_scores = np.log1p(bm25_scores)/np.log1p(bm25_scores.max())
+        except:
+            pass
 
-    # Vectorized semantic similarity calculation
     semantic_scores = np.zeros(len(papers))
     if query_embedding is not None and embeddings_dict:
-        # Batch process all embeddings
-        paper_ids = [p.get("paper_id") for p in papers]
-        for i, paper_id in enumerate(paper_ids):
-            if paper_id in embeddings_dict:
-                try:
-                    emb = embeddings_dict[paper_id]
-                    # Cosine similarity
-                    cosine_sim = np.dot(query_embedding, emb) / (np.linalg.norm(query_embedding) * np.linalg.norm(emb))
-                    semantic_scores[i] = ((cosine_sim + 1) / 2) ** 1.5
-                except:
-                    pass
+        for i, p in enumerate(papers):
+            pid = p.get("paper_id")
+            if pid in embeddings_dict:
+                emb = embeddings_dict[pid]
+                cosine_sim = np.dot(query_embedding, emb) / (np.linalg.norm(query_embedding) * np.linalg.norm(emb))
+                semantic_scores[i] = ((cosine_sim+1)/2)**1.5
 
-    # Score all papers
     scores = []
     for i, (paper, features) in enumerate(zip(papers, precomputed_features)):
-        # Use precomputed features
         factors = {
-            "semantic": np.clip(semantic_scores[i], 0, 1),
-            "bm25": np.clip(bm25_scores[i], 0, 1),
+            "semantic": np.clip(semantic_scores[i],0,1),
+            "bm25": np.clip(bm25_scores[i],0,1),
             "recency": features['recency'],
             "citation": features['citation_score']
         }
-        
-        # Fast keyword matching using set operations
+
+        # Keyword overlap
         if query_tokens_set and features['keywords']:
-            keyword_set = set(features['keywords'])
-            exact_matches = len(query_tokens_set & keyword_set)
-            partial_matches = sum(0.5 for token in query_tokens_set 
-                                for kw in keyword_set 
-                                if token in kw or kw in token)
-            factors["keyword_overlap"] = min((exact_matches * 2 + partial_matches) / (len(query_tokens_set) * 2), 1.0)
+            kw_set = set(features['keywords'])
+            exact = len(query_tokens_set & kw_set)
+            partial = sum(0.5 for t in query_tokens_set for kw in kw_set if t in kw or kw in t)
+            factors["keyword_overlap"] = min((exact*2+partial)/(len(query_tokens_set)*2),1.0)
         else:
-            factors["keyword_overlap"] = 0
-        
-        # Fast title matching
+            factors["keyword_overlap"]=0
+
+        # Title match
         if query_tokens_set and features['title_lower']:
             if query_lower in features['title_lower']:
-                factors["title_match"] = 1.0
+                factors["title_match"]=1.0
             else:
-                matches = sum(1 for token in query_tokens_set if token in features['title_lower'])
-                factors["title_match"] = min(matches / len(query_tokens_set), 1.0)
-        else:
-            factors["title_match"] = 0
-        
-        # Fast abstract matching
+                matches=sum(1 for t in query_tokens_set if t in features['title_lower'])
+                factors["title_match"]=min(matches/len(query_tokens_set),1.0)
+        else: factors["title_match"]=0
+
+        # Abstract match
         if query_tokens_set and features['abstract_lower']:
-            if len(query_tokens) > 1 and query_lower in features['abstract_lower']:
-                factors["abstract_match"] = 0.8
+            if len(query_tokens)>1 and query_lower in features['abstract_lower']:
+                factors["abstract_match"]=0.8
             else:
-                matches = sum(1 for token in query_tokens_set if token in features['abstract_lower'])
-                factors["abstract_match"] = min(matches / len(query_tokens_set) * 0.5, 1.0)
-        else:
-            factors["abstract_match"] = 0
-        
-        # Author matching
-        factors["author_overlap"] = 0
+                matches=sum(1 for t in query_tokens_set if t in features['abstract_lower'])
+                factors["abstract_match"]=min(matches/len(query_tokens_set)*0.5,1.0)
+        else: factors["abstract_match"]=0
+
+        # Author match
+        factors["author_overlap"]=0
         if query_tokens_set and features['authors']:
-            for author in features['authors']:
-                if any(token in author for token in query_tokens_set):
-                    factors["author_overlap"] = 1.0
+            for a in features['authors']:
+                if any(t in a for t in query_tokens_set):
+                    factors["author_overlap"]=1.0
                     break
-        
-        # Calculate final score
-        if factors["semantic"] > 0:
-            weights = [0.35, 0.20, 0.20, 0.10, 0.08, 0.02, 0.03, 0.02]
-        else:
-            weights = [0, 0.35, 0.30, 0.15, 0.10, 0.03, 0.04, 0.03]
-        
-        factor_values = [
-            factors["semantic"], factors["bm25"], factors["title_match"],
-            factors["keyword_overlap"], factors["abstract_match"],
-            factors["author_overlap"], factors["recency"], factors["citation"]
+
+        # Final score
+        weights = [0.35,0.20,0.20,0.08,0.03,0.02,0.02,0.10] if factors["semantic"]>0 else [0,0.35,0.30,0.10,0.04,0.03,0.03,0.15]
+        factor_vals = [
+            factors["semantic"],factors["bm25"],factors["title_match"],factors["keyword_overlap"],
+            factors["abstract_match"],factors["author_overlap"],factors["recency"],factors["citation"]
         ]
-        
-        final_score = np.dot(weights, factor_values)
-        
-        # Ensemble boost
-        strong_signals = sum([
-            factors["semantic"] > 0.7,
-            factors["bm25"] > 0.7,
-            factors["title_match"] > 0.5,
-            factors["keyword_overlap"] > 0.5,
-            factors["abstract_match"] > 0.3
-        ])
-        
-        if strong_signals >= 3:
-            final_score *= 1.2
-        elif strong_signals >= 2:
-            final_score *= 1.1
-        
-        final_score = np.clip(final_score, 0, 1)
-        scores.append((final_score, paper, factors))
-    
-    # Use numpy for efficient sorting
-    scores.sort(key=lambda x: x[0], reverse=True)
+        final_score = np.dot(weights,factor_vals)
+
+        strong_signals=sum([factors["semantic"]>0.7,factors["bm25"]>0.7,factors["title_match"]>0.5,
+                            factors["keyword_overlap"]>0.5,factors["abstract_match"]>0.3])
+        if strong_signals>=3: final_score*=1.2
+        elif strong_signals>=2: final_score*=1.1
+
+        scores.append((np.clip(final_score,0,1),paper,factors))
+
+    scores.sort(key=lambda x:x[0],reverse=True)
     return scores[:top_n]
 
-# --- Paper-to-Paper Similarity for Knowledge Graph ---
-def calculate_paper_similarity(paper1_id: str, paper2_id: str, 
-                              use_semantic: bool = True,
-                              use_citations: bool = True,
-                              use_keywords: bool = True,
-                              use_authors: bool = True) -> Dict[str, float]:
-    """
-    Calculate similarity between two papers for knowledge graph construction.
-    Returns a dictionary with similarity scores and overall similarity.
-    """
-    if not papers_by_id or paper1_id not in papers_by_id or paper2_id not in papers_by_id:
-        return {"overall": 0, "error": "Papers not found"}
-    
-    p1 = papers_by_id[paper1_id]
-    p2 = papers_by_id[paper2_id]
-    
-    similarities = {}
-    
-    # Semantic similarity using embeddings
+# --- Paper similarity ---
+def calculate_paper_similarity(p1_id,p2_id,use_semantic=True,use_citations=True,use_keywords=True,use_authors=True):
+    if not papers_by_id or p1_id not in papers_by_id or p2_id not in papers_by_id:
+        return {"overall":0,"error":"Papers not found"}
+    p1 = papers_by_id[p1_id]
+    p2 = papers_by_id[p2_id]
+    sims={}
+    # Semantic
     if use_semantic and embeddings_dict:
-        if paper1_id in embeddings_dict and paper2_id in embeddings_dict:
-            emb1 = embeddings_dict[paper1_id]
-            emb2 = embeddings_dict[paper2_id]
-            cosine_sim = np.dot(emb1, emb2) / (np.linalg.norm(emb1) * np.linalg.norm(emb2))
-            similarities["semantic"] = (cosine_sim + 1) / 2  # Normalize to [0, 1]
-        else:
-            similarities["semantic"] = 0
-    
-    # Citation overlap (Jaccard similarity)
+        if p1_id in embeddings_dict and p2_id in embeddings_dict:
+            emb1 = embeddings_dict[p1_id]; emb2 = embeddings_dict[p2_id]
+            sims["semantic"]=(np.dot(emb1,emb2)/(np.linalg.norm(emb1)*np.linalg.norm(emb2))+1)/2
+        else: sims["semantic"]=0
+    # Citation
     if use_citations:
         try:
-            refs1 = set(json.loads(p1.get("refers") or "[]"))
-            refs2 = set(json.loads(p2.get("refers") or "[]"))
+            refs1=set(json.loads(p1.get("refers","[]")))
+            refs2=set(json.loads(p2.get("refers","[]")))
             if refs1 or refs2:
-                intersection = len(refs1 & refs2)
-                union = len(refs1 | refs2)
-                similarities["citation"] = intersection / union if union > 0 else 0
+                sims["citation"]=len(refs1&refs2)/len(refs1|refs2)
             else:
-                similarities["citation"] = 0
-        except:
-            similarities["citation"] = 0
-    
-    # Keyword overlap
+                sims["citation"]=0
+        except: sims["citation"]=0
+    # Keyword
     if use_keywords:
         try:
-            kw1 = set(kw.lower() for kw in json.loads(p1.get("keywords") or "[]"))
-            kw2 = set(kw.lower() for kw in json.loads(p2.get("keywords") or "[]"))
-            if kw1 or kw2:
-                intersection = len(kw1 & kw2)
-                union = len(kw1 | kw2)
-                similarities["keyword"] = intersection / union if union > 0 else 0
-            else:
-                similarities["keyword"] = 0
-        except:
-            similarities["keyword"] = 0
-    
-    # Author overlap
+            kw1=set(kw.lower() for kw in json.loads(p1.get("keywords","[]")))
+            kw2=set(kw.lower() for kw in json.loads(p2.get("keywords","[]")))
+            sims["keyword"]=len(kw1&kw2)/len(kw1|kw2) if kw1|kw2 else 0
+        except: sims["keyword"]=0
+    # Authors
     if use_authors:
         try:
-            auth1 = set(auth.lower() for auth in json.loads(p1.get("authors") or "[]"))
-            auth2 = set(auth.lower() for auth in json.loads(p2.get("authors") or "[]"))
-            if auth1 & auth2:  # Any common authors
-                similarities["author"] = 1.0
-            else:
-                similarities["author"] = 0
-        except:
-            similarities["author"] = 0
-    
-    # Year proximity (papers published close in time are more similar)
-    year1 = p1.get("year") or 2000
-    year2 = p2.get("year") or 2000
-    year_diff = abs(year1 - year2)
-    similarities["temporal"] = max(0, 1 - year_diff / 10)  # Linear decay over 10 years
-    
-    # Calculate weighted overall similarity
-    weights = {
-        "semantic": 0.4,
-        "citation": 0.25,
-        "keyword": 0.2,
-        "author": 0.1,
-        "temporal": 0.05
-    }
-    
-    overall = sum(similarities.get(key, 0) * weight 
-                 for key, weight in weights.items())
-    
-    similarities["overall"] = np.clip(overall, 0, 1)
-    
-    return similarities
+            auth1=set(a.lower() for a in json.loads(p1.get("authors","[]")))
+            auth2=set(a.lower() for a in json.loads(p2.get("authors","[]")))
+            sims["author"]=1.0 if auth1&auth2 else 0
+        except: sims["author"]=0
+    # Temporal
+    y1=p1.get("year") or 2000; y2=p2.get("year") or 2000
+    sims["temporal"]=max(0,1-abs(y1-y2)/10)
+    weights={"semantic":0.4,"citation":0.25,"keyword":0.2,"author":0.1,"temporal":0.05}
+    sims["overall"]=np.clip(sum(sims.get(k,0)*w for k,w in weights.items()),0,1)
+    return sims
 
+# --- Cached similar papers ---
 @lru_cache(maxsize=1000)
-def get_similar_papers(paper_id: str, top_n: int = 10, 
-                       min_similarity: float = 0.3) -> List[Tuple[str, float, Dict]]:
-    """
-    Find the most similar papers to a given paper.
-    Returns list of (paper_id, similarity_score, similarity_details)
-    Cached for performance.
-    """
-    if not papers_by_id or paper_id not in papers_by_id:
-        return []
-    
-    similarities = []
-    
+def get_similar_papers(paper_id,top_n=10,min_similarity=0.3):
+    if not papers_by_id or paper_id not in papers_by_id: return []
+    sims=[]
     for other_id in papers_by_id:
-        if other_id != paper_id:
-            sim_details = calculate_paper_similarity(paper_id, other_id)
-            if sim_details["overall"] >= min_similarity:
-                similarities.append((other_id, sim_details["overall"], sim_details))
-    
-    # Sort by similarity
-    similarities.sort(key=lambda x: x[1], reverse=True)
-    
-    return similarities[:top_n]
+        if other_id!=paper_id:
+            s=calculate_paper_similarity(paper_id,other_id)
+            if s["overall"]>=min_similarity: sims.append((other_id,s["overall"],s))
+    sims.sort(key=lambda x:x[1],reverse=True)
+    return sims[:top_n]
 
-def build_knowledge_graph(similarity_threshold: float = 0.3) -> Dict:
-    """
-    Build a knowledge graph of paper relationships.
-    Returns adjacency list representation.
-    """
-    if not papers_by_id:
-        initialize_search_engine()
-    
-    graph = {paper_id: [] for paper_id in papers_by_id}
-    
-    # Calculate pairwise similarities (only upper triangle to avoid duplicates)
-    paper_ids = list(papers_by_id.keys())
-    total_pairs = len(paper_ids) * (len(paper_ids) - 1) // 2
-    processed = 0
-    
-    for i, p1_id in enumerate(paper_ids):
-        for p2_id in paper_ids[i+1:]:
-            sim = calculate_paper_similarity(p1_id, p2_id)
-            if sim["overall"] >= similarity_threshold:
-                # Add bidirectional edge with similarity score
-                graph[p1_id].append({"paper_id": p2_id, "similarity": sim["overall"], "details": sim})
-                graph[p2_id].append({"paper_id": p1_id, "similarity": sim["overall"], "details": sim})
-            
-            processed += 1
-            if processed % 1000 == 0:
-                print(f"Processed {processed}/{total_pairs} paper pairs")
-    
+# --- Knowledge graph ---
+def build_knowledge_graph(similarity_threshold=0.3):
+    if not papers_by_id: initialize_search_engine()
+    graph={pid:[] for pid in papers_by_id}
+    paper_ids=list(papers_by_id.keys())
+    for i,p1 in enumerate(paper_ids):
+        for p2 in paper_ids[i+1:]:
+            s=calculate_paper_similarity(p1,p2)
+            if s["overall"]>=similarity_threshold:
+                graph[p1].append({"paper_id":p2,"similarity":s["overall"],"details":s})
+                graph[p2].append({"paper_id":p1,"similarity":s["overall"],"details":s})
     return graph
 
-# --- Routes ---
+# --- Flask routes ---
 @app.route("/", methods=["GET"])
 def home():
     return render_template("index.html", results=None, query="")
 
 @app.route("/search", methods=["GET"])
-@app.route("/search", methods=["GET"])
 def search():
-    query = request.args.get("q", "").strip()
-    results = []
-    chart_data = {}
-
+    query=request.args.get("q","").strip(); results=[]; chart_data={}
     if query:
         try:
-            top_results = score_papers_optimized(query, top_n=20)
-            results = [{
-                "title": r[1].get("title", "Untitled"),
-                "paper_id": r[1].get("paper_id"),
-                "score": round(r[0], 3),
-                "year": r[1].get("year")
-            } for r in top_results]
-
-            # ✅ Count publications per year (last 10 years only)
-            current_year = datetime.datetime.now().year
-            years = [res["year"] for res in results if res.get("year")]
-            counter = Counter(y for y in years if current_year - 5 <= y <= current_year)
-
-            # Fill missing years with 0
-            chart_data = {year: counter.get(year, 0) for year in range(current_year - 5, current_year + 1)}
-
+            top_results=score_papers_optimized(query,20)
+            results=[{"title":r[1].get("title","Untitled"),"paper_id":r[1].get("paper_id"),
+                      "score":round(r[0],3),"year":r[1].get("year")} for r in top_results]
+            current_year=datetime.datetime.now().year
+            years=[r["year"] for r in results if r.get("year")]
+            counter=Counter(y for y in years if current_year-5<=y<=current_year)
+            chart_data={year:counter.get(year,0) for year in range(current_year-5,current_year+1)}
         except Exception as e:
-            print(f"Error during search: {e}")
             return render_template("index.html", results=[], query=query, error=str(e))
-
     return render_template("index.html", results=results, query=query, chart_data=chart_data)
 
 @app.route("/paper/<paper_id>", methods=["GET"])
 def paper_detail(paper_id):
-    """Display detailed information for a specific paper"""
     if papers_by_id and paper_id in papers_by_id:
-        paper = papers_by_id[paper_id].copy()
-        # Parse JSON fields
-        paper["authors"] = json.loads(paper.get("authors") or "[]")
-        paper["keywords"] = json.loads(paper.get("keywords") or "[]")
-        paper["sections"] = json.loads(paper.get("sections") or "{}")
-        paper["refers"] = json.loads(paper.get("refers") or "[]")
-        
-        # Get similar papers
-        similar = get_similar_papers(paper_id, top_n=5)
-        paper["similar_papers"] = [
-            {
-                "paper_id": sid,
-                "title": papers_by_id[sid].get("title", "Untitled"),
-                "similarity": round(score, 3),
-                "details": details
-            }
-            for sid, score, details in similar
-        ]
-        
+        paper=papers_by_id[paper_id].copy()
+        paper["authors"]=json.loads(paper.get("authors","[]"))
+        paper["keywords"]=json.loads(paper.get("keywords","[]"))
+        paper["sections"]=json.loads(paper.get("sections","{}"))
+        paper["refers"]=json.loads(paper.get("refers","[]"))
+        # Structured fields
+        for field in ["short_summary","key_findings","impacts","limitations_or_unknowns",
+                      "knowledge_gaps","research_questions","suggested_experiments_or_methods","data_needed"]:
+            try: paper[field]=json.loads(paper.get(field,""))
+            except: paper[field]=paper.get(field,"")
+        # Similar papers
+        similar=get_similar_papers(paper_id,5)
+        paper["similar_papers"]=[{"paper_id":sid,"title":papers_by_id[sid].get("title","Untitled"),
+                                  "similarity":round(score,3),"details":details} for sid,score,details in similar]
         return render_template("paper.html", paper=paper)
-    else:
-        return "Paper not found", 404
+    return "Paper not found",404
 
 @app.route("/api/search", methods=["GET"])
 def api_search():
-    """API endpoint for JSON responses"""
-    query = request.args.get("q", "").strip()
-    
-    if not query:
-        return jsonify({"error": "No query provided"}), 400
-    
+    query=request.args.get("q","").strip()
+    if not query: return jsonify({"error":"No query provided"}),400
     try:
-        top_results = score_papers_optimized(query, top_n=20)
-        results = [{
-            "paper_id": r[1].get("paper_id"),
-            "title": r[1].get("title", "Untitled"),
-            "year": r[1].get("year"),
-            "url": r[1].get("url"),
-            "score": round(r[0], 3),
-            "abstract": r[1].get("abstract", ""),
-            "authors": json.loads(r[1].get("authors") or "[]"),
-            "keywords": json.loads(r[1].get("keywords") or "[]"),
-            "factors": {k: round(v, 3) for k, v in r[2].items()}
-        } for r in top_results]
-        
-        return jsonify({"query": query, "results": results, "count": len(results)})
+        top_results=score_papers_optimized(query,20)
+        results=[{"paper_id":r[1].get("paper_id"),
+                  "title":r[1].get("title","Untitled"),
+                  "year":r[1].get("year"),
+                  "url":r[1].get("url"),
+                  "score":round(r[0],3),
+                  "abstract":r[1].get("abstract",""),
+                  "authors":json.loads(r[1].get("authors","[]")),
+                  "keywords":json.loads(r[1].get("keywords","[]")),
+                  "factors":{k:round(v,3) for k,v in r[2].items()}} for r in top_results]
+        return jsonify({"query":query,"results":results,"count":len(results)})
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return jsonify({"error":str(e)}),500
 
 @app.route("/api/similarity/<paper1_id>/<paper2_id>", methods=["GET"])
-def api_paper_similarity(paper1_id, paper2_id):
-    """API endpoint for paper-to-paper similarity"""
-    try:
-        similarity = calculate_paper_similarity(paper1_id, paper2_id)
-        return jsonify(similarity)
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
+def api_paper_similarity(paper1_id,paper2_id):
+    try: return jsonify(calculate_paper_similarity(paper1_id,paper2_id))
+    except Exception as e: return jsonify({"error":str(e)}),500
 
 @app.route("/api/similar/<paper_id>", methods=["GET"])
 def api_similar_papers(paper_id):
-    """API endpoint for finding similar papers"""
-    top_n = request.args.get("top_n", 10, type=int)
-    min_similarity = request.args.get("min_similarity", 0.3, type=float)
-    
+    top_n=request.args.get("top_n",10,type=int)
+    min_sim=request.args.get("min_similarity",0.3,type=float)
     try:
-        similar = get_similar_papers(paper_id, top_n=top_n, min_similarity=min_similarity)
-        results = [
-            {
-                "paper_id": sid,
-                "title": papers_by_id[sid].get("title", "Untitled"),
-                "year": papers_by_id[sid].get("year"),
-                "similarity": round(score, 3),
-                "similarity_breakdown": {k: round(v, 3) for k, v in details.items()}
-            }
-            for sid, score, details in similar
-        ]
-        return jsonify({"paper_id": paper_id, "similar_papers": results})
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        similar=get_similar_papers(paper_id,top_n,min_sim)
+        results=[{"paper_id":sid,"title":papers_by_id[sid].get("title","Untitled"),
+                  "year":papers_by_id[sid].get("year"),
+                  "similarity":round(score,3),
+                  "similarity_breakdown":{k:round(v,3) for k,v in details.items()}} for sid,score,details in similar]
+        return jsonify({"paper_id":paper_id,"similar_papers":results})
+    except Exception as e: return jsonify({"error":str(e)}),500
 
 @app.route("/api/knowledge_graph", methods=["GET"])
 def api_knowledge_graph():
-    """API endpoint for knowledge graph generation"""
-    threshold = request.args.get("threshold", 0.3, type=float)
-    
+    threshold=request.args.get("threshold",0.3,type=float)
     try:
-        graph = build_knowledge_graph(similarity_threshold=threshold)
-        # Convert to a more compact format for transmission
-        edges = []
-        for source, targets in graph.items():
+        graph=build_knowledge_graph(threshold)
+        edges=[]
+        for source,targets in graph.items():
             for target in targets:
-                if source < target["paper_id"]:  # Avoid duplicate edges
-                    edges.append({
-                        "source": source,
-                        "target": target["paper_id"],
-                        "weight": round(target["similarity"], 3)
-                    })
-        
-        return jsonify({
-            "nodes": len(graph),
-            "edges": len(edges),
-            "graph": edges
-        })
+                if source<target["paper_id"]:
+                    edges.append({"source":source,"target":target["paper_id"],
+                                  "weight":round(target["similarity"],3)})
+        return jsonify({"nodes":len(graph),"edges":len(edges),"graph":edges})
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return jsonify({"error":str(e)}),500
 
-if __name__ == "__main__":
-    print("Starting Flask application...")
-    print("Initializing search engine...")
+if __name__=="__main__":
+    print("Starting Flask app...")
     initialize_search_engine()
     app.run(debug=True, host="0.0.0.0", port=5000)
