@@ -1,0 +1,31 @@
+{
+  "paper_id": "587",
+  "title": "Editorial: Revisiting the limits of plant life - plant adaptations to extreme terrestrial environments relating to astrobiology and space biology",
+  "authors": [
+    "Agata K Zupanska",
+    "Carmen Arena",
+    "Gustavo E Zuñiga",
+    "Angelica Casanova-Katny",
+    "Johanna D Turnbull",
+    "León A Bravo",
+    "Patricio Ramos",
+    "Hang Sun",
+    "Vladimir V Shishov"
+  ],
+  "year": 2023,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10472590/",
+  "sections": {},
+  "references": {
+    "1": "Chapin F. S., Walker L. R., Fastie C. L., Sharman L. C. (1994). Mechanisms of primary succession following deglaciation at Glacier Bay, Alaska. Ecol. Monogr",
+    "2": "64 (2), 149-175. doi: [ DOI ] [ Google Scholar ] Heim R. J., Bucharova A., Brodt L., Kamp J., Rieker D., Soromotin A. V., et al. (2021). Post-fire vegetation succession in the Siberian subarctic tundra over 45 years. Sci. Total Environ",
+    "3": "760, 143425. doi: [ DOI ] [ PubMed ] [ Google Scholar ] Huston M., Smith T. (1987). Plant succession: life history and competition. Am. Nat",
+    "4": "130 (2), 168-198. doi: [ DOI ] [ Google Scholar ] Huwe B., Fiedler A., Moritz S., Rabbow E., de Vera J. P., Joshi J. (2019). Mosses in low earth orbit: implications for the limits of life and the habitability of Mars. Astrobiology",
+    "5": "19 (2), 221-232. doi: [ DOI ] [ PubMed ] [ Google Scholar ] Kapoor B., Kumar P., Verma V., Irfan M., Sharma R., Bhargava B. (2023). How plants conquered land: evolution of terrestrial adaptation. J. Evol. Biol",
+    "6": "36 (1), 5-14. doi: [ DOI ] [ PubMed ] [ Google Scholar ] McKay C. P. (2014). Requirements and limits for life in the context of exoplanets. Proc. Natl. Acad. Sci. U.S.A",
+    "7": "111 (35), 12628-12633. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] Yuan Y., Zhao Z., Niu S., Bai Z. (2020). The reclaimed coal mine ecosystem diverges from the surrounding ecosystem and reaches a new self-sustaining state after 20-23 years of succession in the Loess Plateau area, China. Sci. Total Environ",
+    "8": "727, 138739. doi: [ DOI ] [ PubMed ] [ Google Scholar ] Articles from Frontiers in Plant Science are provided here courtesy of Frontiers Media SA"
+  },
+  "keywords": [],
+  "_cohere_debug": "ERROR: headers: {'access-control-expose-headers': 'X-Debug-Trace-ID', 'cache-control': 'no-cache, no-store, no-transform, must-revalidate, private, max-age=0', 'content-encoding': 'gzip', 'content-type': 'application/json', 'expires': 'Thu, 01 Jan 1970 00:00:00 GMT', 'pragma': 'no-cache', 'vary': 'Origin,Accept-Encoding', 'x-accel-expires': '0', 'x-debug-trace-id': '278fbffe0f7cbc7bfd5a6bd83ae22ded', 'date': 'Sat, 04 Oct 2025 01:33:28 GMT', 'x-envoy-upstream-service-time': '9', 'server': 'envoy', 'via': '1.1 google', 'alt-svc': 'h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000', 'transfer-encoding': 'chunked'}, status_code: 429, body: {'id': 'f1bd5f8f-86b9-4b1a-83b8-91a04dee25df', 'message': \"You are using a Trial key, which is limited to 10 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production key with higher rate limits at 'https://dashboard.cohere.com/api-keys'. Contact us on 'https://discord.gg/XW44jPfYJu' or email us at support@cohere.com with",
+  "short_summary": ""
+}
