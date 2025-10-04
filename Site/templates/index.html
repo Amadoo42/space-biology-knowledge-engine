@@ -6,16 +6,7 @@
   <title>NASA Bioscience Engine</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='st.css') }}">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <style>
-    .chart-container {
-      max-width: 700px;
-      margin: 30px auto;
-      padding: 20px;
-      background-color: #f9f9f9;
-      border-radius: 8px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-    }
-  </style>
+  
 </head>
 <body>
   <div class="main-content">
@@ -44,23 +35,35 @@
 
     {% if results is not none %}
     <div class="results">
-        {% if results %}
+          {% if results %}
             <div class="result-count">
               Found {{ results|length }} results for "{{ query }}"
             </div>
             
-            <div class="chart-container">
-              <canvas id="publicationYearChart" data-chart-data="{{ chart_data|tojson|e }}"></canvas>
-            </div>
 
             <ul class="results-list">
-                {% for result in results %}
+              {% for result in results %}
                 <li class="result-item">
-                  <a href="/paper/{{ result.paper_id }}" class="result-link">{{ result.title }}</a>
+                  <!-- <a href="/paper/{{ result.paper_id }}" class="result-link">{{ result.title }}</a>
                   <span class="result-score">Score: {{ result.score }}</span>
+                   -->
+                  {% if results %}
+                    <ul>
+                      {% for res in results %}
+                        <li>
+                          <a href="{{ url_for('paper_detail', paper_id=res.paper_id) }}">{{ res.title }}</a> <br>
+                          (Published: {{ res.year }}, Relavance: {{ (res.score * 100) | round(1) }}%) <br><br>
+                          <strong>Authors:</strong> {{ res.authors_preview|join(', ') }} <br>
+                          <em>{{ res.abstract_preview }}</em>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+
                 </li>
-                {% endfor %}
+              {% endfor %}
             </ul>
+
         {% else %}
             <p class="no-results">No results found for "{{ query }}"</p>
         {% endif %}
@@ -68,34 +71,20 @@
     {% endif %}
   </div>
   {% if chart_data %}
-<div style="width:400px; margin-top:20px;">
-  <canvas id="pubChart"></canvas>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-  const ctx = document.getElementById('pubChart').getContext('2d');
-  const pubChart = new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: {{ chart_data.keys()|list|tojson }},
-      datasets: [{
-        label: 'Publications per Year',
-        data: {{ chart_data.values()|list|tojson }},
-        backgroundColor: 'rgba(54, 162, 235, 0.7)',
-        borderColor: 'rgba(54, 162, 235, 1)',
-        borderWidth: 1
-      }]
-    },
-    options: {
-      scales: {
-        y: { beginAtZero: true, ticks: { precision:0 } }
-      }
-    }
-  });
-</script>
-{% endif %}
+  <div style="width:400px; margin-top:20px;">
+    <canvas id="pubChart"></canvas>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  {% endif %}
 
   <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  <script>
+  // This makes chart_data available to external JS
+  window.chartData = {{ chart_data|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/bar.js') }}"></script>
+
 
 </body>
 </html>

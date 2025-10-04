@@ -486,32 +486,52 @@ def build_knowledge_graph(similarity_threshold: float = 0.3) -> Dict:
 # --- Routes ---
 @app.route("/", methods=["GET"])
 def home():
-    return render_template("index.html", results=None, query="")
+    return render_template("index.html", results=None, query="", chart_data={})
 
+
+
+
+@app.route("/search", methods=["GET"])
 @app.route("/search", methods=["GET"])
 @app.route("/search", methods=["GET"])
 def search():
     query = request.args.get("q", "").strip()
     results = []
     chart_data = {}
-
+    
     if query:
         try:
             top_results = score_papers_optimized(query, top_n=20)
-            results = [{
-                "title": r[1].get("title", "Untitled"),
-                "paper_id": r[1].get("paper_id"),
-                "score": round(r[0], 3),
-                "year": r[1].get("year")
-            } for r in top_results]
+            results = []
+            for r in top_results:
+                paper = r[1]
+                authors = []
+                try:
+                    authors = json.loads(paper.get("authors") or "[]")
+                except:
+                    authors = []
+                
+                # Keep at most 2 authors
+                authors_preview = authors[:2]
+                
+                # Abstract preview (first 200 chars)
+                abstract = paper.get("abstract", "")
+                abstract_preview = (abstract[:200] + "...") if len(abstract) > 200 else abstract
+                
+                results.append({
+                    "title": paper.get("title", "Untitled"),
+                    "paper_id": paper.get("paper_id"),
+                    "score": round(r[0], 3),
+                    "year": paper.get("year"),
+                    "authors_preview": authors_preview,
+                    "abstract_preview": abstract_preview
+                })
 
-            # ✅ Count publications per year (last 10 years only)
+            # ✅ Count publications per year (last 7 years)
             current_year = datetime.datetime.now().year
             years = [res["year"] for res in results if res.get("year")]
-            counter = Counter(y for y in years if current_year - 5 <= y <= current_year)
-
-            # Fill missing years with 0
-            chart_data = {year: counter.get(year, 0) for year in range(current_year - 5, current_year + 1)}
+            counter = Counter(y for y in years if current_year - 7 <= y <= current_year)
+            chart_data = {year: counter.get(year, 0) for year in range(current_year - 7, current_year + 1)}
 
         except Exception as e:
             print(f"Error during search: {e}")
