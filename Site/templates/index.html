@@ -5,11 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>NASA Bioscience Engine</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='st.css') }}">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>  
 </head>
 <body>
-
+   <style>
+body {
+    background-image: url('{{ url_for("static", filename="earth.jpg") }}');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+</style>
   <div class="main-content">
     <div class="search-container">
       <h1 class="logo">NASA Bioscience Engine</h1>
