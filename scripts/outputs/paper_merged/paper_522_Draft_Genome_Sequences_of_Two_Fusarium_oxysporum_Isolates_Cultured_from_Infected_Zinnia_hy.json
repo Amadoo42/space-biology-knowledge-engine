@@ -1,0 +1,120 @@
+{
+  "paper_id": "522",
+  "title": "Draft Genome Sequences of Two Fusarium oxysporum Isolates Cultured from Infected Zinnia hybrida Plants Grown on the International Space Station",
+  "authors": [
+    "Camilla Urbaniak",
+    "Gioia Massa",
+    "Mary Hummerick",
+    "Christina Khodadad",
+    "Andrew Schuerger",
+    "Kasthuri Venkateswaran"
+  ],
+  "year": 2018,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5958250/",
+  "sections": {
+    "abstract": "Here, we present the whole-genome sequences of two Fusarium oxysporum isolates cultured from infected Zinnia hybrida plants that were grown onboard the International Space Station (ISS). GENOME ANNOUNCEMENT The Fusarium oxysporum species complex represents one of the most important plant pathogens worldwide, causing disease in many economically important plants and crops ( 1 ), but can also cause opportunistic infections in humans ( 2 , 3 ). However, F. oxysporum , like other fungi, produces many bioactive compounds that are beneficial to humans ( 4 , 5 ) and could be exploited for use in the pharmaceutical/medical industries. During the course of the \"Veggie\" project (a vegetable production system flown onboard the International Space Station [ISS] to study the effects of the space environment on plant growth and function), Zinnia hybrida plants became afflicted with a foliar, stem, and root rot disease caused by the fungus Fusarium oxysporum . Isolates were cultured from the leaf (VEG-01C1) and the root (VEG-01C2) of these infected plants, and the draft whole-genome sequences are described herein. The whole-genome sequences were paired-end sequenced (2 \u00d7 100 bp) on the Illumina HiSeq platform with a 350-bp insert size. A total of 33 million reads (GC content, 47.5%) and 46 million reads (GC content, 46.8%) were obtained from VEG-01C1 and VEG-01C2, respectively. Trimmomatic, on the Galaxy server ( https://usegalaxy.org ), was used to remove the sequencing adaptors (settings, max mismatch, 2; how accurate the match between the two adaptor ligated reads, 30; how accurate the match between any adaptor, 10) and to trim the leading and trailing ends (settings, minimum quality required to keep a base, 3). Postprocessed reads were de novo assembled with ABySS version 2.0.2 ( 6 ) using k -mer sizes of 80 (VEG-01C1) and 88 (VEG-01C2). The VEG-01C1 assembly resulted in a genome size of 49.3 Mb, with an N 50 value of 376,797 bp. The number of scaffolds generated was 6,455, with a max scaffold length of 1,817,733 bp. The number of scaffolds over 1 kb was 588. The VEG-01C2 assembly resulted in a genome size of 48.9 Mb, with an N 50 of 334,342 bp. The number of scaffolds generated was 6,398, with a max scaffold length of 2,326,957 bp. The number of scaffolds over 1 kb was 637. The assembled genomes were compared to those of 66 F. oxysporum isolates downloaded from NCBI ( ftp://ftp.ncbi.nlm.nih.gov/genomes/genbank/fungi/Fusarium_oxysporum/ ), as well as those of two isolates cultured from ISS environmental surfaces, using (i) 10 phylogenetically informative loci ( 7 ) and (ii) the presence/absence of effector proteins ( 8 ). Both methods showed that VEG-01C1 and VEG-01C2 were most closely related to F. oxysporum IMV-00293, an isolate cultured in the aftermath of the Chernobyl disaster (GenBank assembly accession number GCA_001931975). To note, this isolate was incorrectly identified and deposited as Fusarium solani ( 9 ). Interestingly, F. oxysporum strains VEG-01C1, VEG-01C2, and IMV-00293 (i.e., the Chernobyl strain) were very similar to the clinical F. oxysporum strain FOSC 3-a (GenBank assembly accession number GCA_000271745), an isolate cultured from blood from a patient in the United States suffering from fusariosis. Comparative genomics of these Z. hybrida leaf and root fungal strains with the Chernobyl (IMV-00293) strain could provide insight into which genes could allow for growth in extreme environments, such as those involved in radiation resistance. Accession number(s). The assembled whole-genome sequences have been deposited in DDBL/EMBL/GenBank under the accession numbers PXUO00000000 (VEG-01C1) and PXUN00000000 (VEG-01C2). The strains have also been deposited in NASA's GeneLab; https://genelab-data.ndc.nasa.gov/genelab/accession/GLDS-177/ . These are the first versions."
+  },
+  "references": {
+    "1": "Gordon TR",
+    "2": "Fusarium oxysporum and the Fusarium wilt syndrome. Annu Rev Phytopathol",
+    "3": "55:23-39. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 2. Guarro J, Gen\u00e9 J",
+    "4": "Opportunistic fusarial infections in humans. Eur J Clin Microbiol Infect Dis",
+    "5": "14:741-754. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 3. O'Donnell K, Sutton DA, Rinaldi MG, Magnon KC, Cox PA, Revankar SG, Sanche S, Geiser DM, Juba JH, van Burik JA, Padhye A, Anaissie EJ, Francesconi A, Walsh TJ, Robinson JS",
+    "6": "Genetic diversity of human pathogenic members of the Fusarium oxysporum complex inferred from multilocus DNA sequence data and amplified fragment length polymorphism analyses: evidence for the recent dispersion of a geographically widespread clonal lineage and nosocomial origin. J Clin Microbiol",
+    "7": "42:5109-5120. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 4. Kour A, Shawl AS, Rehman S, Sultan P, Qazi PH, Suden P, Khajuria RK, Verma V",
+    "8": "Isolation and identification of an endophytic strain of Fusarium oxysporum producing podophyllotoxin from Juniperus recurva . World J Microbiol Biotechnol",
+    "9": "24:1115-1121. doi: [ DOI ] [ Google Scholar ] 5. Nascimento AM, Conti R, Turatti ICC, Cavalcanti BC, Costa-Lotufo LV, Pessoa C, Moraes MO, Manfrim V, Toledo JS, Cruz AK, Pupo MT",
+    "10": "Bioactive extracts and chemical constituents of two endophytic strains of Fusarium oxysporum . Rev Bras Farmacogn",
+    "11": "22:1276-1281. doi: [ DOI ] [ Google Scholar ] 6. Simpson JT, Wong K, Jackman SD, Schein JE, Jones SJM, Birol \u0130",
+    "12": "ABySS: a parallel assembler for short read sequence data. Genome Res",
+    "13": "19:1117-1123. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 7. Epstein L, Kaur S, Chang PL, Carrasquilla-Garcia N, Lyu G, Cook DR, Subbarao KV, O'Donnell K",
+    "14": "Races of the celery pathogen Fusarium oxysporum f. sp. apii are polyphyletic. Phytopathology",
+    "15": "107:463-473. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 8. van Dam P, Fokkens L, Schmidt SM, Linmans JH, Kistler HC, Ma LJ, Rep M",
+    "16": "Effector profiles distinguish formae speciales of Fusarium oxysporum . Environ Microbiol",
+    "17": "18:4087-4102. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 9. Singh NK, Blachowicz A, Romsdahl J, Wang C, Torok T, Venkateswaran K",
+    "18": "Draft genome sequences of several fungal strains selected for exposure to microgravity at the International Space Station. Genome Announc",
+    "19": "5:e01602-16. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] Articles from Genome Announcements are provided here courtesy of American Society for Microbiology (ASM)"
+  },
+  "keywords": [
+    "Fusarium oxysporum",
+    "genome",
+    "sequencing",
+    "plant pathogens",
+    "space",
+    "pharmaceutical",
+    "medical",
+    "bioactive compounds",
+    "fungus"
+  ],
+  "short_summary": "The study presents the draft genome sequences of two Fusarium oxysporum isolates from infected Zinnia hybrida plants grown on the ISS. These genomes offer insights into the fungus's potential as a source of beneficial bioactive compounds for pharmaceutical use.",
+  "key_findings": [
+    "Genome sequences of Fusarium oxysporum isolates from infected Zinnia hybrida plants on the ISS",
+    "Isolates most closely related to F. oxysporum IMV-00293, cultured after the Chernobyl disaster",
+    "Similarities to clinical F. oxysporum strain FOSC 3-a suggest potential for radiation resistance genes"
+  ],
+  "impacts": [
+    "Provides insight into genes that enable growth in extreme environments",
+    "Potential for identifying beneficial bioactive compounds for pharmaceutical use"
+  ],
+  "limitations_or_unknowns": [
+    "Further research needed to confirm and understand the role of specific genes in radiation resistance"
+  ],
+  "knowledge_gaps": [
+    "Understanding of the full genetic diversity and potential of F. oxysporum for pharmaceutical applications"
+  ],
+  "research_questions": [
+    "Which genes are responsible for radiation resistance in F. oxysporum?",
+    "How can the bioactive compounds produced by F. oxysporum be exploited for pharmaceutical use?"
+  ],
+  "suggested_experiments_or_methods": [
+    "Comparative genomics of Z. hybrida leaf and root fungal strains with the Chernobyl strain",
+    "Further analysis of the assembled genomes to identify specific genes and their functions"
+  ],
+  "data_needed": [
+    "Additional genome sequences of F. oxysporum isolates from different environments",
+    "Data on the bioactive compounds produced by F. oxysporum and their potential pharmaceutical applications"
+  ],
+  "priority_score": null,
+  "related_papers": [
+    {
+      "paper_id": "243",
+      "score": 0.6824498772621155
+    },
+    {
+      "paper_id": "533",
+      "score": 0.6169680953025818
+    },
+    {
+      "paper_id": "541",
+      "score": 0.6089587211608887
+    },
+    {
+      "paper_id": "380",
+      "score": 0.6074264049530029
+    },
+    {
+      "paper_id": "512",
+      "score": 0.6037190556526184
+    },
+    {
+      "paper_id": "526",
+      "score": 0.5923763513565063
+    },
+    {
+      "paper_id": "522",
+      "score": 0.5565298199653625
+    },
+    {
+      "paper_id": "244",
+      "score": 0.5559837222099304
+    },
+    {
+      "paper_id": "521",
+      "score": 0.5559837222099304
+    },
+    {
+      "paper_id": "534",
+      "score": 0.5526003837585449
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "paper_id": "599",
+  "title": "Author Correction: To boldly go where no microRNAs have gone before: spaceflight impact on risk for small-for-gestational-age infants",
+  "authors": [
+    "Giada Corti",
+    "JangKeun Kim",
+    "Francisco J Enguita",
+    "Joseph W Guarnieri",
+    "Lawrence I Grossman",
+    "Sylvain V Costes",
+    "Matias Fuentealba",
+    "Ryan T Scott",
+    "Andrea Magrini",
+    "Lauren M Sanders",
+    "Kanhaiya Singh",
+    "Chandan K Sen",
+    "Cassandra M Juran",
+    "Amber M Paul",
+    "David Furman",
+    "Jean Calleja-Agius",
+    "Christopher E Mason",
+    "Diego Galeano",
+    "Massimo Bottini",
+    "Afshin Beheshti"
+  ],
+  "year": 2024,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484870/",
+  "sections": {},
+  "references": {},
+  "keywords": [
+    "microRNAs",
+    "spaceflight",
+    "small-for-gestational-age",
+    "infants",
+    "risk",
+    "development",
+    "health",
+    "pregnancy",
+    "growth"
+  ],
+  "short_summary": "This study investigates the impact of spaceflight on the risk of small-for-gestational-age infants, focusing on the role of microRNAs in pregnancy and infant development, and aims to identify potential health risks associated with space travel.",
+  "key_findings": [
+    "Spaceflight impacts the risk of small-for-gestational-age infants."
+  ],
+  "impacts": [
+    "Potential health risks associated with space travel during pregnancy and infant development."
+  ],
+  "limitations_or_unknowns": [
+    "The exact mechanisms and long-term effects of spaceflight on microRNA expression and infant growth are not fully understood."
+  ],
+  "knowledge_gaps": [
+    "Understanding the specific microRNAs involved and their roles in spaceflight-induced changes."
+  ],
+  "research_questions": [
+    "How do microRNAs contribute to the risk of small-for-gestational-age infants in space?"
+  ],
+  "suggested_experiments_or_methods": [
+    "Further studies to identify and validate microRNAs associated with spaceflight."
+  ],
+  "data_needed": [
+    "MicroRNA expression data from spaceflight-exposed samples."
+  ],
+  "priority_score": null,
+  "related_papers": [
+    {
+      "paper_id": "006",
+      "score": 0.6515156030654907
+    },
+    {
+      "paper_id": "400",
+      "score": 0.6510190367698669
+    },
+    {
+      "paper_id": "238",
+      "score": 0.6201620101928711
+    },
+    {
+      "paper_id": "313",
+      "score": 0.6117503643035889
+    },
+    {
+      "paper_id": "599",
+      "score": 0.6117503643035889
+    },
+    {
+      "paper_id": "606",
+      "score": 0.6062376499176025
+    },
+    {
+      "paper_id": "253",
+      "score": 0.5902960300445557
+    },
+    {
+      "paper_id": "034",
+      "score": 0.5744501948356628
+    },
+    {
+      "paper_id": "442",
+      "score": 0.5725901126861572
+    },
+    {
+      "paper_id": "604",
+      "score": 0.5715963840484619
+    }
+  ]
+}

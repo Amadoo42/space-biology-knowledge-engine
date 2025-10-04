@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare with {{ paper1_title }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/dark.css">
+    <style>
+        body { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .current-paper { border: 2px solid #667eea; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .results { margin-top: 20px; }
+        .result-item { border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
+        .result-item a { text-decoration: none; color: #667eea; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Compare Papers</h1>
+
+    <div class="current-paper">
+        <strong>Paper 1 (Current):</strong> {{ paper1_title }}
+    </div>
+
+    <h2>Search for Paper 2</h2>
+    <form id="search-form">
+        <input type="search" id="search-input" placeholder="Enter title or keywords for the second paper..." required>
+        <button type="submit">Search</button>
+    </form>
+
+    <div id="search-results" class="results">
+        </div>
+
+    <script>
+        document.getElementById('search-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const query = document.getElementById('search-input').value;
+            const resultsContainer = document.getElementById('search-results');
+            const paper1Id = "{{ paper1_id }}";
+            
+            resultsContainer.innerHTML = 'Searching...';
+
+            try {
+                const response = await fetch(`/search_compare/${paper1Id}?q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+
+                if (data.error) {
+                    resultsContainer.innerHTML = `<p style="color: red;">Error: ${data.error}</p>`;
+                    return;
+                }
+
+                if (data.results.length === 0) {
+                    resultsContainer.innerHTML = '<p>No papers found. Try a different search query.</p>';
+                    return;
+                }
+
+                let html = '<h3>Select a Paper to Compare:</h3>';
+                data.results.forEach(paper => {
+                    html += `
+                        <div class="result-item">
+                            <a href="/compare_results/${paper1Id}/${paper.paper_id}">
+                                ${paper.title} (${paper.year})
+                            </a>
+                            <p>${paper.abstract}</p>
+                        </div>
+                    `;
+                });
+                resultsContainer.innerHTML = html;
+
+            } catch (error) {
+                resultsContainer.innerHTML = `<p style="color: red;">Failed to fetch results: ${error}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>

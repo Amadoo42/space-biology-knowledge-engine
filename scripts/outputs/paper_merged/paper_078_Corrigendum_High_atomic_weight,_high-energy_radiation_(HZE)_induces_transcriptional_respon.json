@@ -1,0 +1,95 @@
+{
+  "paper_id": "078",
+  "title": "Corrigendum: High atomic weight, high-energy radiation (HZE) induces transcriptional responses shared with conventional stresses in addition to a core \"DSB\" response specific to clastogenic treatments",
+  "authors": [
+    "Victor Missirian",
+    "Phillip A Conklin",
+    "Kevin M Culligan",
+    "Neil D Huefner",
+    "Anne B Britt"
+  ],
+  "year": 2016,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5116466/",
+  "sections": {},
+  "references": {},
+  "keywords": [
+    "radiation",
+    "HZE",
+    "transcriptional",
+    "responses",
+    "DSB",
+    "clastogenic",
+    "stress"
+  ],
+  "short_summary": "High-energy radiation (HZE) triggers unique and shared transcriptional responses, with a specific 'DSB' response to clastogenic treatments, indicating a complex interplay of cellular stress mechanisms.",
+  "key_findings": [
+    "HZE radiation induces both unique and shared transcriptional responses",
+    "A specific 'DSB' response is triggered by clastogenic treatments"
+  ],
+  "impacts": [
+    "Understanding cellular stress mechanisms",
+    "Potential implications for radiation therapy and protection"
+  ],
+  "limitations_or_unknowns": [
+    "The exact nature and extent of the 'DSB' response require further investigation"
+  ],
+  "knowledge_gaps": [
+    "How do different types of radiation induce specific transcriptional responses?",
+    "What are the long-term effects of HZE radiation on cellular function?"
+  ],
+  "research_questions": [
+    "Can we identify specific genes or pathways involved in the 'DSB' response?",
+    "How do cellular stress responses vary across different cell types and organisms?"
+  ],
+  "suggested_experiments_or_methods": [
+    "In-depth analysis of gene expression profiles",
+    "Comparative studies of HZE radiation and other types of radiation"
+  ],
+  "data_needed": [
+    "Gene expression data from various cell types exposed to HZE radiation",
+    "Longitudinal studies to assess long-term effects"
+  ],
+  "priority_score": 85,
+  "related_papers": [
+    {
+      "paper_id": "283",
+      "score": 0.6749941110610962
+    },
+    {
+      "paper_id": "586",
+      "score": 0.5766578912734985
+    },
+    {
+      "paper_id": "028",
+      "score": 0.5236798524856567
+    },
+    {
+      "paper_id": "078",
+      "score": 0.5115463733673096
+    },
+    {
+      "paper_id": "568",
+      "score": 0.5098698735237122
+    },
+    {
+      "paper_id": "379",
+      "score": 0.5096909999847412
+    },
+    {
+      "paper_id": "280",
+      "score": 0.49651455879211426
+    },
+    {
+      "paper_id": "395",
+      "score": 0.49324676394462585
+    },
+    {
+      "paper_id": "023",
+      "score": 0.4929274320602417
+    },
+    {
+      "paper_id": "007",
+      "score": 0.4849218726158142
+    }
+  ]
+}

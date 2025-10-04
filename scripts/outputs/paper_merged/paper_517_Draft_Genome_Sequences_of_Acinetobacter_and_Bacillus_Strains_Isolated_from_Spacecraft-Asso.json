@@ -1,0 +1,132 @@
+{
+  "paper_id": "517",
+  "title": "Draft Genome Sequences of Acinetobacter and Bacillus Strains Isolated from Spacecraft-Associated Surfaces",
+  "authors": [
+    "Arman Seuylemezian",
+    "Parag Vaishampayan",
+    "Kerry Cooper",
+    "Kasthuri Venkateswaran"
+  ],
+  "year": 2018,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5805884/",
+  "sections": {
+    "abstract": "We report here the draft genome sequences of four strains isolated from spacecraft-associated surfaces exhibiting increased resistance to stressors such as UV radiation and exposure to H 2 O 2 . The draft genomes of strains 1P01SC T , FO-92 T , 50v1, and 2P01AA had sizes of 5,500,894 bp, 4,699,376 bp, 3,174,402 bp, and 4,328,804 bp, respectively. GENOME ANNOUNCEMENT Bacillus horneckiae strain 1P01SC T was isolated from a spacecraft assembly clean room at Kennedy Space Center (KSC), where the Phoenix spacecraft was assembled ( 1 ). As previously reported, spores of this strain were resistant to UV 254 radiation up to 1,000 J m \u22122 . Bacillus nealsonii FO-92 T was isolated from fall-out particles collected from a spacecraft assembly facility at the Jet Propulsion Laboratory ( 2 ). Spores of FO-92 T have exhibited resistances to UV 254 up to 300 J m \u22122 , and vegetative cells and spores of this organism were resistant in up to 5% liquid H 2 O 2 ( 2 ). Acinetobacter radioresistens 50v1 was isolated from the surface of the Mars Odyssey orbiter ( 3 ). Vegetative cells of this organism were capable of surviving a combination of stressors, including desiccation, up to 1,000 J of UV 254 radiation, and up to 0.33 mg/ml of H 2 O 2 ( 3 ). Acinetobacter proteolyticus strain 2P01AA was isolated from the Payload Hazardous Servicing Facility at KSC during the assembly of the Phoenix spacecraft ( 4 ). As reported previously, strain 2P01AA exhibited increased resistance to H 2 O 2 exposure and survival in up to 320 mM H 2 O 2 ( 5 ). Here, we report the first draft genome sequences of B. horneckiae type strain 1P01SC, B. nealsonii type strain FO-92, and two Acinetobacter species strains, 50v1, and 2P01AA, isolated from spacecraft hardware and associated surfaces. Strains 1P01SC T , FO-92 T , 50v1, and 2P01AA, were sequenced using a shotgun sequencing approach on the Illumina HiSeq paired-end platform. The reads were de novo assembled using CLC Genomics Workbench version 10.1.1, resulting in total genome sizes of 5,500,894 bp, 4,699,376 bp, 3,174,402 bp, and 4,328,804 bp, respectively. Genome statistics are given in Table 1 for all the strains. Annotations were produced using both the Rapid Annotations using Subsystems Technology server ( 6 ) and the NCBI Prokaryotic Genome Annotation Pipeline ( 7 , 8 ) and visualized using the SEED viewer ( 9 ). TABLE 1 . Genome statistics of four microbial strains isolated from spacecraft hardware and associated surfaces Strain GenBank accession no. No. of contigs Genome size (bp) N 50 size (bp) Largest contig size (bp) GC content (%) No. of rRNAs No. of protein- coding genes Coverage (\u00d7) No. of filtered reads B. horneckiae 1P01SC T PISD00000000 104 5,500,894 93,836 456,652 37.48 1 (16S), 1 (23S) 5,708 326 11,967,132 B. nealsonii FO-92 T PISE00000000 92 4,699,376 104,758 307,322 34.67 6 (5S), 2 (16S), 3 (23S) 4,712 563 17,642,747 A. radioresistens 50v1 PISK00000000 125 3,174,402 65,829 186,990 41.59 4 (16S), 3 (23S) 2,930 428 9,077,106 A. proteolyticus 2P01AA PISJ00000000 36 4,328,804 316,343 447,298 41.10 1 (5S), 1 (16S), 1 (23S) 4,040 575 16,609,733 Open in a new tab The Bacillus strains 1P01SC T and FO-92 T had 103 and 99 putative genes coding for dormancy and sporulation, respectively. Both strains had MutS, RecA, MutL, excinuclease ABC, beta-lactamase, and genes coding for the formation of persister cells ( 10 ). Strain FO-92 T had a prophage-associated DNA repair protein (RecT), six genes associated with spore DNA protection, exodeoxyribonuclease III, and a peroxide stress regulator (PerR). Strain 1P01SC T had cold shock proteins (CspD and CspA) and a heat-inducible transcriptional repressor (HrcA). Acinetobacter strains 50v1 and 2P01AA possessed putative genes coding for persister cell formation, heat shock and cold shock responses, superoxide dismutase, rubredoxin-NAD(+) reductase, and cobalt, zinc, cadmium, and arsenic resistance ( 11 ). Strain 2P01AA had putative genes coding for heme oxygenase (HemO) and four genes coding for quorum-sensing molecules, which initiate biofilm biosynthesis and adhesion ( 12 ). Strain 50v1 had genes associated with betaine and choline uptake, which further allow for increased water retention in the cells ( 13 ), as well as alkyl hydroperoxide reductase subunit C and a DNA-binding protein (Dps), which has been shown to protect organisms from oxidative stress ( 14 ). Accession number(s). The genome sequences of all four isolates have been deposited at DDBL/EMBL/GenBank under the accession numbers listed in Table 1 ."
+  },
+  "references": {
+    "1": "Vaishampayan P, Probst A, Krishnamurthi S, Ghosh S, Osman S, McDowall A, Ruckmani A, Mayilraj S, Venkateswaran K",
+    "2": "Bacillus horneckiae sp. nov., isolated from a spacecraft-assembly clean room. Int J Syst Evol Microbiol",
+    "3": "60:1031-1037. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 2. Venkateswaran K, Kempf M, Chen F, Satomi M, Nicholson W, Kern R",
+    "4": "Bacillus nealsonii sp. nov., isolated from a spacecraft-assembly facility, whose spores are gamma radiation resistant. Int J Syst Evol Microbiol",
+    "5": "53:165-172. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 3. McCoy KB, Derecho I, Wong T, Tran HM, Huynh TD, La Duc MT, Venkateswaran K, Mogul R",
+    "6": "Insights into the extremotolerance of Acinetobacter radioresistens 50v1, a Gram-negative bacterium isolated from the Mars Odyssey spacecraft. Astrobiology",
+    "7": "12:854-862. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 4. Ghosh S, Osman S, Vaishampayan P, Venkateswaran K",
+    "8": "Recurrent isolation of extremotolerant bacteria from the clean room where Phoenix spacecraft components were assembled. Astrobiology",
+    "9": "10:325-335. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 5. Derecho I, McCoy KB, Vaishampayan P, Venkateswaran K, Mogul R",
+    "10": "Characterization of hydrogen peroxide-resistant Acinetobacter species isolated during the Mars Phoenix spacecraft assembly. Astrobiology",
+    "11": "14:837-847. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 6. Aziz RK, Bartels D, Best AA, DeJongh M, Disz T, Edwards RA, Formsma K, Gerdes S, Glass EM, Kubal M, Meyer F, Olsen GJ, Olson R, Osterman AL, Overbeek RA, McNeil LK, Paarmann D, Paczian T, Parrello B, Pusch GD, Reich C, Stevens R, Vassieva O, Vonstein V, Wilke A, Zagnitko O",
+    "12": "The RAST server: Rapid Annotations using Subsystems Technology. BMC Genomics",
+    "13": "9:75. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 7. Tatusova T, DiCuccio M, Badretdin A, Chetvernin V, Nawrocki EP, Zaslavsky L, Lomsadze A, Pruitt KD, Borodovsky M, Ostell J",
+    "14": "NCBI prokaryotic genome annotation pipeline. Nucleic Acids Res",
+    "15": "44:6614-6624. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 8. Angiuoli SV, Gussman A, Klimke W, Cochrane G, Field D, Garrity G, Kodira CD, Kyrpides N, Madupu R, Markowitz V, Tatusova T, Thomson N, White O",
+    "16": "Toward an online repository of standard operating procedures (SOPs) for (meta)genomic annotation. Omics",
+    "17": "12:137-141. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 9. Overbeek R, Olson R, Pusch GD, Olsen GJ, Davis JJ, Disz T, Edwards RA, Gerdes S, Parrello B, Shukla M, Vonstein V, Wattam AR, Xia F, Stevens R",
+    "18": "The SEED and the Rapid Annotation of microbial genomes using Subsystems Technology (RAST). Nucleic Acids Res",
+    "19": "42:D206-D214. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 10. Wood TK, Knabel SJ, Kwan BW",
+    "20": "Bacterial persister cell formation and dormancy. Appl Environ Microbiol",
+    "21": "79:7116-7121. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 11. Coulter ED, Kurtz DM Jr",
+    "22": "A role for rubredoxin in oxidative stress protection in Desulfovibrio vulgaris : catalytic electron transfer to rubrerythrin and two-iron superoxide reductase. Arch Biochem Biophys",
+    "23": "394:76-86. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 12. Choby JE, Skaar EP",
+    "24": "Heme synthesis and acquisition in bacterial pathogens. J Mol Biol",
+    "25": "428:3408-3428. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 13. Rafaeli-Eshkol D, Avi-Dor Y",
+    "26": "Studies on halotolerance in a moderately halophilic bacterium. Effect of betaine on salt resistance of the respiratory system. Biochem J",
+    "27": "109:687-691. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 14. De Martino M, Ershov D, van den Berg PJ, Tans SJ, Meyer AS",
+    "28": "Single-cell analysis of the Dps response to oxidative stress. J Bacteriol",
+    "29": "198:1662-1674. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] Articles from Genome Announcements are provided here courtesy of American Society for Microbiology (ASM)"
+  },
+  "keywords": [
+    "Genome",
+    "Sequencing",
+    "Acinetobacter",
+    "Bacillus",
+    "Spacecraft",
+    "Stressors",
+    "UV",
+    "H2O2",
+    "Resistance"
+  ],
+  "short_summary": "The draft genome sequences of four strains isolated from spacecraft surfaces, exhibiting resistance to UV radiation and H2O2, are reported. These strains, belonging to the Acinetobacter and Bacillus genera, have genome sizes ranging from 3 to 5.5 million base pairs.",
+  "key_findings": [
+    "Draft genome sequences of four strains isolated from spacecraft-associated surfaces",
+    "Strains exhibit increased resistance to UV radiation and H2O2",
+    "Genome sizes range from 3 to 5.5 million base pairs"
+  ],
+  "impacts": [
+    "Provides first draft genome sequences of B. horneckiae, B. nealsonii, and two Acinetobacter species strains isolated from spacecraft hardware and surfaces"
+  ],
+  "limitations_or_unknowns": [
+    "Further research needed to understand the mechanisms behind the strains' resistance to stressors"
+  ],
+  "knowledge_gaps": [
+    "How do these strains survive and thrive in extreme conditions?",
+    "What specific genes or pathways contribute to their resistance?",
+    "Are there other spacecraft-associated strains with similar properties?"
+  ],
+  "research_questions": [
+    "What are the specific genetic adaptations that allow these strains to resist UV radiation and H2O2?",
+    "How do these strains respond to other environmental stressors?",
+    "Can these strains be used to develop new technologies for spacecraft protection or extreme environment exploration?"
+  ],
+  "suggested_experiments_or_methods": [
+    "Further genome analysis to identify key genes and pathways involved in stress resistance",
+    "Functional studies to validate the role of specific genes in stress response",
+    "Comparative genomics to identify unique features in these strains"
+  ],
+  "data_needed": [
+    "Complete genome sequences of the four strains",
+    "Gene expression data under different stress conditions",
+    "Proteomic and metabolomic data to understand cellular responses"
+  ],
+  "priority_score": 8,
+  "related_papers": [
+    {
+      "paper_id": "049",
+      "score": 0.7489050626754761
+    },
+    {
+      "paper_id": "342",
+      "score": 0.5067886710166931
+    },
+    {
+      "paper_id": "538",
+      "score": 0.48579099774360657
+    },
+    {
+      "paper_id": "146",
+      "score": 0.4767719507217407
+    },
+    {
+      "paper_id": "517",
+      "score": 0.4690858721733093
+    },
+    {
+      "paper_id": "516",
+      "score": 0.4616449475288391
+    },
+    {
+      "paper_id": "537",
+      "score": 0.46133190393447876
+    },
+    {
+      "paper_id": "553",
+      "score": 0.45703792572021484
+    },
+    {
+      "paper_id": "166",
+      "score": 0.45359939336776733
+    },
+    {
+      "paper_id": "552",
+      "score": 0.45157355070114136
+    }
+  ]
+}

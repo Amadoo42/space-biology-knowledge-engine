@@ -1,0 +1,134 @@
+{
+  "paper_id": "576",
+  "title": "Draft genome sequence of Sphingomonas paucimobilis strain Sph5, isolated from tap water filtration membrane",
+  "authors": [
+    "Sara Koroli",
+    "Kristina Buss",
+    "Joy M Blain",
+    "Gautam Sai Nakka",
+    "Mina Hong",
+    "Robert JC McLean",
+    "Caroline M Plugge",
+    "Jiseon Yang"
+  ],
+  "year": 2023,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793275/",
+  "sections": {
+    "abstract": "Sphingomonadaceae are common membrane colonizers and biofilm formers. As part of our studies on long-term genetic changes in drinking water biofilm species, we report the draft genome sequence of Sphingomonas strain Sph5, isolated from a tap water filtration membrane. The isolate was determined as Sphingomonas paucimobilis through whole genome sequencing and de novo assembly. KEYWORDS: draft genome, WGS, water, Sphingomonas KEYWORDS: draft genome, WGS, water, Sphingomonas ANNOUNCEMENT Widely used for drinking water, membrane filtration systems face biofouling due to microbe accumulation and biofilm formation. Studies reveal Sphingomonadaceae as common initial colonizers, persisting dominantly during biofilm growth ( 1 - 4 ). Here, we report the genome sequence of a prevalent isolate. Sphingomonas spp. Sph5 was isolated from a biofilm on a Nadir MP005 microfiltration membrane used for drinking water biofouling studies ( 1 , 5 ). Sph5 was previously reported to be phylogenetically closest to Sphingomonas sanguinis strains BAB-7166 (99%) and NBRC 13937 (99%) based on 16S rRNA sequencing and cultivation methods ( 1 ). However, the whole genome sequence (WGS) was not reported. WGS analysis is critical to uncover strain-specific traits associated with membrane biofouling. Here, we report the WGS of Sphingomonas spp. Sph5 using Illumina short-read sequencing and de novo assembly methods. We received the Sphingomonas spp. Sph5 water isolate from Wetsus, Netherlands. Single isolated colonies were obtained on Reasoner's 2A agar (R2A, Teknova R0005; Difco 214530) and cultured in R2A broth at room temperature. Genomic DNA was extracted using DNeasy UltraClean microbial kit (Qiagen 12224) following the company-provided protocol. Sequencing libraries were generated using Kapa's Hyperplus kit (KK8514) and IDT adapters (#00989130v2). Quality was verified using an Agilent Tapestation and qPCR (NEBNext Library Quant Kit, E7630L) on Thermo Fisher's Quantstudio5. Nineteen million 2 \u00d7 150 bp reads were obtained on a NovaSeq (Illumina) at Anschutz Medical Campus Genomics and Microarray Core, with an average Phred score of 33-36 calculated by FastQC [v0.11.9 ( 6 )]. Assembly was performed with SPADES, default isolate settings [v3.15.2 ( 7 )]. Contigs were aligned to NCBI databases with DIAMOND [v2.0.13 ( 8 )]. Completeness was estimated using BUSCO [v5.2.2 ( 9 )] proteobacteria marker genes. Of the 219 genes, there were 214 (97.7%) complete and single copy, 2 (0.9%) duplicated, 1 (0.5%) fragmented, and 2 (0.9%) missing. For species identification, average nucleotide identity (ANI) was calculated between all complete Sphingomonas genomes and Sph5 with PYANI [v0.2.11 ( 10 )] and MUMMER [v4.0.0 ( 11 )]. ANI scores between Sph5 and S. paucimobilis ranged from 99.77%-99.95%, while ANI between Sph5 and S. sanguinis was 87.74%. Annotations were predicted with Prokka [v1.14.6 ( 12 )], given S. sanguinis and S. paucimobilis references ( Table 1 ), and used for orthogroup-based phylogeny construction with Orthofinder [v2.5.4 ( 13 )], MAFFT [v7.490 ( 14 )], and FastTree [v.2.1.10 ( 15 )]. TABLE 1. Summary of the draft whole genome sequences of Sphingomonas paucimobilis Sph5 from the tap water filtration membrane Variable Data Genus and species Sphingomonas paucimobilis Strain Sph5 NCBI accession no. JAMRJL000000000 Country The Netherlands Source Biofilm on Nadir MP005 microfiltration membrane Feed water source Tap water from the city of Leeuwarden Genome size (bp) 4680620 N 50 (bp) 4016723 Scaffold reference ASM1602843v1 Scaffolds \u226550,000 bp 29, 4 Mean coverage 1,089\u00d7 G + C content (%) 65.30 No. of annotated CDS 3,342 No. of raw reads 19,032,602 No. of reads used for assembly 19,032,602 No. of coding sequences 4,321 Open in a new tab The WGS phylogeny ( Fig. 1 ) confirms that Sph5 is closest to S. paucimobilis while related to S. sanguinis . As a result, S. paucimobilis reference genomes were used for RagTag [v2.1.0 ( 16 )] scaffolding of Sph5 contigs. ASM1602843v1 was the best scaffold (93.6% total length in three longest contigs of resulting assembly). Realignment of raw reads to ASM1602843v1-scaffolded Sph5 assembly with BWA [v0.7.17 ( 17 )], SamTools [v1.12 ( 18 )], and Picard [v2.25.0 ( 19 )], evaluated by Mosdepth [v0.3.3 ( 20 )], supports this (99.48% reads aligned, 1,089\u00d7 coverage). Fig 1. Open in a new tab Orthofinder-generated rooted tree of 50 complete Sphingomonas genomes with the Sph5 strain. Branch lengths represent evolutionary distance. We used the multiple-sequence alignment option with MAFFT and used FastTree to infer the trees. The mathematical parameters used are built in to the OrthoFinder tool, and we did not alter them from the default. Re-annotation with Prokka predicts 4,321 CDS, 3 rRNAs, 54 tRNAs, 1 tmRNA, and 1 repeat region. Of the CDS, 3,342 could be functionally annotated."
+  },
+  "references": {
+    "1": "de Vries HJ, Beyer F, Jarzembowska M, Lipi\u0144ska J, van den Brink P, Zwijnenburg A, Timmers PHA, Stams AJM, Plugge CM",
+    "2": "Isolation and characterization of Sphingomonadaceae from fouled membranes. NPJ Biofilms Microbiomes",
+    "3": "5:6. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 2. Koskinen R, Ali-Vehmas T, K\u00e4mpfer P, Laurikkala M, Tsitko I, Kostyal E, Atroshi F, Salkinoja-Salonen M",
+    "4": "Characterization of Sphingomonas isolates from Finnish and Swedish drinking water distribution systems. J Appl Microbiol",
+    "5": "89:687-696. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 3. Bereschenko LA, Stams AJM, Euverink GJW, van Loosdrecht MCM",
+    "6": "Biofilm formation on reverse osmosis membranes is initiated and dominated by Sphingomonas spp. Appl Environ Microbiol",
+    "7": "76:2623-2632. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 4. Gauthier V, Redercher S, Block JC",
+    "8": "Chlorine inactivation of Sphingomonas cells attached to goethite particles in drinking water. Appl Environ Microbiol",
+    "9": "65:355-357. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 5. Dreszer C, Wexler AD, Drusov\u00e1 S, Overdijk T, Zwijnenburg A, Flemming H-C, Kruithof JC, Vrouwenvelder JS",
+    "10": "In-situ Biofilm characterization in membrane systems using optical coherence tomography: formation, structure, detachment and impact of flux change. Water Res",
+    "11": "67:243-254. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 6. Andrews S",
+    "12": "FastQC: a quality control tool for high throughput sequence data 7. Bankevich A, Nurk S, Antipov D, Gurevich AA, Dvorkin M, Kulikov AS, Lesin VM, Nikolenko SI, Pham S, Prjibelski AD, Pyshkin AV, Sirotkin AV, Vyahhi N, Tesler G, Alekseyev MA, Pevzner PA",
+    "13": "SPAdes: a new genome assembly algorithm and its applications to single-cell sequencing. J Comput Biol",
+    "14": "19:455-477. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 8. Buchfink B, Xie C, Huson DH",
+    "15": "Fast and sensitive protein alignment using DIAMOND. Nat Methods",
+    "16": "12:59-60. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 9. Sim\u00e3o FA, Waterhouse RM, Ioannidis P, Kriventseva EV, Zdobnov EM",
+    "17": "BUSCO: assessing genome assembly and annotation completeness with single-copy orthologs. Bioinformatics",
+    "18": "31:3210-3212. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 10. Pritchard L, Glover RH, Humphris S, Elphinstone JG, Toth IK",
+    "19": "Genomics and taxonomy in diagnostics for food security: soft-rotting enterobacterial plant pathogens. Anal Methods",
+    "20": "8:12-24. doi: [ DOI ] [ Google Scholar ] 11. Mar\u00e7ais G, Delcher AL, Phillippy AM, Coston R, Salzberg SL, Zimin A",
+    "21": "MUMmer4: a fast and versatile genome alignment system. PLoS Comput Biol",
+    "22": "14:e1005944. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 12. Seemann T",
+    "23": "Prokka: rapid prokaryotic genome annotation. Bioinformatics",
+    "24": "30:2068-2069. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 13. Emms DM, Kelly S",
+    "25": "Orthofinder: phylogenetic orthology inference for comparative genomics. Genome Biol",
+    "26": "20:238. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 14. Katoh K, Standley DM",
+    "27": "MAFFT multiple sequence alignment software version 7: improvements in performance and usability. Mol Biol Evol",
+    "28": "30:772-780. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 15. Price MN, Dehal PS, Arkin AP",
+    "29": "FastTree: computing large minimum evolution trees with profiles instead of a distance matrix. Mol Biol Evol",
+    "30": "26:1641-1650. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 16. Alonge M, Soyk S, Ramakrishnan S, Wang X, Goodwin S, Sedlazeck FJ, Lippman ZB, Schatz MC",
+    "31": "RaGOO: fast and accurate reference-guided scaffolding of draft genomes. Genome Biol",
+    "32": "20:224. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 17. Li H, Durbin R",
+    "33": "Fast and accurate short read alignment with Burrows-Wheeler transform. Bioinformatics",
+    "34": "25:1754-1760. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 18. Danecek P, Bonfield JK, Liddle J, Marshall J, Ohan V, Pollard MO, Whitwham A, Keane T, McCarthy SA, Davies RM, Li H",
+    "35": "Twelve years of SAMtools and BCFtools. Gigascience",
+    "36": "10:giab008. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 19. \"Picard Toolkit\" [Internet]",
+    "37": "Broad Institute, Github repository. Available from: http://broadinstitute.github.io/picard 20. Pedersen BS, Quinlan AR",
+    "38": "Mosdepth: quick coverage calculation for genomes and exomes. Bioinformatics",
+    "39": "34:867-868. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] Associated Data This section collects any data citations, data availability statements, or supplementary materials included in this article. Data Availability Statement The assembly and raw data are deposited at NCBI through the SRA genome submission portal under the accession numbers JAMRJL000000000 and SRR25337554 . The version deposited in this paper is the first version"
+  },
+  "keywords": [],
+  "_cohere_debug": "ERROR: headers: {'access-control-expose-headers': 'X-Debug-Trace-ID', 'cache-control': 'no-cache, no-store, no-transform, must-revalidate, private, max-age=0', 'content-encoding': 'gzip', 'content-type': 'application/json', 'expires': 'Thu, 01 Jan 1970 00:00:00 GMT', 'pragma': 'no-cache', 'vary': 'Origin,Accept-Encoding', 'x-accel-expires': '0', 'x-debug-trace-id': '9b0371ce71bb638547ff02d4f671f4c5', 'date': 'Sat, 04 Oct 2025 01:32:45 GMT', 'x-envoy-upstream-service-time': '11', 'server': 'envoy', 'via': '1.1 google', 'alt-svc': 'h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000', 'transfer-encoding': 'chunked'}, status_code: 429, body: {'id': '0fef8eda-039e-4088-a8d4-ddef96f93af5', 'message': \"You are using a Trial key, which is limited to 10 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production key with higher rate limits at 'https://dashboard.cohere.com/api-keys'. Contact us on 'https://discord.gg/XW44jPfYJu' or email us at support@cohere.com wit",
+  "short_summary": "Sphingomonadaceae are common membrane colonizers and biofilm formers. As part of our studies on long-term genetic changes in drinking water biofilm species, we report the draft genome sequence of Sphingomonas strain Sph5, isolated from a tap water filtration membrane.",
+  "key_findings": [
+    "Sphingomonas paucimobilis strain Sph5 isolated from tap water filtration membrane",
+    "Whole genome sequence (WGS) analysis confirms Sph5 is closest to S. paucimobilis while related to S. sanguinis",
+    "Re-annotation predicts 4,321 CDS, 3 rRNAs, 54 tRNAs, 1 tmRNA, and 1 repeat region"
+  ],
+  "impacts": [
+    "Uncovers strain-specific traits associated with membrane biofouling",
+    "Provides insights into long-term genetic changes in drinking water biofilm species"
+  ],
+  "limitations_or_unknowns": [
+    "Further studies needed to understand the specific traits of Sphingomonas spp. Sph5 and their impact on membrane biofouling"
+  ],
+  "knowledge_gaps": [
+    "Long-term genetic changes in drinking water biofilm species",
+    "Specific traits of Sphingomonas spp. Sph5 and their impact on membrane biofouling"
+  ],
+  "research_questions": [
+    "What are the specific traits of Sphingomonas spp. Sph5 that contribute to membrane biofouling?",
+    "How do long-term genetic changes in drinking water biofilm species impact water quality and treatment processes?"
+  ],
+  "suggested_experiments_or_methods": [
+    "Further WGS analysis to uncover strain-specific traits",
+    "Studies on the impact of Sphingomonas spp. Sph5 on membrane biofouling"
+  ],
+  "data_needed": [
+    "Long-term genetic data on drinking water biofilm species",
+    "Data on the impact of Sphingomonas spp. Sph5 on membrane biofouling"
+  ],
+  "priority_score": null,
+  "related_papers": [
+    {
+      "paper_id": "167",
+      "score": 0.705194354057312
+    },
+    {
+      "paper_id": "552",
+      "score": 0.7006368637084961
+    },
+    {
+      "paper_id": "515",
+      "score": 0.6388079524040222
+    },
+    {
+      "paper_id": "576",
+      "score": 0.597474217414856
+    },
+    {
+      "paper_id": "244",
+      "score": 0.5950347185134888
+    },
+    {
+      "paper_id": "521",
+      "score": 0.5950347185134888
+    },
+    {
+      "paper_id": "574",
+      "score": 0.590892493724823
+    },
+    {
+      "paper_id": "448",
+      "score": 0.5871849060058594
+    },
+    {
+      "paper_id": "025",
+      "score": 0.5799858570098877
+    },
+    {
+      "paper_id": "555",
+      "score": 0.5515996813774109
+    }
+  ]
+}

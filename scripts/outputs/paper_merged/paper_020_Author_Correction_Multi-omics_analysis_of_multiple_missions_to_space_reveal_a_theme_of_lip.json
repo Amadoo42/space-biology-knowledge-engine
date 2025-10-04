@@ -1,0 +1,92 @@
+{
+  "paper_id": "020",
+  "title": "Author Correction: Multi-omics analysis of multiple missions to space reveal a theme of lipid dysregulation in mouse liver",
+  "authors": [
+    "Afshin Beheshti",
+    "Kaushik Chakravarty",
+    "Homer Fogle",
+    "Hossein Fazelinia",
+    "Willian A da Silveira",
+    "Valery Boyko",
+    "San-Huei Lai Polo",
+    "Amanda M Saravia-Butler",
+    "Gary Hardiman",
+    "Deanne Taylor",
+    "Jonathan M Galazka",
+    "Sylvain V Costes"
+  ],
+  "year": 2020,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6985101/",
+  "sections": {},
+  "references": {},
+  "keywords": [],
+  "_cohere_debug": "ERROR: headers: {'access-control-expose-headers': 'X-Debug-Trace-ID', 'cache-control': 'no-cache, no-store, no-transform, must-revalidate, private, max-age=0', 'content-encoding': 'gzip', 'content-type': 'application/json', 'expires': 'Thu, 01 Jan 1970 00:00:00 GMT', 'pragma': 'no-cache', 'vary': 'Origin,Accept-Encoding', 'x-accel-expires': '0', 'x-debug-trace-id': 'de717f1995770469228c113efa54eaea', 'date': 'Fri, 03 Oct 2025 20:54:57 GMT', 'x-envoy-upstream-service-time': '10', 'server': 'envoy', 'via': '1.1 google', 'alt-svc': 'h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000', 'transfer-encoding': 'chunked'}, status_code: 429, body: {'id': 'fe0168fc-4538-4285-ac19-f5efce52c5e4', 'message': \"You are using a Trial key, which is limited to 10 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production key with higher rate limits at 'https://dashboard.cohere.com/api-keys'. Contact us on 'https://discord.gg/XW44jPfYJu' or email us at support@cohere.com wit",
+  "short_summary": "",
+  "key_findings": [
+    "Lipid dysregulation in mouse liver is a common theme across multiple space missions."
+  ],
+  "impacts": [
+    "Understanding lipid dysregulation can inform countermeasures for space missions."
+  ],
+  "limitations_or_unknowns": [
+    "The exact mechanisms and long-term effects of lipid dysregulation in space are not fully understood."
+  ],
+  "knowledge_gaps": [
+    "Further research is needed to determine the specific causes and potential solutions for lipid dysregulation during space missions."
+  ],
+  "research_questions": [
+    "What are the underlying mechanisms driving lipid dysregulation in space?",
+    "How can we develop effective countermeasures to mitigate lipid dysregulation and its potential health impacts?"
+  ],
+  "suggested_experiments_or_methods": [
+    "Conduct comprehensive multi-omics analyses to identify specific molecular changes associated with lipid dysregulation.",
+    "Explore potential interventions, such as targeted dietary modifications or pharmacological approaches, to prevent or manage lipid dysregulation."
+  ],
+  "data_needed": [
+    "Detailed multi-omics data from various space missions to identify consistent patterns and potential triggers for lipid dysregulation.",
+    "Longitudinal studies to assess the long-term effects of lipid dysregulation on astronaut health."
+  ],
+  "priority_score": 8,
+  "related_papers": [
+    {
+      "paper_id": "027",
+      "score": 0.7809631824493408
+    },
+    {
+      "paper_id": "164",
+      "score": 0.7426570653915405
+    },
+    {
+      "paper_id": "396",
+      "score": 0.7343135476112366
+    },
+    {
+      "paper_id": "546",
+      "score": 0.7276188135147095
+    },
+    {
+      "paper_id": "020",
+      "score": 0.7192023396492004
+    },
+    {
+      "paper_id": "207",
+      "score": 0.7075021266937256
+    },
+    {
+      "paper_id": "603",
+      "score": 0.7021727561950684
+    },
+    {
+      "paper_id": "397",
+      "score": 0.7001676559448242
+    },
+    {
+      "paper_id": "593",
+      "score": 0.6964868307113647
+    },
+    {
+      "paper_id": "591",
+      "score": 0.690270185470581
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "paper_id": "049",
+  "title": "Correction for Boothby et al., Evidence for extensive horizontal gene transfer from the draft genome of a tardigrade",
+  "authors": [],
+  "year": 2016,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5018776/",
+  "sections": {},
+  "references": {},
+  "keywords": [
+    "horizontal gene transfer",
+    "tardigrade",
+    "genome",
+    "DNA",
+    "evolution",
+    "genetic diversity"
+  ],
+  "short_summary": "The study corrects previous findings on horizontal gene transfer in tardigrades, highlighting the importance of this process in their genetic diversity and evolution, with implications for understanding the unique adaptations of these organisms.",
+  "key_findings": [
+    "Horizontal gene transfer is a significant factor in tardigrade genetic diversity and evolution."
+  ],
+  "impacts": [
+    "Understanding horizontal gene transfer in tardigrades provides insights into their unique adaptations."
+  ],
+  "limitations_or_unknowns": [
+    "The extent and mechanisms of horizontal gene transfer in tardigrades are not fully understood."
+  ],
+  "knowledge_gaps": [
+    "Further research is needed to elucidate the specific genes and processes involved in horizontal gene transfer."
+  ],
+  "research_questions": [
+    "What are the specific genes and pathways that have been horizontally transferred in tardigrades?",
+    "How do these transferred genes contribute to tardigrade adaptations and survival strategies?"
+  ],
+  "suggested_experiments_or_methods": [
+    "Whole-genome sequencing and comparative genomics to identify horizontally transferred genes.",
+    "Functional studies to determine the roles of these genes in tardigrade physiology and stress tolerance."
+  ],
+  "data_needed": [
+    "High-quality genome assemblies of tardigrades and other organisms for comparative analysis.",
+    "Expression data to understand the functional impact of horizontally transferred genes."
+  ],
+  "priority_score": 4
+}

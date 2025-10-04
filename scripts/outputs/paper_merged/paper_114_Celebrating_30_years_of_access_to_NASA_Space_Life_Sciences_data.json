@@ -1,0 +1,114 @@
+{
+  "paper_id": "114",
+  "title": "Celebrating 30 years of access to NASA Space Life Sciences data",
+  "authors": [
+    "Lauren M Sanders",
+    "Danielle K Lopez",
+    "Alan E Wood",
+    "Ryan T Scott",
+    "Samrawit G Gebre",
+    "Amanda M Saravia-Butler",
+    "Sylvain V Costes"
+  ],
+  "year": 2024,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11403809/",
+  "sections": {
+    "abstract": "NASA's space life sciences research programs established a decades-long legacy of enhancing our ability to safely explore the cosmos. From Skylab and the Space Shuttle Program to the NASA Balloon Program and the International Space Station National Lab, these programs generated priceless data that continue to paint a vibrant picture of life in space. These data are available to the scientific community in various data repositories, including the NASA Ames Life Sciences Data Archive (ALSDA) and NASA GeneLab. Here we recognize the 30-year anniversary of data access through ALSDA and the 10-year anniversary of GeneLab. Keywords: space biology, NASA, data, open science, data archive, FAIR, omics Keywords: space biology, NASA, data, open science, data archive, FAIR, omics Background Space travel involves inherent hazards, including altered gravity, increased exposure to radiation, confinement, and distance from Earth [ 1 ]. Characterizing and mitigating these risks is the focus of the Thriving in Deep Space (TIDES) initiative, part of NASA's Space Biology Program within the Biological and Physical Sciences Division. NASA's upcoming Moon to Mars Missions will face increased health hazards [ 2 ]. TIDES aims to meet these challenges by investigating biological responses to the space environment and utilizing this knowledge to enhance biotechnological systems essential for human health and performance beyond low Earth orbit. Open and FAIR [ 3 ] (Findable, Accessible, Interoperable, Reusable) data are paramount for supporting these efforts by enabling scientific collaboration and gaining new knowledge. This view of data stewardship in the modern era is embraced by NASA and its Science Mission Directorate (SMD), which launched the Transform to Open Science (TOPS) initiative and released Science Policy Directive SPD-41a [ 4 ]. Data collection and archiving has been a key principle at NASA for decades. Here we recognize the 30-year anniversary in 2024 of the NASA Ames Life Sciences Data Archive (ALSDA), a database of experiment descriptions, payloads, missions, telemetry, results, and bioimaging data mostly from NASA-funded life sciences investigations. Similarly, 2024 marks the 10-year anniversary of NASA GeneLab, the omics repository for space biology and space-relevant experiments. In 2021, ALSDA and GeneLab merged to form the NASA Open Science Data Repository (OSDR), unifying these precious data resources under 1 platform [ 5 ].",
+    "background": "Space travel involves inherent hazards, including altered gravity, increased exposure to radiation, confinement, and distance from Earth [ 1 ]. Characterizing and mitigating these risks is the focus of the Thriving in Deep Space (TIDES) initiative, part of NASA's Space Biology Program within the Biological and Physical Sciences Division. NASA's upcoming Moon to Mars Missions will face increased health hazards [ 2 ]. TIDES aims to meet these challenges by investigating biological responses to the space environment and utilizing this knowledge to enhance biotechnological systems essential for human health and performance beyond low Earth orbit. Open and FAIR [ 3 ] (Findable, Accessible, Interoperable, Reusable) data are paramount for supporting these efforts by enabling scientific collaboration and gaining new knowledge. This view of data stewardship in the modern era is embraced by NASA and its Science Mission Directorate (SMD), which launched the Transform to Open Science (TOPS) initiative and released Science Policy Directive SPD-41a [ 4 ]. Data collection and archiving has been a key principle at NASA for decades. Here we recognize the 30-year anniversary in 2024 of the NASA Ames Life Sciences Data Archive (ALSDA), a database of experiment descriptions, payloads, missions, telemetry, results, and bioimaging data mostly from NASA-funded life sciences investigations. Similarly, 2024 marks the 10-year anniversary of NASA GeneLab, the omics repository for space biology and space-relevant experiments. In 2021, ALSDA and GeneLab merged to form the NASA Open Science Data Repository (OSDR), unifying these precious data resources under 1 platform [ 5 ]. History and 30-Year Anniversary of the NASA ALSDA The work to create the NASA Life Sciences Data Archive (LSDA) began in 1990 by teams at Johnson Space Center (JSC), Ames Research Center (ARC), and Goddard Space Flight Center (GSFC). It was established and fully funded in FY94 with archive centers at ARC, Kennedy Space Center (KSC), JSC, and GSFC. ARC focused on nonhuman data, JSC on human data, KSC on plant data, and GSFC provided Master Catalog functions. In 1995, LSDA was tasked with providing representation for Space Life Sciences to the Consultative Committee for Space Data Systems (CCSDS) and International Standards Organization (ISO) efforts to develop a reference model for the emerging challenge of archiving digital data. For 10 years, ALSDA led the Space Life Sciences effort for this ambitious endeavor. The resulting CCSDS/ISO product \"The Open Archival Information System (OAIS) Reference Model\" is the most widely adopted archival standards framework [ 6 ]. The repository was designed around experiments with relational links to personnel, hardware, payloads, missions, and so on. ALSDA was charged with collecting all ARC-funded life sciences experimental data and metadata to allow scientists to perform retrospective analyses across missions, experiments, disciplines, and research subjects/species. ALSDA began capturing hardware information, audio/visual media, images, slides, mission and payload information, experiment descriptions, raw experimental data, and raw telemetry downlink and ground control data in both analog and digital formats. Years later, ALSDA was tasked with creating and managing the biospecimen storage facility, capturing, cataloging, and disseminating biospecimens remaining from flight and ground experiments. Faced with growing demands for open-access and high-quality data, ALSDA was unable to upgrade systems until it merged with the modern GeneLab data system [ 7 ] in 2021. As a result, this integration now maximizes science-return on all legacy and future data collections. In 2024, ALSDA remains responsible for curating, archiving, and making available space-relevant phenotypic, physiological, bioimaging, behavioral, and environmental telemetry datasets. Collection of scientific reports and publications was streamlined to other program-level repositories such as Taskbook and PubSpace.",
+    "conclusions": "A paradigm shift has occurred in modern space biosciences, where reliable data reuse is now essential, as well as science being interdisciplinary, inclusive, and maximally transparent. To enable large communities of scientists on Earth to participate in spaceflight discovery, NASA plays a leading role in this shift through a strong open science program. NASA OSDR is a growing star in this ecosystem, with the integration of 2 critical databases, and the scientific output shows that its whole is greater than the sum of its parts. The OSDR AWG is a thriving collaborative community that utilizes OSDR's rich data and metadata to make new discoveries in space biology and health. This merger marks a new era, epitomizing the maturity of open science in space biology. OSDR is committed to rapidly expanding its data through collaborations with other space agencies, institutions, and companies. By leveraging AI, OSDR also aims to enhance accessibility and reproducibility while streamlining the processes of data ingestion and interpretation. Acknowledgements We would like to extend our sincerest thanks to both the previous and current teams, as well as to all AWG members and the broader scientific community around OSDR, GeneLab, and ALSDA. Their contributions, dedication, and unwavering commitment to our shared success are essential."
+  },
+  "references": {
+    "1": "Afshinnekoo E, Scott RT, MacKay MJ, et al",
+    "2": "Fundamental biological features of spaceflight: advancing the field to enable deep-space exploration. Cell. 2020;183:1162-84",
+    "3": "1016/j.cell.2020.10.050. [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 2. Costes SV, Gentemann CL, Platts SH, et al",
+    "4": "Biological horizons: pioneering open science in the cosmos. Nat Commun. 2024;15:4780",
+    "5": "1038/s41467-024-48633-2. [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 3. Wilkinson MD, Dumontier M, Aalbersberg IJ, et al",
+    "6": "The FAIR Guiding Principles for scientific data management and stewardship. Sci Data. 2016;3:160018",
+    "7": "1038/sdata.2016.18. [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 4. NASA. Science information policy",
+    "8": "https://science.nasa.gov/researchers/science-information-policy/ . Accessed 1 July 2024",
+    "9": "Scott RT, Grigorev K, Mackintosh G, et al",
+    "10": "Advancing the integration of biosciences data sharing to further enable space exploration. Cell Rep. 2020;33:108441",
+    "11": "1016/j.celrep.2020.108441. [ DOI ] [ PubMed ] [ Google Scholar ] 6. Reference Model for an Open Archival Information System (OAIS) . The Consultative Committee for Space Data Systems",
+    "12": "https://public.ccsds.org/Pubs/650x0b1s.pdf . Accessed 1 July 2024",
+    "13": "Berrios DC, Galazka J, Grigorev K, et al",
+    "14": "NASA GeneLab: interfaces for the exploration of space omics data. Nucleic Acids Res. 2021;49:D1515-22",
+    "15": "1093/nar/gkaa887. [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 8. National Research Council . Recapturing a future for space exploration: life and physical sciences research for a new era. Washington, DC: The National Academies Press; 2011",
+    "16": "17226/13048. [ DOI ] [ Google Scholar ] 9. Nature Portfolio . Space Omics and Medical Atlas (SOMA) across orbits",
+    "17": "https://www.nature.com/immersive/d42859-024-00009-8/index.html . Accessed 23 July 2024. [ Google Scholar ] 10. Scott RT, Sanders LM, Antonsen EL, et al",
+    "18": "Biomonitoring and precision health in deep space supported by artificial intelligence. Nat Mach Intell. 2023;5:196-207",
+    "19": "1038/s42256-023-00617-5. [ DOI ] [ Google Scholar ] Associated Data This section collects any data citations, data availability statements, or supplementary materials included in this article. Data Availability Statement All data are available on the NASA Open Science Data Repository: https://osdr.nasa.gov/bio/"
+  },
+  "keywords": [],
+  "_cohere_debug": "ERROR: headers: {'access-control-expose-headers': 'X-Debug-Trace-ID', 'cache-control': 'no-cache, no-store, no-transform, must-revalidate, private, max-age=0', 'content-encoding': 'gzip', 'content-type': 'application/json', 'expires': 'Thu, 01 Jan 1970 00:00:00 GMT', 'pragma': 'no-cache', 'vary': 'Origin,Accept-Encoding', 'x-accel-expires': '0', 'x-debug-trace-id': '287c587dba370cf8261e1d3fe3c8bca4', 'date': 'Fri, 03 Oct 2025 21:02:41 GMT', 'x-envoy-upstream-service-time': '6', 'server': 'envoy', 'via': '1.1 google', 'alt-svc': 'h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000', 'transfer-encoding': 'chunked'}, status_code: 429, body: {'id': '0cdda12f-9e8e-4511-8723-709d8fff2d18', 'message': \"You are using a Trial key, which is limited to 10 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production key with higher rate limits at 'https://dashboard.cohere.com/api-keys'. Contact us on 'https://discord.gg/XW44jPfYJu' or email us at support@cohere.com with",
+  "short_summary": "NASA's space life sciences research programs established a decades-long legacy of enhancing our ability to safely explore the cosmos. From Skylab and the Space Shuttle Program to the NASA Balloon Program and the International Space Station National Lab, these programs generated priceless data that continue to paint a vibrant picture of life in space.",
+  "key_findings": [
+    "NASA's space life sciences research programs have a rich history of enhancing space exploration.",
+    "The NASA Ames Life Sciences Data Archive (ALSDA) and NASA GeneLab merged to form the NASA Open Science Data Repository (OSDR).",
+    "OSDR is a growing repository, with a focus on open science and data sharing.",
+    "The integration of ALSDA and GeneLab has led to increased scientific output and new discoveries."
+  ],
+  "impacts": [
+    "Open and FAIR data enable scientific collaboration and gain new knowledge.",
+    "NASA's open science program plays a leading role in the paradigm shift towards reliable data reuse and interdisciplinary research.",
+    "OSDR aims to enhance accessibility and reproducibility through AI integration."
+  ],
+  "limitations_or_unknowns": [
+    "The paper does not explicitly mention any limitations or unknowns."
+  ],
+  "knowledge_gaps": [
+    "The paper does not address specific knowledge gaps."
+  ],
+  "research_questions": [
+    "How can NASA continue to support and enhance open science practices in space biology?",
+    "What are the potential benefits of AI integration in OSDR for data accessibility and reproducibility?"
+  ],
+  "suggested_experiments_or_methods": [
+    "The paper suggests collaborations with other space agencies, institutions, and companies to expand OSDR's data."
+  ],
+  "data_needed": [
+    "The paper mentions the need for high-quality data and metadata to support scientific analyses and discoveries."
+  ],
+  "priority_score": null,
+  "related_papers": [
+    {
+      "paper_id": "595",
+      "score": 0.696315348148346
+    },
+    {
+      "paper_id": "105",
+      "score": 0.6477726697921753
+    },
+    {
+      "paper_id": "111",
+      "score": 0.6142619252204895
+    },
+    {
+      "paper_id": "298",
+      "score": 0.5951372385025024
+    },
+    {
+      "paper_id": "112",
+      "score": 0.5951371192932129
+    },
+    {
+      "paper_id": "114",
+      "score": 0.5792067050933838
+    },
+    {
+      "paper_id": "601",
+      "score": 0.5792067050933838
+    },
+    {
+      "paper_id": "294",
+      "score": 0.5535860061645508
+    },
+    {
+      "paper_id": "108",
+      "score": 0.510394811630249
+    },
+    {
+      "paper_id": "183",
+      "score": 0.4590720534324646
+    }
+  ]
+}

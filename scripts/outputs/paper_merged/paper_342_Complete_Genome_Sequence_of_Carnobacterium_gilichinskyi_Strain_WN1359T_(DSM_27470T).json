@@ -1,0 +1,112 @@
+{
+  "paper_id": "342",
+  "title": "Complete Genome Sequence of Carnobacterium gilichinskyi Strain WN1359T (DSM 27470T)",
+  "authors": [
+    "Michael T Leonard",
+    "Nedka Panayotova",
+    "William G Farmerie",
+    "Eric W Triplett",
+    "Wayne L Nicholson"
+  ],
+  "year": 2013,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3869332/",
+  "sections": {
+    "abstract": "We report the complete genome sequence of Carnobacterium gilichinskyi strain WN1359, previously isolated from Siberian permafrost and capable of growth under cold (0\u00b0C), anoxic, CO 2 -dominated, low-pressure (0.7-kPa) conditions in a simulation of the Mars atmosphere. GENOME ANNOUNCEMENT Recently it was reported that Carnobacterium sp. strain WN1359, isolated from Siberian permafrost, was capable of growth under a combination of low-temperature (0\u00b0C), low-pressure (0.7-kPa), and CO 2 -enriched anoxic conditions intended to simulate the atmosphere of Mars ( 1 ). Based upon cladistic and phenetic analyses, the name C. gilichinskyi sp. nov. was proposed, with strain WN1359 being the type strain (W. L. Nicholson, K. Zhalnina, R. R. Oliveira, and E. W. Triplett, submitted for publication). As part of an effort to further investigate the molecular basis of the response of this organism to simulated Martian conditions, we report here the complete genome sequence of the strain. C. gilichinskyi strain WN1359 is from the corresponding author's strain collection and is deposited as strain DSM 27470 T in the German Collection of Microorganisms and Cell Cultures (DSMZ) ( http://www.dsmz.de ). Its genome was sequenced at the University of Florida Interdisciplinary Center for Biotechnology Research (UF-ICBR) using the PacBio SMRT system (Pacific Biosciences, Menlo Park, CA). A total of 78,692 reads were obtained, with a mean read length of 3,850 bp. The initial PacBio reads were error corrected using the PacBio RS_PreAssembler.1 module with minimum subread length of 500 bp, minimum read quality of 0.80, and minimum seed read length of 6,000 bp. The error correction process yielded 10,736 reads with an average length of 6,421 bp. A single scaffold was assembled directly from the error-corrected reads using Celera assembler (CA) version 7.0 software. The initial genome assembly was further refined using the PacBio RS_Resequencing.1 module with Quiver consensus calling. This process removes sequencing errors remaining in the initial CA assembly and produces the final consensus genome sequence. The chromosome has 2,347,813 bp and an overall GC content of 35.26%. We detected the presence of five plasmids in the genome, consisting of 9,615 bp (designated pWNCR9), 12,656 bp (pWNCR12), 15,476 bp (pWNCR15), 47,068 bp (pWNCR47), and 64,492 bp (pWNCR64). Open reading frame (ORF) prediction and annotation were performed through the Rapid Annotations using Subsystems Technology (RAST) pipeline ( 2 ) using GLIMMER ( 3 ). Of the 2,152 protein-encoding ORFs present in the circular chromosome, 1,697 (79%) were assigned by similarity to a known annotated protein function, while 455 (21%) were assigned to unknown protein functions. In addition, 1,841 ORFs (86%) were assigned to Clusters of Orthologous Group (COG) categories ( 4 ) through the Batch Web CD-Search tool ( 5 ). The rRNAs and tRNAs were identified using the \"search_for_RNAs\" script developed by Niels Larsen ( 2 ) and tRNAscan-SE ( 6 ), respectively. By these analyses, 74 tRNAs and 8 rRNA operons, comprising 5S, 16S, and 23S rRNA genes, were detected in the genome. Nucleotide sequence accession numbers. The results of this whole-genome shotgun project have been deposited with GenBank under accession numbers CP006812 (chromosome) and CP006813 , CP006814 , CP006815 , CP006816 , and CP006817 (plasmids)."
+  },
+  "references": {
+    "1": "Nicholson WL, Krivushin K, Gilichinsky D, Schuerger AC",
+    "2": "Growth of Carnobacterium spp. from permafrost under low pressure, temperature, and anoxic atmosphere has implications for Earth microbes on Mars. Proc. Natl. Acad. Sci. U. S. A",
+    "3": "110:666-671 [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 2. Aziz RK, Bartels D, Best AA, DeJongh M, Disz T, Edwards RA, Formsma K, Gerdes S, Glass EM, Kubal M, Meyer F, Olsen GJ, Olson R, Osterman AL, Overbeek RA, McNeil LK, Paarmann D, Paczian T, Parrello B, Pusch GD, Reich C, Stevens R, Vassieva O, Vonstein V, Wilke A, Zagnitko O",
+    "4": "The RAST server: rapid annotations using subsystems technology. BMC Genomics",
+    "5": "9:75 [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 3. Salzberg SL, Delcher AL, Kasif S, White O",
+    "6": "Microbial gene identification using interpolated Markov models. Nucleic Acids Res",
+    "7": "26:544-548 [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 4. Tatusov RL, Galperin MY, Natale DA, Koonin EV",
+    "8": "The COG database: a tool for genome-scale analysis of protein functions and evolution. Nucleic Acids Res",
+    "9": "28:33-36 [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 5. Marchler-Bauer A, Bryant SH",
+    "10": "CD-Search: protein domain annotations on the fly. Nucleic Acids Res",
+    "11": "32:W327-W331 [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 6. Schattner P, Brooks AN, Lowe TM",
+    "12": "The tRNAscan-SE, snoscan and snoGPS web servers for the detection of tRNAs and snoRNAs. Nucleic Acids Res",
+    "13": "33:W686-W689 [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] Articles from Genome Announcements are provided here courtesy of American Society for Microbiology (ASM)"
+  },
+  "keywords": [
+    "Carnobacterium gilichinskyi",
+    "genome sequence",
+    "permafrost",
+    "Mars atmosphere simulation",
+    "growth conditions",
+    "molecular basis",
+    "PacBio SMRT",
+    "Celera assembler",
+    "RAST pipeline"
+  ],
+  "short_summary": "The complete genome sequence of Carnobacterium gilichinskyi strain WN1359, isolated from Siberian permafrost, is reported. This organism can grow under Mars-like conditions, and the genome sequence provides insights into its molecular response to these unique environmental factors.",
+  "key_findings": [
+    "Complete genome sequence of Carnobacterium gilichinskyi strain WN1359",
+    "Growth under Mars-like conditions",
+    "Molecular basis of response to simulated Martian conditions"
+  ],
+  "impacts": [
+    "Provides insights into the molecular response of C. gilichinskyi to unique environmental factors"
+  ],
+  "limitations_or_unknowns": [
+    "Further investigation is needed to fully understand the molecular basis of the organism's response to simulated Martian conditions"
+  ],
+  "knowledge_gaps": [
+    "The specific mechanisms and adaptations that allow C. gilichinskyi to thrive under Mars-like conditions are not fully understood"
+  ],
+  "research_questions": [
+    "What are the specific molecular adaptations that enable C. gilichinskyi to grow under low-temperature, low-pressure, and CO2-enriched anoxic conditions?",
+    "How do these adaptations compare to those of other microorganisms capable of surviving in extreme environments?"
+  ],
+  "suggested_experiments_or_methods": [
+    "Further analysis of the genome sequence to identify key genes and pathways involved in the organism's response to Mars-like conditions",
+    "Comparative genomics studies with other extremophile microorganisms"
+  ],
+  "data_needed": [
+    "Additional genomic data from C. gilichinskyi and other related microorganisms",
+    "Environmental data from the Siberian permafrost and Mars-like conditions"
+  ],
+  "priority_score": null,
+  "related_papers": [
+    {
+      "paper_id": "050",
+      "score": 0.7489050626754761
+    },
+    {
+      "paper_id": "052",
+      "score": 0.4505090117454529
+    },
+    {
+      "paper_id": "146",
+      "score": 0.44671255350112915
+    },
+    {
+      "paper_id": "411",
+      "score": 0.40537965297698975
+    },
+    {
+      "paper_id": "148",
+      "score": 0.39793306589126587
+    },
+    {
+      "paper_id": "342",
+      "score": 0.3733632564544678
+    },
+    {
+      "paper_id": "104",
+      "score": 0.3564649224281311
+    },
+    {
+      "paper_id": "369",
+      "score": 0.3564649224281311
+    },
+    {
+      "paper_id": "109",
+      "score": 0.3519991636276245
+    },
+    {
+      "paper_id": "552",
+      "score": 0.3518456220626831
+    }
+  ]
+}

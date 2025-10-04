@@ -1,0 +1,104 @@
+{
+  "paper_id": "519",
+  "title": "Draft Genome Sequence of a Clinical Isolate of Fusarium fujikuroi Isolated from a Male Patient with Acute Myeloid Leukemia",
+  "authors": [
+    "Camilla Urbaniak",
+    "Sanjeet Dadwal",
+    "Karine Bagramyan",
+    "Kasthuri Venkateswaran"
+  ],
+  "year": 2018,
+  "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6013642/",
+  "sections": {
+    "abstract": "Here, we present the draft whole-genome sequence of a clinical isolate of Fusarium fujikuroi cultured from a patient undergoing chemotherapy for refractory acute myeloid leukemia. GENOME ANNOUNCEMENT Fusarium was first discovered in 1958, and while notorious for causing the devastating disease it causes in plants and crops, it is now recognized as an emerging global opportunistic human pathogen causing numerous cases of fusariosis every year ( 1 , 2 ). While roughly 80% of the human cases of fusariosis are caused by members of the Fusarium oxysporum and Fusarium solani species complexes, there are many infections attributed to the Fusarium fujikuroi species complex. Here, we report the draft whole-genome sequence of F. fujikuroi strain COH1152, which was isolated from a 68-year-old male with refractory acute myeloid leukemia. While undergoing chemotherapy, he developed a large lesion on his left leg after sustaining minor trauma, followed by neutropenic fever and multiple small painful nodules on his face, abdomen, and thighs. The biopsy sample of the left thigh skin lesion showed invasive hyphal elements, and a Fusarium sp., as identified by morphology, was isolated from both blood and tissue cultures. A Fusarium isolate, cultured from the blood and denoted COH1152, was sent for whole-genome sequencing and identified as the species F. fujikuroi . The COH1152 genome was paired-end sequenced (2 \u00d7 100 bp) on the Illumina HiSeq platform with a 350-bp insert size, resulting in a total of 41 million reads (GC content, 47.5%). Trimmomatic, on the Galaxy server ( https://usegalaxy.org ), was used to remove the sequencing adaptors (settings, max mismatch = 2, how accurate the match between the two \"adaptor ligated\" reads = 30, and how accurate the match between any adaptor = 10) and to trim the leading and trailing ends (setting, minimum quality required to keep a base = 3). Postprocessed reads were de novo assembled with ABySS version 2.0.2 ( 3 ), using a k-mer size of 88. The COH1152 genome assembly resulted in a genome size of 48 Mb, with an N 50 value of 1,212,708 bp. The number of scaffolds generated was 4,495, with a max scaffold length of 6,034,165 bp. The number of scaffolds over 1 kb was 501. A second clinical Fusarium isolate, COH1141, as identified by morphology, was cultured from another patient also receiving chemotherapy for acute myeloid leukemia. However, the isolate that was sent for whole-genome sequencing was probably a laboratory contaminant of Aspergillus niger . We, however, have chosen to upload its draft genome sequence for public accessibility (k-mer size, 89; genome size, 32 Mb; number of scaffolds over 1 kb, 350). Accession number(s). The assembled whole-genome sequences have been deposited in DDBL/EMBL/GenBank under the accession numbers QBDQ00000000 ( Fusarium fujikuroi COH1152) and QBDR00000000 ( Aspergillus niger COH1141). The sequences have also been deposited in the NASA GeneLab and can be found online ( https://genelab-data.ndc.nasa.gov/genelab/accession/GLDS-177/ ). This is the first version."
+  },
+  "references": {
+    "1": "Gordon TR",
+    "2": "Fusarium oxysporum and the fusarium wilt syndrome. Annu Rev Phytopathol",
+    "3": "55:23-39. doi: [ DOI ] [ PubMed ] [ Google Scholar ] 2. Al-Hatmi AMS, Hagen F, Menken SBJ, Meis JF, de Hoog GS",
+    "4": "Global molecular epidemiology and genetic diversity of Fusarium , a significant emerging group of human opportunists from 1958 to 2015. Emerg Microbes Infect",
+    "5": "5:e124. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 3. Simpson JT, Wong K, Jackman SD, Schein JE, Jones SJM, Birol \u0130",
+    "6": "ABySS: a parallel assembler for short read sequence data. Genome Res",
+    "7": "19:1117-1123. doi: [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] Articles from Genome Announcements are provided here courtesy of American Society for Microbiology (ASM)"
+  },
+  "keywords": [
+    "Fusarium fujikuroi",
+    "clinical isolate",
+    "genome sequence",
+    "acute myeloid leukemia",
+    "pathogen",
+    "fusariosis",
+    "human infection"
+  ],
+  "short_summary": "The draft genome sequence of Fusarium fujikuroi, an emerging human pathogen, is presented. This isolate was cultured from a patient with acute myeloid leukemia, highlighting its potential as a clinical threat.",
+  "key_findings": [
+    "Draft genome sequence of Fusarium fujikuroi isolated from a patient with acute myeloid leukemia",
+    "Fusarium fujikuroi is an emerging human pathogen causing fusariosis",
+    "Genome assembly resulted in a 48 Mb genome with an N50 value of 1,212,708 bp"
+  ],
+  "impacts": [
+    "Provides the first draft genome sequence of F. fujikuroi strain COH1152",
+    "Contributes to understanding of Fusarium species as human pathogens"
+  ],
+  "limitations_or_unknowns": [
+    "Second clinical isolate, COH1141, was likely a laboratory contaminant of Aspergillus niger"
+  ],
+  "knowledge_gaps": [
+    "Further research needed to fully understand the genetic diversity and epidemiology of Fusarium species as human pathogens"
+  ],
+  "research_questions": [
+    "What are the genetic factors contributing to the pathogenicity of Fusarium fujikuroi in humans?",
+    "How does Fusarium fujikuroi compare to other Fusarium species in terms of virulence and host range?"
+  ],
+  "suggested_experiments_or_methods": [
+    "Whole-genome sequencing and comparative genomics",
+    "In vitro and in vivo infection models to study pathogenicity"
+  ],
+  "data_needed": [
+    "Additional clinical isolates of Fusarium fujikuroi for comparative genomics",
+    "Infection models and patient data to study pathogenicity and disease progression"
+  ],
+  "priority_score": null,
+  "related_papers": [
+    {
+      "paper_id": "528",
+      "score": 0.8653330206871033
+    },
+    {
+      "paper_id": "519",
+      "score": 0.7452548742294312
+    },
+    {
+      "paper_id": "509",
+      "score": 0.7312079668045044
+    },
+    {
+      "paper_id": "541",
+      "score": 0.69293212890625
+    },
+    {
+      "paper_id": "243",
+      "score": 0.6727824211120605
+    },
+    {
+      "paper_id": "512",
+      "score": 0.6290285587310791
+    },
+    {
+      "paper_id": "511",
+      "score": 0.6180704832077026
+    },
+    {
+      "paper_id": "167",
+      "score": 0.6068944334983826
+    },
+    {
+      "paper_id": "552",
+      "score": 0.605823278427124
+    },
+    {
+      "paper_id": "534",
+      "score": 0.6030013561248779
+    }
+  ]
+}

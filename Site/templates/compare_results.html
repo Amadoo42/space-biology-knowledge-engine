@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparison Results</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/dark.css">
+    <style>
+        body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #0d0c1d; /* Deep space background */
+    color: #e0e0f0; /* Starlight text */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* A clear, modern font */
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.paper-card {
+    border: 1px solid #2a2a4a; /* Subtle nebula border */
+    padding: 20px;
+    border-radius: 10px;
+    background: #1a192e; /* Darker, mysterious card background */
+}
+
+.stance-result {
+    text-align: center;
+    padding: 25px;
+    border: 3px solid #7a42f4; /* Pulsar purple border */
+    border-radius: 15px;
+    background: #2b1f50; /* Supernova glow background */
+    margin-top: 30px;
+}
+
+.stance-label {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #c993ff; /* Cosmic lavender label */
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px #7a42f4; /* Glowing effect */
+}
+    </style>
+</head>
+<body>
+    <a href="/paper/{{ data.paper1_id }}">← Back to Paper 1</a>
+
+    <h1>Stance Comparison</h1>
+
+    <div class="comparison-grid">
+        <div class="paper-card">
+            <h2>Paper 1: {{ data.paper1.title }}</h2>
+            <p><strong>Abstract:</strong></p>
+            <p>{{ data.paper1.abstract }}</p>
+        </div>
+        <div class="paper-card">
+            <h2>Paper 2: {{ data.paper2.title }}</h2>
+            <p><strong>Abstract:</strong></p>
+            <p>{{ data.paper2.abstract }}</p>
+        </div>
+    </div>
+
+    <div class="stance-result">
+        <h2>Stance of Paper 2 on Paper 1</h2>
+        <p class="stance-label">{{ data.stance.stance }}</p>
+        <p><strong>Explanation:</strong></p>
+        <p>{{ data.stance.explanation }}</p>
+    </div>
+</body>
+</html>
